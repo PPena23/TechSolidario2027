@@ -44,6 +44,9 @@ export const GOOGLE_MIN_AGE = 13
 
 /** Primeira semana de aulas: cada curso começa no seu dia. */
 export const START = '11 de janeiro de 2027'
+const STARTS_ON = new Date(2027, 0, 11)
+/** Dias corridos até a primeira aula. Zero ou menos: as aulas já começaram. */
+export const daysToStart = (now = new Date()) => Math.round((STARTS_ON.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 864e5)
 export const firstClass: Record<string, string> = { Seg: '11 de janeiro de 2027', Ter: '12 de janeiro de 2027', Qua: '13 de janeiro de 2027', Qui: '14 de janeiro de 2027' }
 
 /** 12 encontros de 1h45. A parte online segue a proposta de 30 minutos por semana. */

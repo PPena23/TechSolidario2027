@@ -186,11 +186,33 @@
   @keyframes grow-x { from { transform: scaleX(0); } }
   .power-on { animation: power-on 500ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
   @keyframes power-on { from { opacity: 0; transform: scaleY(0.1); } }
+  /* Abertura em forma de filme: 4 tomadas de 6s, em ciclo de 24s. */
+  .film-shot { opacity: 0; animation: film-shot 24s linear infinite; }
+  .film-caption { opacity: 0; animation: film-caption 24s linear infinite; }
+  .film-push, .film-pull, .film-pan { animation: film-push 24s linear infinite both; }
+  .film-pull { animation-name: film-pull; }
+  .film-pan { animation-name: film-pan; }
+  .film-bar { animation: film-bar 1400ms var(--ease-out) 150ms both; }
+  .film-line { animation: film-line 1000ms var(--ease-out) 250ms both; }
+  .film-rise { animation: film-rise 900ms var(--ease-out) 850ms both; }
+  .film[data-paused] :is(.film-shot, .film-caption, .film-push, .film-pull, .film-pan) { animation-play-state: paused; }
+  @keyframes film-shot { 0% { opacity: 0; } 4%, 25% { opacity: 1; } 29%, 100% { opacity: 0; } }
+  @keyframes film-caption { 0%, 3% { opacity: 0; } 6%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+  @keyframes film-push { from { transform: scale(1.02); } 30%, to { transform: scale(1.16); } }
+  @keyframes film-pull { from { transform: scale(1.18); } 30%, to { transform: scale(1.03); } }
+  @keyframes film-pan { from { transform: scale(1.14) translateX(3.5%); } 30%, to { transform: scale(1.14) translateX(-3.5%); } }
+  @keyframes film-bar { to { transform: scaleY(0); } }
+  @keyframes film-line { from { transform: translateY(105%); } }
+  @keyframes film-rise { from { opacity: 0; transform: translateY(18px); } }
   .pad-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  /* Sem filme: a sala pronta, parada, com a legenda dela. */
+  .film :is(.film-shot, .film-caption, .film-push, .film-pull, .film-pan, .film-line, .film-rise) { animation: none; }
+  .film .film-bar { display: none; }
+  .film :is(.film-shot, .film-caption):nth-child(3) { opacity: 1; }
 }
 @media print { .no-print { display: none !important; } }

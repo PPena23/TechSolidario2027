@@ -20,7 +20,7 @@ export function Courses() {
   const shown = courses.filter((c) => area === 'Todos' || c.area === area)
   return (
     <>
-      <PageHero title="Cursos gratuitos, do primeiro clique ao primeiro projeto" lead={`Quatro cursos previstos para 2027, um por noite, de segunda a quinta, das ${CLASS_TIME}. Na Casa da Cultura de Serra Azul, com ${CLASS_LIMIT} vagas por turma.`} />
+      <PageHero title="Cursos gratuitos, do primeiro clique ao primeiro projeto" lead={`Quatro cursos previstos para 2027, um por noite, de segunda a quinta, das ${CLASS_TIME}. Na Casa da Cultura de Serra Azul, com só ${CLASS_LIMIT} vagas por turma. Inscrições abertas.`} />
       <section className="bg-ground py-14 md:py-20">
         <div className="wrap">
           <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -79,8 +79,9 @@ export function CourseDetail() {
   return (
     <>
       <PageHero title={c.title} lead={page.pitch} photo={c.photo} alt={c.alt} credit>
-        <Button asChild size="lg"><a href="#inscricao">Quero me inscrever</a></Button>
+        <Button asChild size="lg"><a href="#inscricao">Garantir minha vaga</a></Button>
         <Button asChild size="lg" variant="light"><a href="#ementa">Ver a ementa</a></Button>
+        <p className="w-full text-lg"><strong>Inscrições abertas. São só {CLASS_LIMIT} vagas.</strong> Completou a turma, só lista de espera.</p>
       </PageHero>
       <section aria-label="Resumo do curso" className="bg-brand-tint">
         <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
@@ -165,7 +166,7 @@ export function CourseDetail() {
             <h3 className="mt-8 text-xl">O que ele precisa ter</h3>
             <ul className="mt-4 space-y-3 text-lg">{c.project.items.map((l) => <li key={l} className="flex gap-3"><Check className="mt-1 size-5 shrink-0" strokeWidth={3} aria-hidden="true" />{l}</li>)}</ul>
             <p className="mt-8 text-lg">{page.project.keep}</p>
-            <Button asChild size="lg" variant="light" className="mt-8"><a href="#inscricao">Quero fazer o meu</a></Button>
+            <Button asChild size="lg" variant="light" className="mt-8"><a href="#inscricao">Garantir minha vaga</a></Button>
           </div>
           <ProjectPreview slug={c.slug} title={c.project.title} />
         </div>
@@ -195,8 +196,8 @@ export function CourseDetail() {
       <section id="inscricao" className="bg-ground py-16 md:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
-            <h2 className="t-title">Faça sua inscrição</h2>
-            <p className="t-lead mt-4 text-muted-foreground">O curso é presencial, com {CLASS_LIMIT} alunos por turma.</p>
+            <h2 className="t-title">Garanta sua vaga</h2>
+            <p className="t-lead mt-4 text-muted-foreground">O curso é presencial, com só {CLASS_LIMIT} alunos por turma. Quando completa, quem chega depois vai para a lista de espera.</p>
             <p className="mt-4 text-lg">Para alunos a partir de {MIN_AGE} anos que já sabem ler e escrever.</p>
           </div>
           <EnrolForm key={c.slug} fixed={c} />

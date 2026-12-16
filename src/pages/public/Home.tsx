@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, HeartHandshake } from 'lucide-react'
 import { LabCampaign } from '@/components/brand'
+import { CinemaHero } from '@/components/home/CinemaHero'
 import { EnrolForm } from '@/components/courses/Enrol'
 import { Photo, Reveal, SectionTitle } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
@@ -43,30 +44,12 @@ export function PartnerWall({ limit }: { limit?: number }) {
 export function Home() {
   return (
     <>
-      {/* Abertura */}
-      <section className="on-dark bg-navy text-white">
-        <div className="wrap grid gap-8 pt-12 pb-10 md:pt-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-12 lg:pb-12">
-          <h1 className="t-display">Tecnologia que transforma conhecimento em oportunidades.</h1>
-          <div>
-            <p className="t-lead text-on-navy">Cursos gratuitos e presenciais de informática, programação, sites e inteligência artificial, em Serra Azul.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href="#inscricao">Quero me inscrever</a></Button>
-              <Button asChild size="lg" variant="light"><Link to="/cursos">Conheça nossos cursos</Link></Button>
-            </div>
-          </div>
-        </div>
-        <div className="relative">
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-white" aria-hidden="true" />
-          <div className="wrap relative max-sm:px-0">
-            <Photo src="/img/referencia/curso-biblioteca.webp" alt="Grupo de adultos com notebooks em volta de uma mesa, em um curso dentro de uma biblioteca" reference eager className="aspect-[4/3] max-sm:rounded-none sm:aspect-[16/7]" imgClass="object-[50%_70%]" />
-          </div>
-        </div>
-      </section>
+      <CinemaHero />
 
       {/* Inscrição presencial */}
       <section id="inscricao" className="scroll-mt-20 bg-ground py-16 md:py-24">
         <div className="wrap">
-          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. São ${CLASS_LIMIT} alunos por turma. Para alunos a partir de ${MIN_AGE} anos que já sabem ler e escrever.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <SectionTitle title="Garanta sua vaga antes que a turma feche" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. São só ${CLASS_LIMIT} alunos por turma. Quando completa, quem chega depois vai para a lista de espera. Para alunos a partir de ${MIN_AGE} anos que já sabem ler e escrever.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
           <EnrolForm />
         </div>
       </section>
@@ -97,7 +80,8 @@ export function Home() {
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
           <Reveal>
             <h2 className="t-title">Da sala alagada à sala conectada</h2>
-            <div className="mt-6 space-y-4 text-lg">
+            <p className="t-lead mt-5 font-semibold text-brand-strong">Tecnologia que transforma conhecimento em oportunidades.</p>
+            <div className="mt-5 space-y-4 text-lg">
               <p>O Tech Solidário nasceu dentro da Casa da Cultura, ao lado da biblioteca. A sala de informática estava tomada pela umidade e tinha quatro computadores quebrados.</p>
               <p>Prefeitura, servidores, voluntários e empresas da região reformaram o espaço e recuperaram as máquinas. Hoje, quem nunca teve a chance aprende ali a usar o computador e a internet.</p>
             </div>

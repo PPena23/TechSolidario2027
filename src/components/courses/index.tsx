@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
-import { ArrowRight, Clock, UserRound } from 'lucide-react'
+import { ArrowRight, Armchair, Clock, UserRound } from 'lucide-react'
 import { Keycap } from '@/components/brand'
 import { LessonKeys, Photo } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { type Course } from '@/data/courses'
+import { CLASS_LIMIT, type Course } from '@/data/courses'
 import { pct, type Enrolment } from '@/data/student'
 
 /** Cartão de curso do portal público. */
@@ -22,8 +22,9 @@ export function CourseCard({ course }: { course: Course }) {
         <ul className="mt-5 mb-6 space-y-2 font-semibold">
           <li className="flex items-center gap-2.5"><Clock className="size-5 text-brand-strong" aria-hidden="true" />{course.day}, {course.time}</li>
           <li className="flex items-center gap-2.5"><UserRound className="size-5 text-brand-strong" aria-hidden="true" />{course.level}</li>
+          <li className="flex items-center gap-2.5 text-orange-strong"><Armchair className="size-5" aria-hidden="true" />Só {CLASS_LIMIT} vagas nesta turma</li>
         </ul>
-        <span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver o curso <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+        <span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-strong underline decoration-2 underline-offset-4">Conhecer e garantir vaga <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
       </div>
     </article>
   )

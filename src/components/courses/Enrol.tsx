@@ -9,7 +9,9 @@ import { CLASS_LIMIT, courses, signups, type Course } from '@/data/courses'
 import { contact } from '@/data/site'
 import { cn } from '@/lib/utils'
 
-const left = (n: number) => (n === 1 ? '1 vaga livre' : `${n} vagas livres`)
+/** Da quarta parte final da turma em diante, o aviso muda de tom. */
+const isLast = (n: number) => n > 0 && n <= CLASS_LIMIT / 4
+const left = (n: number) => (n === 1 ? 'Última vaga' : isLast(n) ? `Últimas ${n} vagas` : `${n} vagas livres`)
 
 /** As 12 vagas da turma, uma tecla por pessoa. */
 function SeatKeys({ taken, mine }: { taken: number; mine: boolean }) {
@@ -97,7 +99,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
                   <span className="min-w-0 flex-1">
                     <span className="block text-xl leading-tight font-bold [font-stretch:88%]">{c.title}</span>
                     <span className={cn('mt-1 block', on ? 'text-on-navy' : 'text-muted-foreground')}>{c.day}, {c.time}</span>
-                    <span className="mt-1 block font-semibold">{free > 0 ? left(free) : 'Turma formada, com lista de espera'}</span>
+                    <span className={cn('mt-1.5 font-semibold', isLast(free) ? 'inline-block rounded-md bg-orange-tint px-2 py-0.5 text-orange-strong' : 'block')}>{free > 0 ? left(free) : 'Turma formada, com lista de espera'}</span>
                   </span>
                   {on && <Check className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />}
                 </label>
@@ -138,7 +140,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
             <Consent name="alfabetizado">Quem vai estudar sabe ler e escrever.</Consent>
             <Consent>{minor ? 'Sou responsável por quem vai estudar, autorizo a participação e o uso destes dados e da foto no cadastro do curso e para contato.' : 'Autorizo o Tech Solidário a usar estes dados e a foto no cadastro do curso e para falar comigo.'}</Consent>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-              <Button size="lg">Continuar</Button>
+              <Button size="lg">{full ? 'Entrar na lista de espera' : 'Garantir minha vaga'}</Button>
               {!fixed && <Link to={`/cursos/${slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver detalhes do curso</Link>}
             </div>
           </form>
