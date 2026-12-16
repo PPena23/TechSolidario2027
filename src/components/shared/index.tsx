@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
-import { ArrowLeft, Check, ChevronDown, FlaskConical } from 'lucide-react'
+import { ArrowLeft, Camera, Check, ChevronDown, FlaskConical } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -245,6 +245,38 @@ export function SelectField({ label, options, className, hideLabel, ...props }: 
           {options.map((o) => <option key={o}>{o}</option>)}
         </select>
         <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+      </div>
+    </div>
+  )
+}
+
+const MAX_PHOTO_MB = 10
+/** Foto obrigatória do cadastro. Vai para o perfil e não pode ser trocada depois. */
+export function PhotoField({ className }: { className?: string }) {
+  const id = useId()
+  const [url, setUrl] = useState('')
+  const [error, setError] = useState('')
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
+  const pick = (input: HTMLInputElement) => {
+    const file = input.files?.[0]
+    const problem = !file ? '' : !file.type.startsWith('image/') ? 'Escolha um arquivo de imagem.' : file.size > MAX_PHOTO_MB * 1024 * 1024 ? `A foto precisa ter até ${MAX_PHOTO_MB} MB.` : ''
+    if (problem) input.value = ''
+    setError(problem)
+    setUrl(file && !problem ? URL.createObjectURL(file) : '')
+  }
+  return (
+    <div className={cn('flex items-center gap-5', className)}>
+      <span className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary text-muted-foreground">
+        {url ? <img src={url} alt="Foto escolhida" className="size-full object-cover" /> : <Camera className="size-8" aria-hidden="true" />}
+      </span>
+      <div className="min-w-0">
+        <p className="font-semibold" id={id + 'l'}>Foto de quem vai estudar</p>
+        <p id={id + 'h'} className="text-[0.9375rem] text-muted-foreground">Obrigatória. Rosto de frente e com boa luz. Ela vai para o perfil e não pode ser trocada depois.</p>
+        <label className="relative mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-input bg-white px-4 font-semibold hover:bg-muted has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+          <span aria-hidden="true">{url ? 'Escolher outra' : 'Escolher foto'}</span>
+          <input type="file" name="foto" accept="image/*" required aria-labelledby={id + 'l'} aria-describedby={`${id}h ${id}e`} onChange={(e) => pick(e.target)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
+        </label>
+        <p id={id + 'e'} role="alert" className="mt-2 font-semibold text-destructive empty:hidden">{error}</p>
       </div>
     </div>
   )

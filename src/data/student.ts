@@ -1,7 +1,7 @@
 /** PORTAL DO ALUNO: pessoa, datas, atividades e pontos são FICTÍCIOS. */
 import { CLASS_START, courseBySlug, type Course, type Tone } from './courses'
 
-export const student = { name: 'Ana Souza', first: 'Ana', initials: 'AS', email: 'ana@exemplo.com', city: 'Serra Azul, SP', since: 'fevereiro de 2027' }
+export const student = { name: 'Ana Souza', first: 'Ana', photo: '/img/referencia/perfil-exemplo.webp', email: 'ana@exemplo.com', city: 'Serra Azul, SP', since: 'janeiro de 2027' }
 
 export type Enrolment = { course: Course; done: number; next: string }
 export const enrolments: Enrolment[] = [
@@ -15,8 +15,8 @@ export const activities: Activity[] = [
   { id: 'a1', title: 'Separar as informações do seu currículo', course: 'Informática do Zero', due: 'Hoje, até 21h', when: 'hoje', minutes: 15, points: 20, kind: 'Prática', how: 'Anote seus cursos, trabalhos e contatos. Vamos usar na próxima aula.' },
   { id: 'a2', title: 'Responder: o que é uma senha forte?', course: 'Informática do Zero', due: 'Sexta-feira', when: 'semana', minutes: 5, points: 10, kind: 'Perguntas', how: 'São cinco perguntas. Você pode tentar quantas vezes quiser.' },
   { id: 'a3', title: 'Desenhar três telas do seu aplicativo', course: 'Aplicativos, IA e Automação', due: 'Quinta-feira', when: 'semana', minutes: 20, points: 20, kind: 'Prática', how: 'Use papel e lápis. Depois, envie uma foto pelo celular.' },
-  { id: 'a4', title: 'Escrever um parágrafo sobre você', course: 'Informática do Zero', due: 'Entregue em 3 de março', when: 'feito', minutes: 15, points: 20, kind: 'Exercício', how: 'Atividade concluída.' },
-  { id: 'a5', title: 'Enviar um e-mail com anexo', course: 'Informática do Zero', due: 'Entregue em 24 de fevereiro', when: 'feito', minutes: 10, points: 15, kind: 'Prática', how: 'Atividade concluída.' },
+  { id: 'a4', title: 'Escrever um parágrafo sobre você', course: 'Informática do Zero', due: 'Entregue em 3 de fevereiro', when: 'feito', minutes: 15, points: 20, kind: 'Exercício', how: 'Atividade concluída.' },
+  { id: 'a5', title: 'Enviar um e-mail com anexo', course: 'Informática do Zero', due: 'Entregue em 17 de fevereiro', when: 'feito', minutes: 10, points: 15, kind: 'Prática', how: 'Atividade concluída.' },
 ]
 
 export const materials = [
@@ -32,10 +32,10 @@ export const materials = [
 /** Conquistas: cada uma é uma tecla de verdade, ligada ao que a pessoa aprendeu. */
 export type Achievement = { keyLabel: string; title: string; how: string; date?: string; tone: Tone }
 export const achievements: Achievement[] = [
-  { keyLabel: 'Enter', title: 'Primeira entrada', how: 'Entrou na plataforma e assistiu à primeira aula.', date: '3 de fevereiro', tone: 'brand' },
-  { keyLabel: 'Ctrl C', title: 'Copiar e colar', how: 'Copiou um texto de um lugar para outro.', date: '17 de fevereiro', tone: 'teal' },
-  { keyLabel: '@', title: 'Mensagem enviada', how: 'Enviou um e-mail com anexo.', date: '24 de fevereiro', tone: 'orange' },
-  { keyLabel: 'Tab', title: 'Sem tirar a mão', how: 'Preencheu um formulário só com o teclado.', date: '24 de fevereiro', tone: 'green' },
+  { keyLabel: 'Enter', title: 'Primeira entrada', how: 'Entrou na plataforma e assistiu à primeira aula.', date: '13 de janeiro', tone: 'brand' },
+  { keyLabel: 'Ctrl C', title: 'Copiar e colar', how: 'Copiou um texto de um lugar para outro.', date: '20 de janeiro', tone: 'teal' },
+  { keyLabel: '@', title: 'Mensagem enviada', how: 'Enviou um e-mail com anexo.', date: '17 de fevereiro', tone: 'orange' },
+  { keyLabel: 'Tab', title: 'Sem tirar a mão', how: 'Preencheu um formulário só com o teclado.', date: '17 de fevereiro', tone: 'green' },
   { keyLabel: '=', title: 'Conta certa', how: 'Some valores em uma planilha.', tone: 'brand' },
   { keyLabel: 'Esc', title: 'Escapei do golpe', how: 'Reconheça três mensagens falsas.', tone: 'teal' },
   { keyLabel: '#', title: 'Sem repetição', how: 'Crie sua primeira automação.', tone: 'orange' },
@@ -51,8 +51,8 @@ export const points = pointsHistory.reduce((s, p) => s + p.value, 0)
 console.assert(enrolments.reduce((s, e) => s + e.done, 0) === 8)
 
 export const weeklyMinutes = [
-  { label: '1 fev', value: 90 }, { label: '8 fev', value: 120 }, { label: '15 fev', value: 180 },
-  { label: '22 fev', value: 150 }, { label: '1 mar', value: 210 }, { label: '8 mar', value: 165 },
+  { label: '11 jan', value: 90 }, { label: '18 jan', value: 120 }, { label: '25 jan', value: 180 },
+  { label: '1 fev', value: 150 }, { label: '8 fev', value: 210 }, { label: '15 fev', value: 165 },
 ]
 
 export const ranking = [
@@ -61,15 +61,15 @@ export const ranking = [
 ]
 
 export const learningLog = [
-  { date: '10 de março', text: 'Assistiu à aula “E-mail e comunicação digital”', course: 'Informática do Zero' },
-  { date: '4 de março', text: 'Assistiu à aula “Introdução ao low code e no code”', course: 'Aplicativos, IA e Automação' },
-  { date: '3 de março', text: 'Entregou “Escrever um parágrafo sobre você”', course: 'Informática do Zero' },
-  { date: '24 de fevereiro', text: 'Ganhou a tecla “Sem tirar a mão”', course: 'Conquista' },
-  { date: '24 de fevereiro', text: 'Entregou “Enviar um e-mail com anexo”', course: 'Informática do Zero' },
+  { date: '17 de fevereiro', text: 'Assistiu à aula “E-mail e comunicação digital”', course: 'Informática do Zero' },
+  { date: '17 de fevereiro', text: 'Entregou “Enviar um e-mail com anexo”', course: 'Informática do Zero' },
+  { date: '17 de fevereiro', text: 'Ganhou a tecla “Sem tirar a mão”', course: 'Conquista' },
+  { date: '3 de fevereiro', text: 'Entregou “Escrever um parágrafo sobre você”', course: 'Informática do Zero' },
+  { date: '21 de janeiro', text: 'Assistiu à aula “Introdução ao low code e no code”', course: 'Aplicativos, IA e Automação' },
 ]
 
 export const certificates = [
-  { title: 'Semana da Digitação', hours: '6 horas', date: 'janeiro de 2027', code: 'MODELO-0001', ready: true, missing: 0 },
+  { title: 'Semana da Digitação', hours: '6 horas', date: 'dezembro de 2026', code: 'MODELO-0001', ready: true, missing: 0 },
   { title: 'Informática do Zero', hours: '21 horas', date: '', code: '', ready: false, missing: 6 },
   { title: 'Aplicativos, IA e Automação', hours: '21 horas', date: '', code: '', ready: false, missing: 10 },
 ]

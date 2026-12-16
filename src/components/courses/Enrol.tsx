@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Check } from 'lucide-react'
 import { Keycap } from '@/components/brand'
-import { Consent, DemoNote, Field, SelectField } from '@/components/shared'
+import { Consent, DemoNote, Field, PhotoField, SelectField } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { CLASS_LIMIT, CLASS_MIN, courses, signups, type Course } from '@/data/courses'
 import { cn } from '@/lib/utils'
@@ -96,12 +96,13 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
           <form key={slug} className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setMine({ ...mine, [slug]: full ? 'espera' : 'vaga' }); setSent(true); setMinor(false) }}>
             <p className="text-xl font-bold sm:col-span-2">{fixed ? 'Seus dados' : `2. Seus dados para ${course.short}`}</p>
             {full && <p className="sm:col-span-2">As {CLASS_LIMIT} vagas já foram preenchidas. Deixe seu contato: chamamos você se alguém desistir ou se abrir outra turma.</p>}
+            <PhotoField className="sm:col-span-2" />
             <Field label="Nome de quem vai estudar" name="nome" autoComplete="name" required className="sm:col-span-2" />
             <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
             <SelectField label="Idade" name="idade" options={['18 a 29', '30 a 59', '60 ou mais', 'Até 17 anos']} onChange={(e) => setMinor(e.target.value === 'Até 17 anos')} />
             {minor && <Field label="Nome do responsável" hint="Quem tem menos de 18 anos precisa da autorização do responsável." name="responsavel" required className="sm:col-span-2" />}
             <SelectField label="Como você usa o computador hoje?" name="nivel" options={['Nunca usei', 'Sei o básico', 'Uso bem e quero evoluir']} className="sm:col-span-2" />
-            <Consent>Autorizo o Tech Solidário a usar estes dados para falar comigo sobre o curso.</Consent>
+            <Consent>Autorizo o Tech Solidário a usar estes dados e a foto no cadastro do curso e para falar comigo.</Consent>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
               <Button size="lg">{full ? 'Entrar na lista de espera' : 'Fazer inscrição'}</Button>
               {!fixed && <Link to={`/cursos/${slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver detalhes do curso</Link>}

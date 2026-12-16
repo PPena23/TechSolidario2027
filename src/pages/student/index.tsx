@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Award, Check, Clock, Download, FileText, MonitorPlay, Play, Printer, Table2 } from 'lucide-react'
-import { Keycap, Logo, toneTint } from '@/components/brand'
+import { Keycap, Logo } from '@/components/brand'
 import { Columns } from '@/components/charts'
 import { EnrolmentCard } from '@/components/courses'
 import { AppHeading, Choice, demoToast, DemoNote, Empty, Field, LessonKeys, Panel, PanelLink, ProgressBar } from '@/components/shared'
@@ -267,7 +267,7 @@ export function Progress() {
           <p className="num mt-4 text-[6rem]">{points}</p>
           <dl className="mt-6 space-y-3">{pointsHistory.map((p) => <div key={p.label} className="flex items-baseline justify-between gap-4"><dt><span className="font-semibold">{p.label}</span><br />{p.detail}</dt><dd className="text-xl font-bold tabular-nums">+{p.value}</dd></div>)}</dl>
         </section>
-        <Panel title="Tempo de estudo por semana" note="Na sala e em casa, em minutos"><Columns data={weeklyMinutes} unit="minutos" summary={`Minutos de estudo por semana. O maior foi 210 minutos, na semana de 1º de março.`} /></Panel>
+        <Panel title="Tempo de estudo por semana" note="Na sala e em casa, em minutos"><Columns data={weeklyMinutes} unit="minutos" summary={`Minutos de estudo por semana. O maior foi 210 minutos, na semana de 8 de fevereiro.`} /></Panel>
       </div>
       <section className="mt-10">
         <h2 className="text-2xl">Minhas teclas</h2>
@@ -325,7 +325,7 @@ export function Profile() {
       <AppHeading title="Meu perfil" lead={`Aluna desde ${student.since}.`} />
       <div className="grid items-start gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel title="Seus dados">
-          <div className="mb-6 flex items-center gap-5"><span className={cn('flex size-20 items-center justify-center rounded-full text-2xl font-bold', toneTint.teal)} aria-hidden="true">{student.initials}</span><Button variant="outline" onClick={() => demoToast('A escolha de foto abriria aqui')}>Trocar foto</Button></div>
+          <div className="mb-6 flex items-center gap-5"><img src={student.photo} alt={`Foto de ${student.name}`} width={112} height={112} className="size-28 shrink-0 rounded-full object-cover" /><div><p className="font-semibold">Foto do cadastro</p><p className="text-muted-foreground">É a foto enviada na inscrição e não pode ser trocada.</p><DemoNote className="mt-2">Foto de referência</DemoNote></div></div>
           <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); demoToast('Dados salvos no exemplo') }}>
             <Field label="Nome" name="nome" autoComplete="name" defaultValue={student.name} className="sm:col-span-2" /><Field label="E-mail" name="email" type="email" autoComplete="email" defaultValue={student.email} /><Field label="Cidade" name="cidade" defaultValue={student.city} />
             <Button size="lg" className="sm:justify-self-start">Salvar</Button>

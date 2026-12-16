@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Download, MoreHorizontal, Pencil, Plus } from 'lucide-react'
 import { Keycap, LabStatus } from '@/components/brand'
 import { Bars, Columns, Trend } from '@/components/charts'
-import { AppHeading, Choice, demoToast, Field, Panel, PanelLink, ProgressBar, SelectField, Stat, Status, TextField } from '@/components/shared'
+import { AppHeading, Choice, demoToast, Field, Panel, PhotoField, PanelLink, ProgressBar, SelectField, Stat, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { DataTable } from '@/components/shared/DataTable'
 import { Button } from '@/components/ui/button'
@@ -142,7 +142,7 @@ export function Students() {
   const care = students.filter((s) => s.status === 'Atenção').length
   return (
     <>
-      <AppHeading title="Estudantes" lead={`${care} pessoas desta amostra faltaram mais do que o esperado. Vale uma ligação.`} action={<><Export /><NewDialog label="Novo estudante" title="Novo estudante"><Field label="Nome completo" name="nome" required className="sm:col-span-2" /><Field label="Data de nascimento" name="nasc" type="date" /><Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" /><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /></NewDialog></>} />
+      <AppHeading title="Estudantes" lead={`${care} pessoas desta amostra faltaram mais do que o esperado. Vale uma ligação.`} action={<><Export /><NewDialog label="Novo estudante" title="Novo estudante"><PhotoField className="sm:col-span-2" /><Field label="Nome completo" name="nome" required className="sm:col-span-2" /><Field label="Data de nascimento" name="nasc" type="date" /><Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" /><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /></NewDialog></>} />
       <DataTable rows={students} caption="Estudantes" search={(s) => `${s.name} ${s.course}`} searchLabel="Buscar por nome ou curso" filter={{ label: 'Situação', get: (s) => s.status }} columns={[
         { head: 'Nome', main: true, cell: (s) => s.name }, { head: 'Idade', right: true, cell: (s) => s.age }, { head: 'Curso', cell: (s) => s.course }, { head: 'Presença', right: true, cell: (s) => `${s.attendance}%` },
         { head: 'Progresso', cell: (s) => <span className="flex items-center gap-3"><ProgressBar value={s.progress} label={`Progresso de ${s.name}`} className="h-2 w-24" /><span className="tabular-nums">{s.progress}%</span></span> },

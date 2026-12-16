@@ -78,7 +78,7 @@ export default function StudentLayout() {
                 <p className="hidden items-center gap-2 font-semibold md:flex"><span className="num text-2xl text-brand-strong">{points}</span> pontos</p>
                 <Help />
                 <Link to="/aluno/perfil" className="flex items-center gap-3 rounded-lg hover:underline" aria-label={`Meu perfil, ${student.name}`}>
-                  <span className="flex size-11 items-center justify-center rounded-full bg-teal-strong font-bold text-white" aria-hidden="true">{student.initials}</span>
+                  <img src={student.photo} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
                   <span className="hidden font-semibold xl:block">{student.name}</span>
                 </Link>
               </div>

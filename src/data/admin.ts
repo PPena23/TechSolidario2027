@@ -44,16 +44,16 @@ export const attendanceByWeek = [
 
 export type Student = { id: string; name: string; age: number; course: string; attendance: number; progress: number; status: string; since: string }
 export const students: Student[] = [
-  { id: 'E-001', name: 'Ana Souza', age: 62, course: 'Informática do Zero', attendance: 92, progress: 50, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-002', name: 'Bruno Lima', age: 24, course: 'Programação do Zero', attendance: 83, progress: 42, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-003', name: 'Célia Rocha', age: 48, course: 'Aplicativos, IA e Automação', attendance: 50, progress: 25, status: 'Atenção', since: 'fev 2027' },
-  { id: 'E-004', name: 'Davi Martins', age: 16, course: 'Criação de Sites', attendance: 100, progress: 58, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-005', name: 'Elza Nogueira', age: 71, course: 'Informática do Zero', attendance: 83, progress: 42, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-006', name: 'Fábio Teles', age: 35, course: 'Aplicativos, IA e Automação', attendance: 67, progress: 42, status: 'Atenção', since: 'mar 2027' },
-  { id: 'E-007', name: 'Gisele Prado', age: 29, course: 'Programação do Zero', attendance: 100, progress: 58, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-008', name: 'Heitor Alves', age: 19, course: 'Criação de Sites', attendance: 92, progress: 50, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-009', name: 'Iara Campos', age: 54, course: 'Informática do Zero', attendance: 100, progress: 58, status: 'Em dia', since: 'fev 2027' },
-  { id: 'E-010', name: 'João Batista Reis', age: 67, course: 'Informática do Zero', attendance: 58, progress: 33, status: 'Atenção', since: 'mar 2027' },
+  { id: 'E-001', name: 'Ana Souza', age: 62, course: 'Informática do Zero', attendance: 92, progress: 50, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-002', name: 'Bruno Lima', age: 24, course: 'Programação do Zero', attendance: 83, progress: 42, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-003', name: 'Célia Rocha', age: 48, course: 'Aplicativos, IA e Automação', attendance: 50, progress: 25, status: 'Atenção', since: 'jan 2027' },
+  { id: 'E-004', name: 'Davi Martins', age: 16, course: 'Criação de Sites', attendance: 100, progress: 58, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-005', name: 'Elza Nogueira', age: 71, course: 'Informática do Zero', attendance: 83, progress: 42, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-006', name: 'Fábio Teles', age: 35, course: 'Aplicativos, IA e Automação', attendance: 67, progress: 42, status: 'Atenção', since: 'fev 2027' },
+  { id: 'E-007', name: 'Gisele Prado', age: 29, course: 'Programação do Zero', attendance: 100, progress: 58, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-008', name: 'Heitor Alves', age: 19, course: 'Criação de Sites', attendance: 92, progress: 50, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-009', name: 'Iara Campos', age: 54, course: 'Informática do Zero', attendance: 100, progress: 58, status: 'Em dia', since: 'jan 2027' },
+  { id: 'E-010', name: 'João Batista Reis', age: 67, course: 'Informática do Zero', attendance: 58, progress: 33, status: 'Atenção', since: 'fev 2027' },
 ]
 
 export type Application = { id: string; name: string; age: number; course: string; date: string; level: string; contact: string; status: string }

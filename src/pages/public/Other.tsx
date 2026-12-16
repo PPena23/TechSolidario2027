@@ -13,7 +13,7 @@ import { contact, news, partners } from '@/data/site'
 const offers = [
   { title: 'Estação de trabalho', text: 'Apadrinhe um ou mais dos 13 computadores do laboratório.' },
   { title: 'Apoio financeiro', text: 'Contribua com o valor total ou com uma parte da meta.' },
-  { title: 'Equipamentos e componentes', text: 'Monitores, processadores, placas, memórias, fontes ou gabinetes.' },
+  { title: 'Equipamentos e componentes', text: 'Monitores, processadores, placas, memórias ou fontes.' },
   { title: 'Apoio técnico', text: 'Montagem, manutenção, elétrica, internet ou transporte.' },
   { title: 'Palestras e oficinas', text: 'Um profissional da sua equipe conversa com a turma sobre o trabalho que faz.' },
   { title: 'Divulgação', text: 'Conte aos seus clientes e funcionários que há cursos gratuitos na cidade.' },

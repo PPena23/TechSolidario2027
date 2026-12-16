@@ -37,6 +37,10 @@ export const CLASS_LIMIT = 12
 /** Mínimo de inscritos para a turma acontecer. */
 export const CLASS_MIN = 7
 
+/** Primeira semana de aulas: cada curso começa no seu dia. */
+export const START = '11 de janeiro de 2027'
+export const firstClass: Record<string, string> = { Seg: '11 de janeiro de 2027', Ter: '12 de janeiro de 2027', Qua: '13 de janeiro de 2027', Qui: '14 de janeiro de 2027' }
+
 /** 12 encontros de 1h45. A parte online segue a proposta de 30 minutos por semana. */
 export const WORKLOAD = { weeks: 12, inPerson: 21, online: 6 }
 

@@ -7,7 +7,7 @@ import { EnrolForm } from '@/components/courses/Enrol'
 import { Choice, PageHero, Photo, SectionTitle } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { contact } from '@/data/site'
-import { certificateRules, CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courseBySlug, courses, grading, WORKLOAD } from '@/data/courses'
+import { certificateRules, CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courseBySlug, courses, firstClass, grading, WORKLOAD } from '@/data/courses'
 import { NotFound } from './Other'
 
 const areas = ['Todos', 'Primeiros passos', 'Programação e sites', 'Produtividade'] as const
@@ -68,7 +68,7 @@ export function Courses() {
 export function CourseDetail() {
   const c = courseBySlug(useParams().slug)
   if (!c) return <NotFound />
-  const facts = [['Quando', `${c.day}, ${c.time}`], ['Onde', contact.place], ['Duração', `${WORKLOAD.weeks} semanas, uma aula por semana`], ['Carga horária', `${WORKLOAD.inPerson} horas na sala e cerca de ${WORKLOAD.online} horas online`], ['Começa em', 'Janeiro de 2027, data a confirmar'], ['Vagas', `De ${CLASS_MIN} a ${CLASS_LIMIT} pessoas por turma`], ['Ferramentas', c.tools], ['Para quem', c.audience], ['O que levar', c.bring], ['Quanto custa', 'Nada. É gratuito.']]
+  const facts = [['Quando', `${c.day}, ${c.time}`], ['Onde', contact.place], ['Duração', `${WORKLOAD.weeks} semanas, uma aula por semana`], ['Carga horária', `${WORKLOAD.inPerson} horas na sala e cerca de ${WORKLOAD.online} horas online`], ['Começa em', firstClass[c.dayShort]], ['Vagas', `De ${CLASS_MIN} a ${CLASS_LIMIT} pessoas por turma`], ['Ferramentas', c.tools], ['Para quem', c.audience], ['O que levar', c.bring], ['Quanto custa', 'Nada. É gratuito.']]
   return (
     <>
       <PageHero title={c.title} lead={c.summary} photo={c.photo} alt={c.alt} credit>

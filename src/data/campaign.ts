@@ -23,9 +23,9 @@ const parts: CampaignItem[] = [
 export const STATION = cents(parts.reduce((s, p) => s + p.unit, 0))
 export const items: CampaignItem[] = [
   ...parts,
-  { name: 'Gabinetes, frete e montagem', detail: 'Estimativa. Falta contar quantos gabinetes podem ser reaproveitados.', qty: 1, unit: cents(GOAL - STATION * UNITS), funded: 0 },
+  { name: 'Frete, montagem e reserva', detail: 'Estimativa para entrega, montagem e variação de preços.', qty: 1, unit: cents(GOAL - STATION * UNITS), funded: 0 },
 ]
-export const alreadyHave = '15 SSDs (13 para uso e 2 de reserva), 13 conjuntos de teclado e mouse e parte dos gabinetes'
+export const alreadyHave = '15 SSDs (13 para uso e 2 de reserva), 13 conjuntos de teclado e mouse e os gabinetes, que serão reaproveitados'
 
 export const raised = cents(STATION * FUNDED)
 export const percent = Math.round((raised / GOAL) * 100)

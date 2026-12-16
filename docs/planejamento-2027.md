@@ -3,8 +3,10 @@
 ## Decisões registradas
 
 - Cursos presenciais na Casa da Cultura, de segunda a quinta, das 19h15 às 21h, um por noite.
-- Os cursos duram 12 semanas: 21 horas na sala e cerca de 6 horas online. Início previsto para janeiro de 2027, data a confirmar.
+- Os cursos duram 12 semanas: 21 horas na sala e cerca de 6 horas online. Início em 11 de janeiro de 2027 (segunda), e nos dias 12, 13 e 14 para os outros cursos.
 - A turma começa com pelo menos 7 inscritos e fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
+- A foto é obrigatória no cadastro, aparece no perfil do aluno e não pode ser trocada por ele.
+- Todos os gabinetes serão reaproveitados.
 - A sala terá 13 computadores. O 13º fica de apoio e pode ser usado por quem precisar.
 - Realização: Prefeitura Municipal de Serra Azul. Apoio: Casa da Cultura de Serra Azul.
 - O conteúdo das aulas é produzido no ChatGPT e publicado depois no portal do aluno.
@@ -50,7 +52,7 @@ A versão para marcar está no painel, em `/admin/acompanhamento`.
 - [ ] Fechar ementas
 - [ ] Definir carga horária
 - [ ] Organizar cronogramas
-- [ ] Definir vagas e turmas (limite de 12 definido; falta confirmar dias e início)
+- [ ] Definir vagas e turmas (limite de 12 definido; dias e início definidos)
 
 ### 04. Produção de aulas (ChatGPT)
 - [ ] Criar modelo de aula
@@ -77,7 +79,7 @@ A versão para marcar está no painel, em `/admin/acompanhamento`.
 - [ ] Documentar processos
 
 ### 08. Infraestrutura
-- [ ] Conferir inventário (15 SSDs: 13 em uso, 2 de reserva; falta contar os gabinetes)
+- [ ] Conferir inventário (15 SSDs: 13 em uso, 2 de reserva; os gabinetes serão reaproveitados)
 - [ ] Validar cotações
 - [ ] Preparar laboratório
 - [ ] Instalar e testar equipamentos

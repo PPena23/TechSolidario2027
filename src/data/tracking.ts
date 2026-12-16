@@ -16,7 +16,7 @@ export const fronts: Group[] = [
   { id: 'seguranca', title: 'Tecnologia e segurança', tasks: ['Revisar banco de dados', 'Testar backups', 'Auditar permissões', 'Realizar testes de segurança'] },
 ]
 
-/** Calendário de implantação, considerando a previsão de início em janeiro (data a confirmar). */
+/** Calendário de implantação, com início das aulas em 11 de janeiro de 2027. */
 export const launch: Group[] = [
   { id: 's1', title: '14 a 20 de dezembro: planejamento', tasks: ['Fechar as quatro matrizes curriculares', 'Definir as ferramentas de cada curso', 'Criar a identidade visual dos cursos', 'Criar o padrão de roteiro das aulas', 'Abrir inscrições e divulgar as turmas'] },
   { id: 's2', title: '21 a 27 de dezembro: conteúdo', tasks: ['Criar os 48 planos de encontro', 'Elaborar os exercícios', 'Criar os projetos finais', 'Produzir as primeiras apresentações', 'Escrever os primeiros 16 roteiros dos avatares'] },
