@@ -4,7 +4,7 @@
 
 - Cursos presenciais na Casa da Cultura, de segunda a quinta, das 19h15 às 21h, um por noite.
 - Os cursos duram 12 semanas: 21 horas na sala e cerca de 6 horas online. Início em 11 de janeiro de 2027 (segunda), e nos dias 12, 13 e 14 para os outros cursos.
-- A turma começa com pelo menos 7 inscritos e fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
+- A turma começa com pelo menos 7 inscritos e fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera. O site mostra só "12 alunos por turma"; o mínimo de 7 é controle interno e aparece no painel.
 - A foto é obrigatória no cadastro, aparece no perfil do aluno e não pode ser trocada por ele.
 - Para alunos a partir de 10 anos que já sabem ler e escrever. Menores de 18 precisam do responsável.
 - Obrigatórios na matrícula: foto, nome, telefone com WhatsApp, endereço, idade e Gmail.
@@ -26,7 +26,7 @@
 | Quarta | Informática do Zero | Computador, Windows, digitação, internet, arquivos, escritório |
 | Quinta | Aplicativos, IA e Automação | Ferramentas digitais, IA, produtividade, automações |
 
-O programa das 12 semanas de cada curso está em `src/data/courses.ts` e aparece na página do curso.
+O programa das 12 semanas de cada curso está em `src/data/courses.ts` e aparece na página do curso. Os textos de por que aprender, onde usar, ementa detalhada e projeto final estão em `src/data/course-pages.ts`.
 
 ## Ordem de prioridade
 

@@ -5,12 +5,10 @@ import { InstagramIcon, Keycap, YoutubeIcon } from '@/components/brand'
 import { StudentFields } from '@/components/courses/StudentFields'
 import { Consent, DemoNote, SelectField } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { CLASS_LIMIT, CLASS_MIN, courses, signups, type Course } from '@/data/courses'
+import { CLASS_LIMIT, courses, signups, type Course } from '@/data/courses'
 import { contact } from '@/data/site'
 import { cn } from '@/lib/utils'
 
-/** Situação da turma em uma frase. */
-const stage = (n: number) => n >= CLASS_LIMIT ? 'Turma formada, com lista de espera' : n >= CLASS_MIN ? 'Turma confirmada' : `${CLASS_MIN - n === 1 ? 'Falta 1 inscrição' : `Faltam ${CLASS_MIN - n} inscrições`} para confirmar a turma`
 const left = (n: number) => (n === 1 ? '1 vaga livre' : `${n} vagas livres`)
 
 /** As 12 vagas da turma, uma tecla por pessoa. */
@@ -99,7 +97,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
                   <span className="min-w-0 flex-1">
                     <span className="block text-xl leading-tight font-bold [font-stretch:88%]">{c.title}</span>
                     <span className={cn('mt-1 block', on ? 'text-on-navy' : 'text-muted-foreground')}>{c.day}, {c.time}</span>
-                    <span className="mt-1 block font-semibold">{free > 0 ? `${left(free)}. ${stage(takenOf(c.slug))}.` : stage(CLASS_LIMIT)}</span>
+                    <span className="mt-1 block font-semibold">{free > 0 ? left(free) : 'Turma formada, com lista de espera'}</span>
                   </span>
                   {on && <Check className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />}
                 </label>
@@ -116,7 +114,6 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
             <p className="text-muted-foreground">{taken} de {CLASS_LIMIT} inscritos</p>
           </div>
           <SeatKeys taken={taken} mine={mine[slug] === 'vaga'} />
-          {!full && <p className="mt-4 font-semibold">{stage(taken)}. <span className="font-normal text-muted-foreground">O mínimo é {CLASS_MIN} e o limite é {CLASS_LIMIT}.</span></p>}
           <DemoNote className="mt-4">Inscritos fictícios, para demonstração</DemoNote>
         </div>
 
