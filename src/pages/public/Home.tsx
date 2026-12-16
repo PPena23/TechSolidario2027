@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, HeartHandshake } from 'lucide-react'
 import { LabCampaign } from '@/components/brand'
-import { CourseWeek } from '@/components/courses'
+import { EnrolForm } from '@/components/courses/Enrol'
 import { Photo, Reveal, SectionTitle } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { items, money, UNITS, unitsFunded } from '@/data/campaign'
+import { CLASS_LIMIT, CLASS_TIME } from '@/data/courses'
 import { history, indicators, partners } from '@/data/site'
 
 /** Antes e depois com fotos reais da sala. Funciona com mouse, dedo e teclado. */
@@ -47,10 +48,10 @@ export function Home() {
         <div className="wrap grid gap-8 pt-12 pb-10 md:pt-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-12 lg:pb-12">
           <h1 className="t-display">Tecnologia que transforma conhecimento em oportunidades.</h1>
           <div>
-            <p className="t-lead text-on-navy">Cursos gratuitos de informática, internet e criação digital para todas as idades, em Serra Azul.</p>
+            <p className="t-lead text-on-navy">Cursos gratuitos e presenciais de informática, programação, sites e inteligência artificial, em Serra Azul.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link to="/cursos">Conheça nossos cursos</Link></Button>
-              <Button asChild size="lg" variant="light"><Link to="/parceiros">Seja nosso parceiro</Link></Button>
+              <Button asChild size="lg"><a href="#inscricao">Quero me inscrever</a></Button>
+              <Button asChild size="lg" variant="light"><Link to="/cursos">Conheça nossos cursos</Link></Button>
             </div>
           </div>
         </div>
@@ -59,6 +60,14 @@ export function Home() {
           <div className="wrap relative max-sm:px-0">
             <Photo src="/img/referencia/curso-biblioteca.webp" alt="Grupo de adultos com notebooks em volta de uma mesa, em um curso dentro de uma biblioteca" reference eager className="aspect-[4/3] max-sm:rounded-none sm:aspect-[16/7]" imgClass="object-[50%_70%]" />
           </div>
+        </div>
+      </section>
+
+      {/* Inscrição presencial */}
+      <section id="inscricao" className="scroll-mt-20 bg-ground py-16 md:py-24">
+        <div className="wrap">
+          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite. Cada turma fecha com ${CLASS_LIMIT} pessoas.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <EnrolForm />
         </div>
       </section>
 
@@ -95,14 +104,6 @@ export function Home() {
             <Button asChild variant="outline" size="lg" className="mt-8"><Link to="/projeto">Conheça o projeto</Link></Button>
           </Reveal>
           <Reveal delay={90}><BeforeAfter /></Reveal>
-        </div>
-      </section>
-
-      {/* Cursos */}
-      <section className="bg-ground py-20 md:py-28">
-        <div className="wrap">
-          <SectionTitle title="Quatro noites, quatro cursos" lead="Aulas presenciais na Casa da Cultura. Dias e horários de referência, a confirmar na abertura das turmas." action={<Button asChild variant="outline"><Link to="/cursos">Ver todos os cursos</Link></Button>} />
-          <Reveal><CourseWeek /></Reveal>
         </div>
       </section>
 
@@ -149,7 +150,7 @@ export function Home() {
       {/* Fechamento: dois caminhos */}
       <section className="grid md:grid-cols-2">
         {[
-          { to: '/cursos', title: 'Quero aprender', text: 'De graça, no seu ritmo, mesmo que você nunca tenha ligado um computador.', cls: 'bg-teal-tint md:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
+          { to: '/cursos', title: 'Quero aprender', text: 'De graça, mesmo que você nunca tenha ligado um computador.', cls: 'bg-teal-tint md:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
           { to: '/apadrinhe', title: 'Quero apoiar', text: 'Um computador, um equipamento ou a divulgação do projeto: tudo ajuda.', cls: 'bg-brand-tint md:pr-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
         ].map((c) => (
           <Link key={c.to} to={c.to} className={`group flex flex-col justify-between gap-10 px-5 py-14 md:px-10 md:py-20 ${c.cls}`}>

@@ -125,7 +125,6 @@ export const photoCredits = [
   { title: 'Senior woman working on laptop at home', author: 'Shixart1985', licence: 'CC BY 2.0', url: 'https://commons.wikimedia.org/w/index.php?curid=186214240' },
   { title: 'Work in the computer lab', author: 'MCPearson', licence: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/w/index.php?curid=25969927' },
   { title: 'Group of diverse people having a business meeting', author: 'Rawpixel Ltd', licence: 'CC BY 2.0', url: 'https://www.flickr.com/photos/147875007@N03/31917962768' },
-  { title: 'Free woman using social media', author: 'rawpixel', licence: 'CC0', url: 'https://www.rawpixel.com/image/5921379/photo-image-public-domain-student-woman' },
   { title: 'Film production scenario setting advertising', author: 'rawpixel', licence: 'CC0', url: 'https://www.rawpixel.com/image/11189358/film-production-scenario-setting-advertising' },
   { title: 'Untitled (mãos digitando)', author: 'rawpixel', licence: 'CC0', url: 'https://www.rawpixel.com/image/5944938/free-public-domain-cc0-photo' },
 ]

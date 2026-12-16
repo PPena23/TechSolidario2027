@@ -168,7 +168,7 @@ const statusTone: Record<string, string> = {
   'Em dia': 'bg-green-tint text-green-strong', Aprovada: 'bg-green-tint text-green-strong', Confirmado: 'bg-green-tint text-green-strong', Publicada: 'bg-green-tint text-green-strong', 'Com vagas': 'bg-green-tint text-green-strong', Ativo: 'bg-green-tint text-green-strong',
   Nova: 'bg-brand-tint text-brand-deep', 'Em análise': 'bg-brand-tint text-brand-deep', 'Em conversa': 'bg-brand-tint text-brand-deep', 'Em preparação': 'bg-brand-tint text-brand-deep',
   'Atenção': 'bg-orange-tint text-orange-strong', 'Lista de espera': 'bg-orange-tint text-orange-strong', 'Quase cheia': 'bg-orange-tint text-orange-strong', 'A publicar': 'bg-orange-tint text-orange-strong',
-  Lotada: 'bg-navy text-white',
+  Formada: 'bg-navy text-white',
 }
 export function Status({ children }: { children: string }) {
   return <Badge className={cn('rounded-md', statusTone[children] ?? 'bg-secondary text-navy')}>{children}</Badge>

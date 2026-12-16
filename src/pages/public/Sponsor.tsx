@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
 
 const ways = [
   { id: 'Uma pessoa', icon: UserRound, title: 'Uma pessoa', text: 'Doe um equipamento novo ou em bom estado, como monitor, teclado ou fone.', ask: 'Fone com microfone' },
-  { id: 'Um grupo', icon: UsersRound, title: 'Um grupo', text: 'Família, turma, igreja ou time: junte as pessoas e apadrinhem uma máquina juntos.', ask: 'Um computador completo' },
-  { id: 'Uma empresa', icon: Building2, title: 'Uma empresa', text: 'Assuma um ou mais computadores, a rede da sala ou o kit de gravação.', ask: 'Um computador completo' },
+  { id: 'Um grupo', icon: UsersRound, title: 'Um grupo', text: 'Família, turma, igreja ou time: junte as pessoas e apadrinhem uma máquina juntos.', ask: 'Um computador' },
+  { id: 'Uma empresa', icon: Building2, title: 'Uma empresa', text: 'Assuma um ou mais computadores, a rede da sala ou o kit de gravação.', ask: 'Um computador' },
 ]
 
 export function Sponsor() {
@@ -54,8 +54,8 @@ export function Sponsor() {
             <h2 className="t-title">Por que trocar as máquinas</h2>
             <div className="mt-6 space-y-4 text-lg">
               <p>Os computadores da sala vieram de equipamentos parados, consertados por voluntários. Foi o que permitiu começar.</p>
-              <p>Eles são antigos e precisam ser renovados para acompanhar cursos de inteligência artificial, vídeo e criação de aplicativos.</p>
-              <p className="font-semibold">Com 13 máquinas iguais, cada pessoa da turma tem a sua, e o professor ensina a mesma tela para todos.</p>
+              <p>Eles são antigos e precisam ser renovados para acompanhar os cursos de programação, sites e inteligência artificial.</p>
+              <p className="font-semibold">Com 13 máquinas iguais, cada uma das 12 pessoas da turma tem a sua e sobra uma de apoio.</p>
             </div>
           </Reveal>
         </div>
@@ -83,7 +83,7 @@ export function Sponsor() {
             <form className="grid gap-5 rounded-xl bg-ground p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); demoToast('Intenção de apoio registrada no exemplo') }}>
               <Field label={who.id === 'Uma empresa' ? 'Nome da empresa' : 'Seu nome'} name="nome" required className="sm:col-span-2" />
               <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
-              <SelectField key={who.id} label="O que você quer apadrinhar?" name="item" defaultValue={who.ask} options={['Um computador completo', 'Mais de um computador', 'Rede da sala', 'Kit de gravação', 'Fone com microfone', 'Quero conversar primeiro']} />
+              <SelectField key={who.id} label="O que você quer apadrinhar?" name="item" defaultValue={who.ask} options={['Um computador', 'Mais de um computador', 'Rede da sala', 'Kit de gravação', 'Fone com microfone', 'Quero conversar primeiro']} />
               <TextField label="Recado (opcional)" name="recado" className="sm:col-span-2" />
               <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
                 <Button size="lg">Enviar intenção de apoio</Button>

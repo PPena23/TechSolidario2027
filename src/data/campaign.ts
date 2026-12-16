@@ -9,7 +9,7 @@ export const UNITS = 13
 export type CampaignItem = { name: string; detail: string; qty: number; unit: number; funded: number }
 
 export const items: CampaignItem[] = [
-  { name: 'Computador completo', detail: 'Gabinete, monitor, teclado e mouse', qty: UNITS, unit: 3000, funded: 5 },
+  { name: 'Computador', detail: 'Ryzen 5 5600GT, placa-mãe A520M, 16 GB de memória e monitor Full HD. SSD, teclado e mouse a sala já tem.', qty: UNITS, unit: 3000, funded: 5 },
   { name: 'Proteção elétrica', detail: 'Um nobreak por bancada', qty: 13, unit: 250, funded: 0 },
   { name: 'Rede da sala', detail: 'Switch, cabos e pontos de rede', qty: 1, unit: 1850, funded: 1 },
   { name: 'Fone com microfone', detail: 'Para videoaulas e acessibilidade', qty: 13, unit: 90, funded: 0 },

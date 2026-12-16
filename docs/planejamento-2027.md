@@ -1,0 +1,102 @@
+# Tech Solidário 2027: mapa de acompanhamento
+
+## Decisões registradas
+
+- Cursos presenciais na Casa da Cultura, de segunda a quinta, das 19h15 às 21h, um por noite.
+- Cada turma fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
+- O conteúdo das aulas é produzido no ChatGPT e publicado depois no portal do aluno.
+- Antes de abrir a arrecadação, definir formalmente quem recebe e administra os recursos.
+
+| Dia | Curso | Temas |
+| --- | --- | --- |
+| Segunda | Programação do Zero | Lógica, fundamentos, algoritmos, primeiros projetos |
+| Terça | Criação de Sites | HTML, CSS, JavaScript, construção e publicação |
+| Quarta | Informática do Zero | Computador, Windows, digitação, internet, arquivos, escritório |
+| Quinta | Aplicativos, IA e Automação | Ferramentas digitais, IA, produtividade, automações |
+
+A ordem dos dias ainda precisa ser confirmada.
+
+## Ordem de prioridade
+
+1. Auditoria do sistema construído.
+2. Correção de falhas e segurança.
+3. Revisão do site institucional e do portal do aluno.
+4. Ementas e cronogramas dos cursos.
+5. Produção das aulas.
+6. Validação da campanha Apadrinhe um Computador.
+7. Contato com empresas.
+8. Preparação do laboratório e início das turmas.
+
+## Acompanhamento das 12 frentes
+
+### 01. Site institucional
+- [ ] Revisar páginas e navegação
+- [ ] Revisar textos e identidade visual
+- [ ] Validar responsividade
+- [ ] Revisar SEO e publicação
+
+### 02. Portal do aluno
+- [ ] Validar cadastro e login
+- [ ] Validar cursos e aulas
+- [ ] Validar atividades e avaliações
+- [ ] Validar certificados e progresso
+
+### 03. Cursos
+- [ ] Fechar ementas
+- [ ] Definir carga horária
+- [ ] Organizar cronogramas
+- [ ] Definir vagas e turmas (limite de 12 definido; falta confirmar dias e início)
+
+### 04. Produção de aulas (ChatGPT)
+- [ ] Criar modelo de aula
+- [ ] Produzir apostilas
+- [ ] Criar exercícios e quizzes
+- [ ] Revisar e publicar conteúdos
+
+### 05. Apadrinhamento
+- [ ] Validar orçamento
+- [ ] Definir recebimento dos recursos
+- [ ] Finalizar apresentação
+- [ ] Publicar acompanhamento da campanha
+
+### 06. Empresas e parceiros
+- [ ] Mapear empresas
+- [ ] Finalizar carta de apresentação
+- [ ] Organizar contatos
+- [ ] Acompanhar respostas
+
+### 07. Administração
+- [ ] Revisar módulos administrativos
+- [ ] Validar permissões
+- [ ] Testar relatórios
+- [ ] Documentar processos
+
+### 08. Infraestrutura
+- [ ] Conferir inventário (15 SSDs: 13 em uso, 2 de reserva)
+- [ ] Validar cotações
+- [ ] Preparar laboratório
+- [ ] Instalar e testar equipamentos
+
+### 09. Comunicação
+- [ ] Definir calendário editorial
+- [ ] Preparar artes
+- [ ] Organizar redes sociais
+- [ ] Divulgar resultados
+
+### 10. Financeiro e transparência
+- [ ] Definir controles financeiros
+- [ ] Organizar comprovantes
+- [ ] Criar relatórios
+- [ ] Publicar prestações de contas
+
+### 11. Impacto social
+- [ ] Definir indicadores
+- [ ] Atualizar dados de atendimento
+- [ ] Registrar resultados
+- [ ] Preparar relatório institucional
+
+### 12. Tecnologia e segurança
+- [ ] Revisar banco de dados
+- [ ] Testar backups
+- [ ] Auditar permissões
+- [ ] Realizar testes de segurança

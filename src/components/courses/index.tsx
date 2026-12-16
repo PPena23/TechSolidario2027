@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Clock, UserRound } from 'lucide-react'
 import { Keycap } from '@/components/brand'
 import { LessonKeys, Photo } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { courses, type Course } from '@/data/courses'
+import { type Course } from '@/data/courses'
 import { pct, type Enrolment } from '@/data/student'
-import { cn } from '@/lib/utils'
 
 /** Cartão de curso do portal público. */
 export function CourseCard({ course }: { course: Course }) {
@@ -28,42 +26,6 @@ export function CourseCard({ course }: { course: Course }) {
         <span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver o curso <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
       </div>
     </article>
-  )
-}
-
-/** A semana de cursos: uma tecla por dia, com a foto do curso em foco ao lado. */
-export function CourseWeek() {
-  const [on, setOn] = useState(0)
-  return (
-    <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
-      <ul className="space-y-3">
-        {courses.map((c, i) => (
-          <li key={c.slug}>
-            <Link
-              to={`/cursos/${c.slug}`}
-              onMouseEnter={() => setOn(i)}
-              onFocus={() => setOn(i)}
-              className={cn('group grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3 rounded-xl bg-white p-5 transition-colors sm:grid-cols-[auto_1fr_auto] md:p-6', on === i && 'lg:bg-navy lg:text-white')}
-            >
-              <Keycap tone={c.tone} size="lg" className="max-sm:h-14 max-sm:min-w-14 max-sm:text-lg">{c.dayShort}</Keycap>
-              <span>
-                <span className="block text-[1.3125rem] leading-tight font-bold [font-stretch:88%]">{c.title}</span>
-                <span className={cn('mt-1.5 block text-muted-foreground', on === i && 'lg:text-on-navy')}>{c.time}. {c.level}.</span>
-              </span>
-              <ArrowRight className="size-6 transition-transform group-hover:translate-x-1 max-sm:hidden" aria-hidden="true" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="relative hidden lg:block" aria-hidden="true">
-        {courses.map((c, i) => (
-          <figure key={c.slug} className={cn('absolute inset-0 overflow-hidden rounded-xl transition-opacity duration-300', on === i ? 'opacity-100' : 'opacity-0')}>
-            <img src={c.photo} alt="" className="size-full object-cover" />
-            <figcaption className="absolute bottom-3 left-3 rounded-md bg-navy px-2.5 py-1 text-[0.8125rem] font-semibold text-white">Foto de referência</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
   )
 }
 

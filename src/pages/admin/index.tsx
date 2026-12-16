@@ -13,7 +13,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { active, ages, applications, applicationsByWeek, attendanceByWeek, avgAttendance, desks, documents, reviewing, SEATS, seatsTotal, students, totalApplications, turmas, waitingTotal } from '@/data/admin'
 import { GOAL, items, money, percent, pledges, raised, unitsFunded, UNITS, weekly } from '@/data/campaign'
-import { courses } from '@/data/courses'
+import { CLASS_LIMIT, CLASS_TIME, courses } from '@/data/courses'
 import { contact, news, partners } from '@/data/site'
 import { cn } from '@/lib/utils'
 
@@ -50,8 +50,8 @@ const Export = () => <Button variant="outline" onClick={() => demoToast('A plani
 function Seats({ n }: { n: number }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="flex gap-[2px]" aria-hidden="true">{Array.from({ length: SEATS }, (_, i) => <span key={i} className={cn('h-4 w-[6px] rounded-[2px]', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
-      <span className="w-16 text-right tabular-nums">{n} de {SEATS}</span>
+      <span className="flex gap-[2px]" aria-hidden="true">{Array.from({ length: CLASS_LIMIT }, (_, i) => <span key={i} className={cn('h-4 w-[6px] rounded-[2px]', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
+      <span className="w-16 text-right tabular-nums">{n} de {CLASS_LIMIT}</span>
     </span>
   )
 }
@@ -66,18 +66,18 @@ export function Dashboard() {
     <>
       <AppHeading title="Painel" lead={`${reviewing} inscrições aguardam resposta e ${waitingTotal} pessoas estão na lista de espera.`} action={<Button asChild><Link to="/admin/inscricoes">Responder inscrições</Link></Button>} />
       <KpiRow>
-        <Stat label="Matriculados" value={active} hint={`de ${seatsTotal} lugares nas 4 turmas`} />
+        <Stat label="Matriculados" value={active} hint={`de ${seatsTotal} vagas nas 4 turmas`} />
         <Stat label="Inscrições no ciclo" value={totalApplications} hint="desde 4 de janeiro" />
         <Stat label="Presença média" value={`${avgAttendance}%`} hint="mínimo esperado: 75%" />
         <Stat label="Campanha" value={`${percent}%`} hint={`${money(raised)} de ${money(GOAL)}`} />
       </KpiRow>
       <div className="mt-5 grid gap-5 xl:grid-cols-[1.35fr_1fr]">
-        <Panel title="Sala hoje" note="Segunda-feira, 19h30. Informática com IA." action={<PanelLink to="/admin/turmas">Ver turmas</PanelLink>}><LabStatus desks={desks} /></Panel>
+        <Panel title="Sala hoje" note="Quarta-feira, 19h15. Informática do Zero." action={<PanelLink to="/admin/turmas">Ver turmas</PanelLink>}><LabStatus desks={desks} /></Panel>
         <Panel title="Inscrições novas" action={<PanelLink to="/admin/inscricoes">Ver todas</PanelLink>}>
           <ul className="divide-y">{fresh.map((a) => <li key={a.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><div className="min-w-0 flex-1"><p className="font-semibold">{a.name}, {a.age} anos</p><p className="text-[0.9375rem] text-muted-foreground">{a.course}. {a.level}.</p></div><Button size="sm" variant="outline" onClick={() => demoToast(`Inscrição de ${a.name} aberta`)}>Abrir</Button></li>)}</ul>
         </Panel>
         <Panel title="Inscrições por semana" note={`${totalApplications} desde 4 de janeiro`}><Columns data={applicationsByWeek} unit="inscrições" summary="Inscrições por semana, de 4 de janeiro a 22 de fevereiro. O pico foi 12, na semana de 18 de janeiro." /></Panel>
-        <Panel title="Lugares por turma" note="Um lugar por computador da sala">
+        <Panel title="Vagas por turma" note={`A turma fecha com ${CLASS_LIMIT} pessoas`}>
           <ul className="space-y-5">{turmas.map((t) => <li key={t.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5"><span><span className="block font-semibold">{t.course}</span><span className="text-[0.9375rem] text-muted-foreground">{t.day}{t.waiting > 0 && `, ${t.waiting} em espera`}</span></span><Seats n={t.enrolled} /></li>)}</ul>
         </Panel>
       </div>
@@ -106,7 +106,7 @@ export function Indicators() {
 export function Courses() {
   return (
     <>
-      <AppHeading title="Cursos" lead="Os quatro cursos previstos para o novo ciclo." action={<NewDialog label="Novo curso" title="Novo curso"><Field label="Nome do curso" name="nome" required className="sm:col-span-2" /><SelectField label="Dia" name="dia" options={['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado']} /><Field label="Horário" name="hora" placeholder="19h30 às 21h" /><TextField label="Descrição" name="desc" className="sm:col-span-2" /></NewDialog>} />
+      <AppHeading title="Cursos" lead="Os quatro cursos previstos para o novo ciclo." action={<NewDialog label="Novo curso" title="Novo curso"><Field label="Nome do curso" name="nome" required className="sm:col-span-2" /><SelectField label="Dia" name="dia" options={['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado']} /><Field label="Horário" name="hora" defaultValue={CLASS_TIME} /><TextField label="Descrição" name="desc" className="sm:col-span-2" /></NewDialog>} />
       <ul className="grid gap-5 lg:grid-cols-2">
         {courses.map((c, i) => (
           <li key={c.slug} className="flex flex-col rounded-xl border bg-white p-5 md:p-6">
@@ -123,9 +123,9 @@ export function Courses() {
 export function Classes() {
   return (
     <>
-      <AppHeading title="Turmas" lead={`Cada turma tem ${SEATS} lugares, um por computador.`} action={<NewDialog label="Nova turma" title="Nova turma"><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /><Field label="Início das aulas" name="inicio" type="date" /><Field label="Lugares" name="lugares" type="number" inputMode="numeric" defaultValue={SEATS} /></NewDialog>} />
+      <AppHeading title="Turmas" lead={`Cada turma fecha com ${CLASS_LIMIT} pessoas. A sala tem ${SEATS} computadores: um fica de apoio.`} action={<NewDialog label="Nova turma" title="Nova turma"><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /><Field label="Início das aulas" name="inicio" type="date" /><Field label="Vagas" name="lugares" type="number" inputMode="numeric" max={CLASS_LIMIT} defaultValue={CLASS_LIMIT} /></NewDialog>} />
       <DataTable rows={turmas} caption="Turmas do ciclo" filter={{ label: 'Situação', get: (t) => t.status }} search={(t) => `${t.course} ${t.day}`} searchLabel="Buscar turma" columns={[
-        { head: 'Curso', main: true, cell: (t) => t.course }, { head: 'Dia', cell: (t) => t.day }, { head: 'Lugares ocupados', cell: (t) => <Seats n={t.enrolled} /> }, { head: 'Espera', right: true, cell: (t) => t.waiting }, { head: 'Presença', right: true, cell: (t) => `${t.attendance}%` }, { head: 'Professor', cell: (t) => <span className="text-muted-foreground">{t.teacher}</span> }, { head: 'Situação', cell: (t) => <Status>{t.status}</Status> }, { head: 'Ações', right: true, cell: (t) => <RowMenu name={t.course} actions={['Fazer chamada', 'Ver estudantes', 'Editar turma']} /> },
+        { head: 'Curso', main: true, cell: (t) => t.course }, { head: 'Dia', cell: (t) => t.day }, { head: 'Vagas ocupadas', cell: (t) => <Seats n={t.enrolled} /> }, { head: 'Espera', right: true, cell: (t) => t.waiting }, { head: 'Presença', right: true, cell: (t) => `${t.attendance}%` }, { head: 'Professor', cell: (t) => <span className="text-muted-foreground">{t.teacher}</span> }, { head: 'Situação', cell: (t) => <Status>{t.status}</Status> }, { head: 'Ações', right: true, cell: (t) => <RowMenu name={t.course} actions={['Fazer chamada', 'Ver estudantes', 'Editar turma']} /> },
       ]} />
       <section className="mt-10">
         <h2 className="mb-4 text-xl">Semana na sala</h2>
@@ -156,7 +156,7 @@ export function Students() {
 export function Applications() {
   return (
     <>
-      <AppHeading title="Inscrições" lead="As mais novas primeiro. Quando a turma lota, a pessoa vai para a lista de espera." action={<Export />} />
+      <AppHeading title="Inscrições" lead="As mais novas primeiro. Quando a turma fecha com 12 pessoas, quem chega vai para a lista de espera." action={<Export />} />
       <KpiRow><Stat label="Recebidas" value={totalApplications} /><Stat label="Matriculadas" value={active} /><Stat label="Aguardando resposta" value={reviewing} /><Stat label="Lista de espera" value={waitingTotal} /></KpiRow>
       <div className="mt-6">
         <DataTable rows={applications} caption="Inscrições recentes" search={(a) => `${a.name} ${a.course}`} searchLabel="Buscar por nome ou curso" filter={{ label: 'Situação', get: (a) => a.status }} columns={[

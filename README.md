@@ -34,7 +34,7 @@ src/
   components/brand     logo, teclas e laboratório de 13 computadores
   components/shared    peças usadas nas três áreas
   components/charts    gráficos (Recharts)
-  components/courses   cartões e grade de cursos
+  components/courses   cartões de curso e inscrição
   layouts              navegação de cada área
   pages                telas: public, student e admin
   data                 todo o conteúdo e os dados de exemplo
@@ -46,7 +46,7 @@ public/img             fotos, logos de parceiros e marca
 | Arquivo | Conteúdo |
 | --- | --- |
 | `src/data/site.ts` | Real: contatos, história, parceiros, notícias e créditos das fotos |
-| `src/data/courses.ts` | Cursos e dias tirados da grade do projeto; confirmar antes de publicar |
+| `src/data/courses.ts` | Cursos, horário e limite de 12 por turma conforme o planejamento de 2027. Inscritos fictícios e lista de aulas provisória |
 | `src/data/campaign.ts` | Meta de R$ 48.000 real; arrecadação e divisão por item fictícias |
 | `src/data/student.ts` | Fictício |
 | `src/data/admin.ts` | Fictício |
@@ -59,5 +59,6 @@ As fotos marcadas como "Foto de referência" vêm de acervos abertos, com crédi
 
 - Remover a faixa de protótipo e a marcação `noindex` do `index.html`.
 - Trocar os dados fictícios e as fotos de referência.
-- Confirmar horários, cursos, lista de parceiros e orçamento.
+- Trocar a lista provisória de aulas pelo programa definitivo.
+- Confirmar o dia de cada curso, a lista de parceiros e orçamento.
 - Implementar login, banco de dados e o envio dos formulários.
