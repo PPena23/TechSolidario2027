@@ -6,6 +6,13 @@
 - Os cursos duram 12 semanas: 21 horas na sala e cerca de 6 horas online. Início em 11 de janeiro de 2027 (segunda), e nos dias 12, 13 e 14 para os outros cursos.
 - A turma começa com pelo menos 7 inscritos e fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
 - A foto é obrigatória no cadastro, aparece no perfil do aluno e não pode ser trocada por ele.
+- Para alunos a partir de 10 anos que já sabem ler e escrever. Menores de 18 precisam do responsável.
+- Obrigatórios na matrícula: foto, nome, telefone com WhatsApp, endereço, idade e Gmail.
+- Quem não tem Gmail reserva a vaga e cria a conta em casa (`/criar-gmail`) ou na acolhida. A matrícula só é concluída com o Gmail.
+- A primeira aula começa com a acolhida: apresentação do sistema e criação do Gmail.
+- Para concluir a inscrição é obrigatório seguir o canal no YouTube e o Instagram. Para menores, quem segue é o responsável.
+- O sistema começa do zero, sem alunos. Os dados fictícios saem quando o banco entrar.
+- Site em techsolidario.com.br, aulas em ead.techsolidario.com.br, hospedagem na Hostinger, vídeos no YouTube e banco de dados no Supabase. Plano em `docs/fase-2-producao.md`.
 - Todos os gabinetes serão reaproveitados.
 - A sala terá 13 computadores. O 13º fica de apoio e pode ser usado por quem precisar.
 - Realização: Prefeitura Municipal de Serra Azul. Apoio: Casa da Cultura de Serra Azul.

@@ -18,6 +18,7 @@ export const fronts: Group[] = [
 
 /** Calendário de implantação, com início das aulas em 11 de janeiro de 2027. */
 export const launch: Group[] = [
+  { id: 'noar', title: 'Até 10 de janeiro: sistema no ar', tasks: ['Criar o banco de dados no Supabase', 'Ligar a entrada com a conta do Google', 'Salvar inscrições e fotos com acesso restrito', 'Publicar a política de privacidade', 'Publicar o portal do aluno em ead.techsolidario.com.br', 'Publicar o site em techsolidario.com.br', 'Testar cópia de segurança e permissões'] },
   { id: 's1', title: '14 a 20 de dezembro: planejamento', tasks: ['Fechar as quatro matrizes curriculares', 'Definir as ferramentas de cada curso', 'Criar a identidade visual dos cursos', 'Criar o padrão de roteiro das aulas', 'Abrir inscrições e divulgar as turmas'] },
   { id: 's2', title: '21 a 27 de dezembro: conteúdo', tasks: ['Criar os 48 planos de encontro', 'Elaborar os exercícios', 'Criar os projetos finais', 'Produzir as primeiras apresentações', 'Escrever os primeiros 16 roteiros dos avatares'] },
   { id: 's3', title: '28 de dezembro a 3 de janeiro: vídeos e plataforma', tasks: ['Criar o avatar oficial e sua voz', 'Produzir os primeiros 16 vídeos', 'Criar as capas dos cursos', 'Organizar os módulos na plataforma', 'Cadastrar os exercícios', 'Configurar o acompanhamento de progresso'] },

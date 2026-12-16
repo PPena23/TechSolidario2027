@@ -37,6 +37,11 @@ export const CLASS_LIMIT = 12
 /** Mínimo de inscritos para a turma acontecer. */
 export const CLASS_MIN = 7
 
+/** Idade mínima para se inscrever. Também é preciso saber ler e escrever. */
+export const MIN_AGE = 10
+/** No Brasil, o Google só permite gerenciar a própria conta a partir desta idade. */
+export const GOOGLE_MIN_AGE = 13
+
 /** Primeira semana de aulas: cada curso começa no seu dia. */
 export const START = '11 de janeiro de 2027'
 export const firstClass: Record<string, string> = { Seg: '11 de janeiro de 2027', Ter: '12 de janeiro de 2027', Qua: '13 de janeiro de 2027', Qui: '14 de janeiro de 2027' }
@@ -125,7 +130,7 @@ const base: Omit<Course, 'lessons'>[] = [
     dayShort: 'Qua',
     time: CLASS_TIME,
     level: 'Para quem nunca usou computador',
-    audience: 'Iniciantes de qualquer idade',
+    audience: 'Iniciantes, mesmo quem nunca usou um computador',
     summary: 'Computador, Windows, digitação, internet, arquivos e ferramentas de escritório, com calma e desde o começo.',
     topics: ['Computador e Windows', 'Digitação', 'Internet', 'Arquivos e pastas', 'Ferramentas de escritório'],
     bring: 'Só a vontade de aprender. O computador é da sala.',

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react'
-import { InstagramIcon } from '@/components/brand'
+import { InstagramIcon, YoutubeIcon } from '@/components/brand'
 import { Consent, demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
@@ -180,6 +180,7 @@ export function Contact() {
     { icon: MessageCircle, title: 'WhatsApp', text: contact.whatsapp, href: contact.whatsappUrl, hint: 'O jeito mais rápido' },
     { icon: Mail, title: 'E-mail', text: contact.email, href: `mailto:${contact.email}`, hint: 'Para propostas e documentos' },
     { icon: InstagramIcon, title: 'Instagram', text: contact.instagram, href: contact.instagramUrl, hint: 'Novidades e bastidores' },
+    { icon: YoutubeIcon, title: 'YouTube', text: contact.youtube, href: contact.youtubeUrl, hint: 'Os vídeos do projeto' },
   ]
   return (
     <>

@@ -9,6 +9,8 @@ export const contact = {
   whatsappUrl: 'https://wa.me/5516991975558',
   instagram: '@tech.solidario',
   instagramUrl: 'https://www.instagram.com/tech.solidario/',
+  youtube: '@TechSolidario',
+  youtubeUrl: 'https://www.youtube.com/@TechSolidario',
   place: 'Casa da Cultura de Serra Azul',
   city: 'Serra Azul, São Paulo',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Casa+da+Cultura+Serra+Azul+SP',

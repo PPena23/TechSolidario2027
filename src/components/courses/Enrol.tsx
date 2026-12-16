@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { Check } from 'lucide-react'
-import { Keycap } from '@/components/brand'
-import { Consent, DemoNote, Field, PhotoField, SelectField } from '@/components/shared'
+import { Check, ExternalLink } from 'lucide-react'
+import { InstagramIcon, Keycap, YoutubeIcon } from '@/components/brand'
+import { StudentFields } from '@/components/courses/StudentFields'
+import { Consent, DemoNote, SelectField } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { CLASS_LIMIT, CLASS_MIN, courses, signups, type Course } from '@/data/courses'
+import { contact } from '@/data/site'
 import { cn } from '@/lib/utils'
 
 /** Situação da turma em uma frase. */
@@ -28,6 +30,40 @@ function SeatKeys({ taken, mine }: { taken: number; mine: boolean }) {
   )
 }
 
+const channels = [
+  { name: 'YouTube', handle: contact.youtube, url: contact.youtubeUrl, icon: YoutubeIcon, field: 'segue-youtube', done: 'Já me inscrevi no canal' },
+  { name: 'Instagram', handle: contact.instagram, url: contact.instagramUrl, icon: InstagramIcon, field: 'segue-instagram', done: 'Já sigo o perfil' },
+]
+
+/** Última etapa: seguir os canais do projeto. É uma declaração, as redes não permitem conferir. */
+function FollowStep({ minor, onBack, onDone }: { minor: boolean; onBack: () => void; onDone: () => void }) {
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { title.current?.focus() }, [])
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onDone() }}>
+      <h3 ref={title} tabIndex={-1} className="t-heading outline-none">Falta seguir nossos canais</h3>
+      <p className="mt-3 text-lg">Os vídeos das aulas ficam no YouTube e os avisos saem no Instagram. Abra os dois, siga e marque abaixo para concluir.</p>
+      <p className="mt-3 text-muted-foreground">{minor ? 'Como a inscrição é de menor de idade, quem segue é o responsável, com a própria conta.' : 'Não usa uma dessas redes? Alguém da família pode seguir por você.'}</p>
+      <ul className="mt-6 space-y-4">
+        {channels.map((c) => (
+          <li key={c.name} className="rounded-xl bg-ground p-5">
+            <a href={c.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-4 text-lg font-bold hover:underline">
+              <c.icon className="size-8 shrink-0 text-brand-strong" />
+              <span className="min-w-0 flex-1">Abrir o {c.name}<span className="block text-base font-normal text-muted-foreground">{c.handle}</span></span>
+              <ExternalLink className="size-5 shrink-0" aria-label="abre em outra aba" />
+            </a>
+            <div className="mt-3"><Consent name={c.field}>{c.done}</Consent></div>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Button size="lg">Concluir inscrição</Button>
+        <Button type="button" size="lg" variant="outline" onClick={onBack}>Voltar aos dados</Button>
+      </div>
+    </form>
+  )
+}
+
 /**
  * Inscrição presencial. A turma se forma com 12 pessoas; a partir daí o mesmo
  * formulário passa a receber a lista de espera. Com `fixed`, não há escolha de curso.
@@ -37,6 +73,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
   const [mine, setMine] = useState<Record<string, 'vaga' | 'espera'>>({})
   const [sent, setSent] = useState(false)
   const [minor, setMinor] = useState(false)
+  const [following, setFollowing] = useState(false)
   const result = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (sent) result.current?.focus() }, [sent])
 
@@ -44,7 +81,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
   const course = courses.find((c) => c.slug === slug)!
   const taken = takenOf(slug)
   const full = taken >= CLASS_LIMIT
-  const pick = (s: string) => { setSlug(s); setSent(false); setMinor(false) }
+  const pick = (s: string) => { setSlug(s); setSent(false); setMinor(false); setFollowing(false) }
 
   return (
     <div className={cn('grid gap-6', !fixed && 'lg:grid-cols-[1fr_1.15fr] lg:gap-10')}>
@@ -93,21 +130,22 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
         ) : mine[slug] ? (
           <p className="text-lg font-semibold">{mine[slug] === 'vaga' ? 'Você já tem uma vaga neste curso.' : 'Você já está na lista de espera deste curso.'}{!fixed && ' Escolha outro para fazer mais uma inscrição.'}</p>
         ) : (
-          <form key={slug} className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setMine({ ...mine, [slug]: full ? 'espera' : 'vaga' }); setSent(true); setMinor(false) }}>
+          <>
+          {following && <FollowStep minor={minor} onBack={() => setFollowing(false)} onDone={() => { setMine({ ...mine, [slug]: full ? 'espera' : 'vaga' }); setSent(true); setMinor(false); setFollowing(false) }} />}
+          {/* Continua montado na última etapa para não perder o que foi preenchido. */}
+          <form key={slug} className={following ? 'hidden' : 'grid gap-5 sm:grid-cols-2'} onSubmit={(e) => { e.preventDefault(); setFollowing(true) }}>
             <p className="text-xl font-bold sm:col-span-2">{fixed ? 'Seus dados' : `2. Seus dados para ${course.short}`}</p>
             {full && <p className="sm:col-span-2">As {CLASS_LIMIT} vagas já foram preenchidas. Deixe seu contato: chamamos você se alguém desistir ou se abrir outra turma.</p>}
-            <PhotoField className="sm:col-span-2" />
-            <Field label="Nome de quem vai estudar" name="nome" autoComplete="name" required className="sm:col-span-2" />
-            <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
-            <SelectField label="Idade" name="idade" options={['18 a 29', '30 a 59', '60 ou mais', 'Até 17 anos']} onChange={(e) => setMinor(e.target.value === 'Até 17 anos')} />
-            {minor && <Field label="Nome do responsável" hint="Quem tem menos de 18 anos precisa da autorização do responsável." name="responsavel" required className="sm:col-span-2" />}
+            <StudentFields onAge={(n) => setMinor(n > 0 && n < 18)} />
             <SelectField label="Como você usa o computador hoje?" name="nivel" options={['Nunca usei', 'Sei o básico', 'Uso bem e quero evoluir']} className="sm:col-span-2" />
-            <Consent>Autorizo o Tech Solidário a usar estes dados e a foto no cadastro do curso e para falar comigo.</Consent>
+            <Consent name="alfabetizado">Quem vai estudar sabe ler e escrever.</Consent>
+            <Consent>{minor ? 'Sou responsável por quem vai estudar, autorizo a participação e o uso destes dados e da foto no cadastro do curso e para contato.' : 'Autorizo o Tech Solidário a usar estes dados e a foto no cadastro do curso e para falar comigo.'}</Consent>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-              <Button size="lg">{full ? 'Entrar na lista de espera' : 'Fazer inscrição'}</Button>
+              <Button size="lg">Continuar</Button>
               {!fixed && <Link to={`/cursos/${slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver detalhes do curso</Link>}
             </div>
           </form>
+          </>
         )}
       </div>
     </div>

@@ -7,7 +7,7 @@ import { EnrolForm } from '@/components/courses/Enrol'
 import { Choice, PageHero, Photo, SectionTitle } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { contact } from '@/data/site'
-import { certificateRules, CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courseBySlug, courses, firstClass, grading, WORKLOAD } from '@/data/courses'
+import { certificateRules, CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courseBySlug, courses, firstClass, grading, MIN_AGE, WORKLOAD } from '@/data/courses'
 import { NotFound } from './Other'
 
 const areas = ['Todos', 'Primeiros passos', 'Programação e sites', 'Produtividade'] as const
@@ -68,7 +68,7 @@ export function Courses() {
 export function CourseDetail() {
   const c = courseBySlug(useParams().slug)
   if (!c) return <NotFound />
-  const facts = [['Quando', `${c.day}, ${c.time}`], ['Onde', contact.place], ['Duração', `${WORKLOAD.weeks} semanas, uma aula por semana`], ['Carga horária', `${WORKLOAD.inPerson} horas na sala e cerca de ${WORKLOAD.online} horas online`], ['Começa em', firstClass[c.dayShort]], ['Vagas', `De ${CLASS_MIN} a ${CLASS_LIMIT} pessoas por turma`], ['Ferramentas', c.tools], ['Para quem', c.audience], ['O que levar', c.bring], ['Quanto custa', 'Nada. É gratuito.']]
+  const facts = [['Quando', `${c.day}, ${c.time}`], ['Onde', contact.place], ['Duração', `${WORKLOAD.weeks} semanas, uma aula por semana`], ['Carga horária', `${WORKLOAD.inPerson} horas na sala e cerca de ${WORKLOAD.online} horas online`], ['Começa em', firstClass[c.dayShort]], ['Vagas', `De ${CLASS_MIN} a ${CLASS_LIMIT} pessoas por turma`], ['Ferramentas', c.tools], ['Para quem', c.audience], ['Requisitos', `Ter a partir de ${MIN_AGE} anos, saber ler e escrever e ter um Gmail`], ['O que levar', c.bring], ['Quanto custa', 'Nada. É gratuito.']]
   return (
     <>
       <PageHero title={c.title} lead={c.summary} photo={c.photo} alt={c.alt} credit>
@@ -84,6 +84,7 @@ export function CourseDetail() {
             </ul>
             <h2 className="t-title mt-16">As {c.weeks.length} semanas</h2>
             <p className="mt-3 text-muted-foreground">Toda aula termina com algo feito por você. O programa pode mudar de acordo com a turma.</p>
+            <p className="mt-5 rounded-lg bg-brand-tint p-5 text-lg"><strong>A primeira aula começa com a acolhida.</strong> A equipe mostra o sistema e ajuda quem ainda não tem Gmail a criar o seu.</p>
             <ol className="mt-7 space-y-3">
               {c.weeks.map(([l, d], i) => <li key={l} className="flex items-center gap-4 rounded-lg bg-ground px-4 py-3"><Keycap tone={c.tone} size="sm">{i + 1}</Keycap><span className="min-w-0 sm:flex sm:flex-1 sm:items-baseline sm:justify-between sm:gap-6"><span className="block text-lg font-semibold">{l}</span><span className="block text-muted-foreground sm:text-right">{d}</span></span></li>)}
             </ol>
@@ -108,6 +109,7 @@ export function CourseDetail() {
           <div>
             <h2 className="t-title">Faça sua inscrição</h2>
             <p className="t-lead mt-4 text-muted-foreground">A turma é presencial, começa com pelo menos {CLASS_MIN} inscritos e fecha com {CLASS_LIMIT}. Depois disso, as inscrições vão para a lista de espera.</p>
+            <p className="mt-4 text-lg">Para alunos a partir de {MIN_AGE} anos que já sabem ler e escrever.</p>
           </div>
           <EnrolForm key={c.slug} fixed={c} />
         </div>

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Download, MoreHorizontal, Pencil, Plus } from 'lucide-react'
 import { Keycap, LabStatus } from '@/components/brand'
 import { Bars, Columns, Trend } from '@/components/charts'
-import { AppHeading, Choice, demoToast, Field, Panel, PhotoField, PanelLink, ProgressBar, SelectField, Stat, Status, TextField } from '@/components/shared'
+import { AppHeading, Choice, demoToast, Field, Panel, PanelLink, ProgressBar, SelectField, Stat, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { DataTable } from '@/components/shared/DataTable'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { active, ages, applications, applicationsByWeek, attendanceByWeek, avgAttendance, desks, documents, reviewing, SEATS, seatsTotal, students, totalApplications, turmas, waitingTotal } from '@/data/admin'
 import { GOAL, items, money, percent, pledges, raised, unitsFunded, UNITS, weekly } from '@/data/campaign'
+import { StudentFields } from '@/components/courses/StudentFields'
 import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courses } from '@/data/courses'
 import { contact, news, partners } from '@/data/site'
 import { cn } from '@/lib/utils'
@@ -142,7 +143,7 @@ export function Students() {
   const care = students.filter((s) => s.status === 'Atenção').length
   return (
     <>
-      <AppHeading title="Estudantes" lead={`${care} pessoas desta amostra faltaram mais do que o esperado. Vale uma ligação.`} action={<><Export /><NewDialog label="Novo estudante" title="Novo estudante"><PhotoField className="sm:col-span-2" /><Field label="Nome completo" name="nome" required className="sm:col-span-2" /><Field label="Data de nascimento" name="nasc" type="date" /><Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" /><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /></NewDialog></>} />
+      <AppHeading title="Estudantes" lead={`${care} pessoas desta amostra faltaram mais do que o esperado. Vale uma ligação.`} action={<><Export /><NewDialog label="Novo estudante" title="Novo estudante"><StudentFields /><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /></NewDialog></>} />
       <DataTable rows={students} caption="Estudantes" search={(s) => `${s.name} ${s.course}`} searchLabel="Buscar por nome ou curso" filter={{ label: 'Situação', get: (s) => s.status }} columns={[
         { head: 'Nome', main: true, cell: (s) => s.name }, { head: 'Idade', right: true, cell: (s) => s.age }, { head: 'Curso', cell: (s) => s.course }, { head: 'Presença', right: true, cell: (s) => `${s.attendance}%` },
         { head: 'Progresso', cell: (s) => <span className="flex items-center gap-3"><ProgressBar value={s.progress} label={`Progresso de ${s.name}`} className="h-2 w-24" /><span className="tabular-nums">{s.progress}%</span></span> },
@@ -160,7 +161,7 @@ export function Applications() {
       <KpiRow><Stat label="Recebidas" value={totalApplications} /><Stat label="Matriculadas" value={active} /><Stat label="Aguardando resposta" value={reviewing} /><Stat label="Lista de espera" value={waitingTotal} /></KpiRow>
       <div className="mt-6">
         <DataTable rows={applications} caption="Inscrições recentes" search={(a) => `${a.name} ${a.course}`} searchLabel="Buscar por nome ou curso" filter={{ label: 'Situação', get: (a) => a.status }} columns={[
-          { head: 'Nome', main: true, cell: (a) => a.name }, { head: 'Idade', right: true, cell: (a) => a.age }, { head: 'Curso', cell: (a) => a.course }, { head: 'Experiência', cell: (a) => a.level }, { head: 'Contato', cell: (a) => a.contact }, { head: 'Recebida em', cell: (a) => <span className="tabular-nums">{a.date}</span> }, { head: 'Situação', cell: (a) => <Status>{a.status}</Status> }, { head: 'Ações', right: true, cell: (a) => <RowMenu name={a.name} actions={['Aprovar matrícula', 'Pôr na lista de espera', 'Enviar mensagem']} /> },
+          { head: 'Nome', main: true, cell: (a) => a.name }, { head: 'Idade', right: true, cell: (a) => a.age }, { head: 'Curso', cell: (a) => a.course }, { head: 'Experiência', cell: (a) => a.level }, { head: 'Gmail', cell: (a) => a.gmail ? 'Informado' : 'Criar na acolhida' }, { head: 'Recebida em', cell: (a) => <span className="tabular-nums">{a.date}</span> }, { head: 'Situação', cell: (a) => <Status>{a.status}</Status> }, { head: 'Ações', right: true, cell: (a) => <RowMenu name={a.name} actions={['Aprovar matrícula', 'Pôr na lista de espera', 'Enviar mensagem']} /> },
         ]} />
       </div>
     </>

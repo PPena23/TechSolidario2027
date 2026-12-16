@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { LogIn, Mail, MapPin, Menu, MessageCircle } from 'lucide-react'
-import { InstagramIcon, Logo } from '@/components/brand'
+import { InstagramIcon, Logo, YoutubeIcon } from '@/components/brand'
 import { PrototypeBar } from '@/components/shared'
 import { TextSize } from '@/components/shared/TextSize'
 import { Button } from '@/components/ui/button'
@@ -71,7 +71,7 @@ function Header() {
 }
 
 const footerCols = [
-  { title: 'Estudar', links: [['/cursos', 'Cursos gratuitos'], ['/aluno', 'Portal do aluno'], ['/contato', 'Tirar uma dúvida']] },
+  { title: 'Estudar', links: [['/cursos', 'Cursos gratuitos'], ['/aluno', 'Portal do aluno'], ['/criar-gmail', 'Como criar um Gmail'], ['/contato', 'Tirar uma dúvida']] },
   { title: 'Apoiar', links: [['/apadrinhe-um-computador', 'Apadrinhe um computador'], ['/parceiros', 'Empresas parceiras'], ['/transparencia', 'Transparência']] },
   { title: 'Conhecer', links: [['/sobre', 'O projeto'], ['/impacto', 'Projetos e impacto'], ['/noticias', 'Notícias']] },
 ]
@@ -87,6 +87,7 @@ function Footer() {
             <li><a href={contact.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><MessageCircle className="size-5 text-brand" aria-hidden="true" />{contact.whatsapp}</a></li>
             <li><a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><Mail className="size-5 text-brand" aria-hidden="true" />{contact.email}</a></li>
             <li><a href={contact.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><InstagramIcon className="size-5 text-brand" />{contact.instagram}</a></li>
+            <li><a href={contact.youtubeUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><YoutubeIcon className="size-5 text-brand" /><span className="sr-only">YouTube: </span>{contact.youtube}</a></li>
             <li><a href={contact.mapUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><MapPin className="size-5 text-brand" aria-hidden="true" />{contact.city}</a></li>
           </ul>
         </div>

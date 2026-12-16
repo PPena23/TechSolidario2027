@@ -283,10 +283,10 @@ export function PhotoField({ className }: { className?: string }) {
 }
 
 /** Consentimento de uso dos dados, obrigatório nos formulários. */
-export function Consent({ children }: { children: ReactNode }) {
+export function Consent({ children, name = 'consentimento' }: { children: ReactNode; name?: string }) {
   return (
     <label className="flex min-h-11 cursor-pointer items-start gap-3 sm:col-span-full">
-      <input type="checkbox" name="consentimento" required className="mt-0.5 size-5 shrink-0 accent-brand-strong" />
+      <input type="checkbox" name={name} required className="mt-0.5 size-5 shrink-0 accent-brand-strong" />
       <span>{children}</span>
     </label>
   )

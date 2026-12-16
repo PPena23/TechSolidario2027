@@ -6,7 +6,7 @@ import { history, indicators, thanks } from '@/data/site'
 
 const principles = [
   { title: 'De graça, do começo ao fim', text: 'Sem mensalidade, matrícula ou boleto. O computador e a internet são da sala.' },
-  { title: 'Para todas as idades', text: 'Crianças, jovens, adultos e idosos. Há lugar para quem nunca ligou um computador.' },
+  { title: 'A partir de 10 anos', text: 'Para quem já sabe ler e escrever: crianças, jovens, adultos e idosos. Há lugar para quem nunca ligou um computador.' },
   { title: 'No seu ritmo', text: 'Cursos livres, sem prova de entrada. Se precisar repetir uma aula, repita.' },
 ]
 

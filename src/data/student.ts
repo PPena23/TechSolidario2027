@@ -1,7 +1,7 @@
 /** PORTAL DO ALUNO: pessoa, datas, atividades e pontos são FICTÍCIOS. */
 import { CLASS_START, courseBySlug, type Course, type Tone } from './courses'
 
-export const student = { name: 'Ana Souza', first: 'Ana', photo: '/img/referencia/perfil-exemplo.webp', email: 'ana@exemplo.com', city: 'Serra Azul, SP', since: 'janeiro de 2027' }
+export const student = { name: 'Ana Souza', first: 'Ana', photo: '/img/referencia/perfil-exemplo.webp', email: 'exemplo@gmail.com', city: 'Serra Azul, SP', since: 'janeiro de 2027' }
 
 export type Enrolment = { course: Course; done: number; next: string }
 export const enrolments: Enrolment[] = [

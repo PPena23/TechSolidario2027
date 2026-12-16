@@ -56,16 +56,16 @@ export const students: Student[] = [
   { id: 'E-010', name: 'João Batista Reis', age: 67, course: 'Informática do Zero', attendance: 58, progress: 33, status: 'Atenção', since: 'fev 2027' },
 ]
 
-export type Application = { id: string; name: string; age: number; course: string; date: string; level: string; contact: string; status: string }
+export type Application = { id: string; name: string; age: number; course: string; date: string; level: string; gmail: boolean; status: string }
 export const applications: Application[] = [
-  { id: 'I-057', name: 'Karina Duarte', age: 41, course: 'Informática do Zero', date: '26/02/2027', level: 'Nunca usou computador', contact: 'WhatsApp', status: 'Nova' },
-  { id: 'I-056', name: 'Luiz Fernando Dias', age: 58, course: 'Informática do Zero', date: '26/02/2027', level: 'Sabe o básico', contact: 'WhatsApp', status: 'Nova' },
-  { id: 'I-055', name: 'Marina Costa', age: 33, course: 'Aplicativos, IA e Automação', date: '25/02/2027', level: 'Sabe o básico', contact: 'E-mail', status: 'Nova' },
-  { id: 'I-054', name: 'Nelson Pires', age: 64, course: 'Informática do Zero', date: '24/02/2027', level: 'Nunca usou computador', contact: 'Telefone', status: 'Lista de espera' },
-  { id: 'I-053', name: 'Olívia Freitas', age: 22, course: 'Criação de Sites', date: '23/02/2027', level: 'Usa bem', contact: 'WhatsApp', status: 'Em análise' },
-  { id: 'I-052', name: 'Paulo Moraes', age: 45, course: 'Programação do Zero', date: '19/02/2027', level: 'Usa bem', contact: 'E-mail', status: 'Em análise' },
-  { id: 'I-051', name: 'Rita Barbosa', age: 37, course: 'Aplicativos, IA e Automação', date: '18/02/2027', level: 'Sabe o básico', contact: 'WhatsApp', status: 'Aprovada' },
-  { id: 'I-050', name: 'Sérgio Antunes', age: 52, course: 'Informática do Zero', date: '17/02/2027', level: 'Sabe o básico', contact: 'WhatsApp', status: 'Lista de espera' },
+  { id: 'I-057', name: 'Karina Duarte', age: 41, course: 'Informática do Zero', date: '26/02/2027', level: 'Nunca usou computador', gmail: false, status: 'Nova' },
+  { id: 'I-056', name: 'Luiz Fernando Dias', age: 58, course: 'Informática do Zero', date: '26/02/2027', level: 'Sabe o básico', gmail: true, status: 'Nova' },
+  { id: 'I-055', name: 'Marina Costa', age: 33, course: 'Aplicativos, IA e Automação', date: '25/02/2027', level: 'Sabe o básico', gmail: true, status: 'Nova' },
+  { id: 'I-054', name: 'Nelson Pires', age: 64, course: 'Informática do Zero', date: '24/02/2027', level: 'Nunca usou computador', gmail: false, status: 'Lista de espera' },
+  { id: 'I-053', name: 'Olívia Freitas', age: 22, course: 'Criação de Sites', date: '23/02/2027', level: 'Usa bem', gmail: true, status: 'Em análise' },
+  { id: 'I-052', name: 'Paulo Moraes', age: 45, course: 'Programação do Zero', date: '19/02/2027', level: 'Usa bem', gmail: true, status: 'Em análise' },
+  { id: 'I-051', name: 'Rita Barbosa', age: 37, course: 'Aplicativos, IA e Automação', date: '18/02/2027', level: 'Sabe o básico', gmail: true, status: 'Aprovada' },
+  { id: 'I-050', name: 'Sérgio Antunes', age: 52, course: 'Informática do Zero', date: '17/02/2027', level: 'Sabe o básico', gmail: true, status: 'Lista de espera' },
 ]
 
 /** Estado das 13 bancadas na aula de hoje. */

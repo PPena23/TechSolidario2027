@@ -7,7 +7,7 @@ import { Photo, Reveal, SectionTitle } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { money, STATION, UNITS, unitsFunded } from '@/data/campaign'
-import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, START, WORKLOAD } from '@/data/courses'
+import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, MIN_AGE, START, WORKLOAD } from '@/data/courses'
 import { history, indicators, partners } from '@/data/site'
 
 /** Antes e depois com fotos reais da sala. Funciona com mouse, dedo e teclado. */
@@ -66,7 +66,7 @@ export function Home() {
       {/* Inscrição presencial */}
       <section id="inscricao" className="scroll-mt-20 bg-ground py-16 md:py-24">
         <div className="wrap">
-          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. A turma começa com pelo menos ${CLASS_MIN} inscritos e fecha com ${CLASS_LIMIT}.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. A turma começa com pelo menos ${CLASS_MIN} inscritos e fecha com ${CLASS_LIMIT}. Para alunos a partir de ${MIN_AGE} anos que já sabem ler e escrever.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
           <EnrolForm />
         </div>
       </section>
