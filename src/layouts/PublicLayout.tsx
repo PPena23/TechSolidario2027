@@ -10,7 +10,7 @@ import { contact, photoCredits } from '@/data/site'
 import { cn } from '@/lib/utils'
 
 const nav = [
-  { to: '/projeto', label: 'O projeto' },
+  { to: '/sobre', label: 'O projeto' },
   { to: '/cursos', label: 'Cursos' },
   { to: '/impacto', label: 'Impacto' },
   { to: '/parceiros', label: 'Empresas parceiras' },
@@ -40,7 +40,7 @@ function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-2.5">
           <Button asChild variant="outline" size="sm" className="max-sm:hidden"><Link to="/aluno"><LogIn aria-hidden="true" /> Sou aluno</Link></Button>
-          <Button asChild size="sm" className="max-[26rem]:hidden"><Link to="/apadrinhe">Apadrinhe</Link></Button>
+          <Button asChild size="sm" className="max-[26rem]:hidden"><Link to="/apadrinhe-um-computador">Apadrinhe</Link></Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="navy" size="sm" className="xl:hidden"><Menu aria-hidden="true" /> Menu</Button>
@@ -58,7 +58,7 @@ function Header() {
                 </ul>
               </nav>
               <div className="mt-6 grid grid-cols-1 gap-3">
-                <Button asChild size="lg"><Link to="/apadrinhe">Apadrinhe um computador</Link></Button>
+                <Button asChild size="lg"><Link to="/apadrinhe-um-computador">Apadrinhe um computador</Link></Button>
                 <Button asChild size="lg" variant="outline"><Link to="/aluno"><LogIn aria-hidden="true" /> Entrar como aluno</Link></Button>
                 <TextSize className="mt-2" />
               </div>
@@ -72,8 +72,8 @@ function Header() {
 
 const footerCols = [
   { title: 'Estudar', links: [['/cursos', 'Cursos gratuitos'], ['/aluno', 'Portal do aluno'], ['/contato', 'Tirar uma dúvida']] },
-  { title: 'Apoiar', links: [['/apadrinhe', 'Apadrinhe um computador'], ['/parceiros', 'Empresas parceiras'], ['/transparencia', 'Transparência']] },
-  { title: 'Conhecer', links: [['/projeto', 'O projeto'], ['/impacto', 'Projetos e impacto'], ['/noticias', 'Notícias']] },
+  { title: 'Apoiar', links: [['/apadrinhe-um-computador', 'Apadrinhe um computador'], ['/parceiros', 'Empresas parceiras'], ['/transparencia', 'Transparência']] },
+  { title: 'Conhecer', links: [['/sobre', 'O projeto'], ['/impacto', 'Projetos e impacto'], ['/noticias', 'Notícias']] },
 ]
 
 function Footer() {
@@ -104,6 +104,15 @@ function Footer() {
           <p className="col-span-full max-w-2xl text-[0.9375rem] text-on-navy">
             Os cursos do Tech Solidário são cursos livres, de caráter não formal. O certificado comprova horas complementares e capacitação pessoal e não equivale a curso técnico ou graduação reconhecidos pelo MEC.
           </p>
+        </div>
+      </div>
+      <div className="bg-white text-navy">
+        <div className="wrap flex flex-col gap-x-16 gap-y-7 py-8 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-5">
+            <img src="/img/marca/brasao-serra-azul.webp" alt="Brasão de Serra Azul" loading="lazy" className="h-24 w-auto" />
+            <div><p className="text-muted-foreground">Realização</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Prefeitura Municipal<br />de Serra Azul</p></div>
+          </div>
+          <div><p className="text-muted-foreground">Apoio</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Casa da Cultura<br />de Serra Azul</p></div>
         </div>
       </div>
       <div className="bg-[#0a1d30]">

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, type ComponentType } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
 import PublicLayout from '@/layouts/PublicLayout'
 
@@ -24,7 +24,7 @@ const S = {
 }
 const A = {
   Dashboard: from(adm, 'Dashboard'), Indicators: from(adm, 'Indicators'), Courses: from(adm, 'Courses'), Classes: from(adm, 'Classes'), Students: from(adm, 'Students'), Applications: from(adm, 'Applications'),
-  Partners: from(adm, 'Partners'), Campaign: from(adm, 'Campaign'), Transparency: from(adm, 'Transparency'), News: from(adm, 'News'), Settings: from(adm, 'Settings'),
+  Partners: from(adm, 'Partners'), Campaign: from(adm, 'Campaign'), Transparency: from(adm, 'Transparency'), News: from(adm, 'News'), Settings: from(adm, 'Settings'), Tracking: from(() => import('@/pages/admin/Tracking'), 'Tracking'),
 }
 
 /** A cada troca de página: volta ao topo, atualiza o título e leva o foco ao conteúdo. */
@@ -49,16 +49,18 @@ export default function App() {
         <Routes>
           <Route element={<PublicLayout />}>
             <Route index element={<P.Home />} />
-            <Route path="projeto" element={<P.Project />} />
+            <Route path="sobre" element={<P.Project />} />
             <Route path="cursos" element={<P.Courses />} />
             <Route path="cursos/:slug" element={<P.CourseDetail />} />
             <Route path="impacto" element={<P.Impact />} />
-            <Route path="apadrinhe" element={<P.Sponsor />} />
+            <Route path="apadrinhe-um-computador" element={<P.Sponsor />} />
             <Route path="parceiros" element={<P.Partners />} />
             <Route path="transparencia" element={<P.Transparency />} />
             <Route path="noticias" element={<P.News />} />
             <Route path="noticias/:slug" element={<P.Article />} />
             <Route path="contato" element={<P.Contact />} />
+            <Route path="projeto" element={<Navigate to="/sobre" replace />} />
+            <Route path="apadrinhe" element={<Navigate to="/apadrinhe-um-computador" replace />} />
             <Route path="design-system" element={<P.DesignSystem />} />
             <Route path="*" element={<P.NotFound />} />
           </Route>
@@ -75,6 +77,7 @@ export default function App() {
           </Route>
           <Route path="admin" element={<AdminLayout />}>
             <Route index element={<A.Dashboard />} />
+            <Route path="acompanhamento" element={<A.Tracking />} />
             <Route path="indicadores" element={<A.Indicators />} />
             <Route path="cursos" element={<A.Courses />} />
             <Route path="turmas" element={<A.Classes />} />

@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { GOAL, items, money, percent, raised } from '@/data/campaign'
+import { alreadyHave, GOAL, items, money, percent, raised } from '@/data/campaign'
 import { cn } from '@/lib/utils'
 import { DemoNote, ProgressBar } from '.'
 
@@ -20,7 +20,7 @@ export function CampaignMeter({ dark, className }: { dark?: boolean; className?:
       <ProgressBar value={percent} label="Progresso demonstrativo da campanha" className="mt-5 h-5" tone={dark ? 'bg-white' : 'bg-brand'} track={dark ? 'bg-white/25' : undefined} />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold">{percent}% da meta neste exemplo</p>
-        <DemoNote dark={dark}>Valores fictícios de protótipo</DemoNote>
+        <DemoNote dark={dark}>Arrecadação fictícia de protótipo</DemoNote>
       </div>
     </div>
   )
@@ -49,6 +49,7 @@ export function NeedsList() {
           </li>
         )
       })}
+      <li className="py-6"><h3 className="text-xl">A sala já tem</h3><p className="mt-1 text-muted-foreground">{alreadyHave}. Esses itens não entram na conta.</p></li>
       <li className="flex items-baseline justify-between py-6 text-xl font-bold"><span>Total</span><span className="tabular-nums">{money(GOAL)}</span></li>
     </ul>
   )

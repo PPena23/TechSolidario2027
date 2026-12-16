@@ -96,7 +96,7 @@ export function LabCampaign({ lit, total, unitPrice, className }: { lit: number;
       </ul>
       <p className="mt-5 min-h-14 rounded-lg bg-navy/45 px-5 py-3.5 text-base" aria-live="polite">
         <strong>Computador {sel}.</strong>{' '}
-        {isLit ? 'Apadrinhado neste exemplo. A tela acende quando o apoio é confirmado.' : `Aguardando apoio. Valor de exemplo: ${unitPrice}, com gabinete, monitor, teclado e mouse.`}
+        {isLit ? 'Apadrinhado neste exemplo. A tela acende quando o apoio é confirmado.' : `Aguardando apoio. Referência: ${unitPrice} em processador, placa-mãe, memória, fonte e monitor.`}
       </p>
     </div>
   )

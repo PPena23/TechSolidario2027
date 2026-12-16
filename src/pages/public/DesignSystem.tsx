@@ -74,7 +74,7 @@ export function DesignSystem() {
         <Panel className="mt-5 max-w-2xl" title="Sala hoje" as="h3"><LabStatus desks={desks} /></Panel>
       </Block>
       <Block title="Indicadores e situação" text="Cor nunca vem sozinha: sempre há uma palavra. Todo valor fictício leva o selo.">
-        <dl className="grid gap-8 sm:grid-cols-3"><Stat label="Matriculados" value="39" hint="de 48 vagas" /><Stat label="Presença média" value="82%" hint="nas 4 turmas" /><Stat label="Lista de espera" value="9" hint="em 2 turmas" /></dl>
+        <dl className="grid gap-8 sm:grid-cols-3"><Stat label="Matriculados" value="37" hint="de 48 vagas" /><Stat label="Presença média" value="82%" hint="nas 4 turmas" /><Stat label="Lista de espera" value="9" hint="em 2 turmas" /></dl>
         <div className="mt-8 flex flex-wrap gap-2.5">{['Em dia', 'Nova', 'Em análise', 'Atenção', 'Formada', 'Após a campanha'].map((s) => <Status key={s}>{s}</Status>)}</div>
         <div className="mt-8"><DemoNote /></div>
         <CampaignMeter className="mt-10" />

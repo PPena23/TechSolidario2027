@@ -125,7 +125,7 @@ export function Impact() {
       <section className="py-20 md:py-24">
         <div className="wrap flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl"><h2 className="t-title">O próximo passo são 13 computadores</h2><p className="t-lead mt-4 text-muted-foreground">As máquinas recuperadas são antigas. A renovação do laboratório é a prioridade do novo ciclo.</p></div>
-          <Button asChild size="lg"><Link to="/apadrinhe">Conheça a campanha</Link></Button>
+          <Button asChild size="lg"><Link to="/apadrinhe-um-computador">Conheça a campanha</Link></Button>
         </div>
       </section>
     </>

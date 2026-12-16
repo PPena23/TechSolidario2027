@@ -12,21 +12,21 @@ export const pct = (e: Enrolment) => Math.round((e.done / e.course.lessons.lengt
 
 export type Activity = { id: string; title: string; course: string; due: string; when: 'hoje' | 'semana' | 'feito'; minutes: number; points: number; kind: 'Exercício' | 'Perguntas' | 'Prática'; how: string }
 export const activities: Activity[] = [
-  { id: 'a1', title: 'Montar a lista de compras em uma planilha', course: 'Informática do Zero', due: 'Hoje, até 21h', when: 'hoje', minutes: 15, points: 20, kind: 'Prática', how: 'Abra a planilha de exemplo, escreva cinco produtos e some os preços.' },
+  { id: 'a1', title: 'Separar as informações do seu currículo', course: 'Informática do Zero', due: 'Hoje, até 21h', when: 'hoje', minutes: 15, points: 20, kind: 'Prática', how: 'Anote seus cursos, trabalhos e contatos. Vamos usar na próxima aula.' },
   { id: 'a2', title: 'Responder: o que é uma senha forte?', course: 'Informática do Zero', due: 'Sexta-feira', when: 'semana', minutes: 5, points: 10, kind: 'Perguntas', how: 'São cinco perguntas. Você pode tentar quantas vezes quiser.' },
-  { id: 'a3', title: 'Escrever três pedidos para a IA', course: 'Aplicativos, IA e Automação', due: 'Quinta-feira', when: 'semana', minutes: 20, points: 20, kind: 'Prática', how: 'Peça a mesma coisa de três jeitos e compare as respostas.' },
+  { id: 'a3', title: 'Desenhar três telas do seu aplicativo', course: 'Aplicativos, IA e Automação', due: 'Quinta-feira', when: 'semana', minutes: 20, points: 20, kind: 'Prática', how: 'Use papel e lápis. Depois, envie uma foto pelo celular.' },
   { id: 'a4', title: 'Escrever um parágrafo sobre você', course: 'Informática do Zero', due: 'Entregue em 3 de março', when: 'feito', minutes: 15, points: 20, kind: 'Exercício', how: 'Atividade concluída.' },
   { id: 'a5', title: 'Enviar um e-mail com anexo', course: 'Informática do Zero', due: 'Entregue em 24 de fevereiro', when: 'feito', minutes: 10, points: 15, kind: 'Prática', how: 'Atividade concluída.' },
 ]
 
 export const materials = [
   { title: 'Apostila: conhecendo o computador', course: 'Informática do Zero', type: 'PDF', size: '24 páginas', lesson: 1 },
-  { title: 'Apostila: Windows, arquivos e pastas', course: 'Informática do Zero', type: 'PDF', size: '18 páginas', lesson: 2 },
-  { title: 'Atalhos do teclado para imprimir', course: 'Informática do Zero', type: 'PDF', size: '1 página', lesson: 3 },
-  { title: 'Como reconhecer um link falso', course: 'Informática do Zero', type: 'Vídeo', size: '6 minutos', lesson: 4 },
-  { title: 'Planilha de exemplo: lista de compras', course: 'Informática do Zero', type: 'Planilha', size: '1 arquivo', lesson: 6 },
-  { title: 'O que a IA erra: confira sempre', course: 'Aplicativos, IA e Automação', type: 'PDF', size: '3 páginas', lesson: 2 },
-  { title: 'Como fazer um bom pedido à IA', course: 'Aplicativos, IA e Automação', type: 'Vídeo', size: '8 minutos', lesson: 3 },
+  { title: 'Apostila: arquivos e pastas', course: 'Informática do Zero', type: 'PDF', size: '18 páginas', lesson: 4 },
+  { title: 'Atalhos do teclado para imprimir', course: 'Informática do Zero', type: 'PDF', size: '1 página', lesson: 2 },
+  { title: 'Como reconhecer um link falso', course: 'Informática do Zero', type: 'Vídeo', size: '6 minutos', lesson: 11 },
+  { title: 'Planilha de exemplo: despesas da casa', course: 'Informática do Zero', type: 'Planilha', size: '1 arquivo', lesson: 9 },
+  { title: 'O que a IA erra: confira sempre', course: 'Aplicativos, IA e Automação', type: 'PDF', size: '3 páginas', lesson: 7 },
+  { title: 'Como fazer um bom pedido à IA', course: 'Aplicativos, IA e Automação', type: 'Vídeo', size: '8 minutos', lesson: 8 },
 ]
 
 /** Conquistas: cada uma é uma tecla de verdade, ligada ao que a pessoa aprendeu. */
@@ -35,9 +35,9 @@ export const achievements: Achievement[] = [
   { keyLabel: 'Enter', title: 'Primeira entrada', how: 'Entrou na plataforma e assistiu à primeira aula.', date: '3 de fevereiro', tone: 'brand' },
   { keyLabel: 'Ctrl C', title: 'Copiar e colar', how: 'Copiou um texto de um lugar para outro.', date: '17 de fevereiro', tone: 'teal' },
   { keyLabel: '@', title: 'Mensagem enviada', how: 'Enviou um e-mail com anexo.', date: '24 de fevereiro', tone: 'orange' },
-  { keyLabel: 'Esc', title: 'Escapei do golpe', how: 'Reconheceu três mensagens falsas.', date: '24 de fevereiro', tone: 'green' },
+  { keyLabel: 'Tab', title: 'Sem tirar a mão', how: 'Preencheu um formulário só com o teclado.', date: '24 de fevereiro', tone: 'green' },
   { keyLabel: '=', title: 'Conta certa', how: 'Some valores em uma planilha.', tone: 'brand' },
-  { keyLabel: 'Tab', title: 'Sem tirar a mão', how: 'Preencha um formulário só com o teclado.', tone: 'teal' },
+  { keyLabel: 'Esc', title: 'Escapei do golpe', how: 'Reconheça três mensagens falsas.', tone: 'teal' },
   { keyLabel: '#', title: 'Sem repetição', how: 'Crie sua primeira automação.', tone: 'orange' },
   { keyLabel: 'F1', title: 'Mão amiga', how: 'Ajude um colega a resolver uma dúvida.', tone: 'green' },
 ]
@@ -61,15 +61,15 @@ export const ranking = [
 ]
 
 export const learningLog = [
-  { date: '10 de março', text: 'Assistiu à aula “Planilhas do zero”', course: 'Informática do Zero' },
-  { date: '4 de março', text: 'Assistiu à aula “O que é inteligência artificial”', course: 'Aplicativos, IA e Automação' },
+  { date: '10 de março', text: 'Assistiu à aula “E-mail e comunicação digital”', course: 'Informática do Zero' },
+  { date: '4 de março', text: 'Assistiu à aula “Introdução ao low code e no code”', course: 'Aplicativos, IA e Automação' },
   { date: '3 de março', text: 'Entregou “Escrever um parágrafo sobre você”', course: 'Informática do Zero' },
-  { date: '24 de fevereiro', text: 'Ganhou a tecla “Escapei do golpe”', course: 'Conquista' },
+  { date: '24 de fevereiro', text: 'Ganhou a tecla “Sem tirar a mão”', course: 'Conquista' },
   { date: '24 de fevereiro', text: 'Entregou “Enviar um e-mail com anexo”', course: 'Informática do Zero' },
 ]
 
 export const certificates = [
   { title: 'Semana da Digitação', hours: '6 horas', date: 'janeiro de 2027', code: 'MODELO-0001', ready: true, missing: 0 },
   { title: 'Informática do Zero', hours: '21 horas', date: '', code: '', ready: false, missing: 6 },
-  { title: 'Aplicativos, IA e Automação', hours: '14 horas', date: '', code: '', ready: false, missing: 6 },
+  { title: 'Aplicativos, IA e Automação', hours: '21 horas', date: '', code: '', ready: false, missing: 10 },
 ]

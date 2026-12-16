@@ -295,7 +295,7 @@ export function Certificates() {
   const [ready, ...rest] = certificates
   return (
     <>
-      <AppHeading title="Certificados" lead="Quando você termina um curso, o certificado aparece aqui para baixar ou imprimir." />
+      <AppHeading title="Certificados" lead="Para receber o certificado, venha a pelo menos 75% das aulas, entregue 70% das atividades, apresente o projeto final e tenha aproveitamento de 70%." />
       <div className="grid items-start gap-6 xl:grid-cols-[1.7fr_1fr]">
         <section>
           <div className="relative overflow-hidden rounded-xl border bg-white p-6 sm:p-10 md:p-12">

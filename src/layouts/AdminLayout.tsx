@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
-import { BookOpen, Building2, CalendarDays, ChartColumn, FileCheck2, HeartHandshake, Inbox, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
+import { BookOpen, Building2, CalendarDays, ChartColumn, FileCheck2, HeartHandshake, Inbox, ListChecks, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
 import { Logo } from '@/components/brand'
 import { DemoNote, PrototypeBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
@@ -9,7 +9,7 @@ import { reviewing } from '@/data/admin'
 import { cn } from '@/lib/utils'
 
 const groups = [
-  { title: 'Visão geral', items: [{ to: '/admin', label: 'Painel', icon: LayoutDashboard, end: true }, { to: '/admin/indicadores', label: 'Indicadores', icon: ChartColumn }] },
+  { title: 'Visão geral', items: [{ to: '/admin', label: 'Painel', icon: LayoutDashboard, end: true }, { to: '/admin/acompanhamento', label: 'Acompanhamento', icon: ListChecks }, { to: '/admin/indicadores', label: 'Indicadores', icon: ChartColumn }] },
   { title: 'Ensino', items: [
     { to: '/admin/inscricoes', label: 'Inscrições', icon: Inbox, count: reviewing }, { to: '/admin/estudantes', label: 'Estudantes', icon: Users },
     { to: '/admin/turmas', label: 'Turmas', icon: CalendarDays }, { to: '/admin/cursos', label: 'Cursos', icon: BookOpen },
@@ -65,7 +65,7 @@ export default function AdminLayout() {
                 </SheetContent>
               </Sheet>
               <p className="font-semibold max-sm:hidden">Novo ciclo <span className="font-normal text-muted-foreground">Casa da Cultura, Serra Azul</span></p>
-              <DemoNote className="ml-auto">Registros fictícios</DemoNote>
+              {pathname === '/admin/acompanhamento' ? <span className="ml-auto" /> : <DemoNote className="ml-auto">Registros fictícios</DemoNote>}
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" title="Equipe do projeto" aria-hidden="true">EP</span>
             </div>
           </header>

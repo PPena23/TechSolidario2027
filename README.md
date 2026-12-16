@@ -46,8 +46,9 @@ public/img             fotos, logos de parceiros e marca
 | Arquivo | Conteúdo |
 | --- | --- |
 | `src/data/site.ts` | Real: contatos, história, parceiros, notícias e créditos das fotos |
-| `src/data/courses.ts` | Cursos, horário e limite de 12 por turma conforme o planejamento de 2027. Inscritos fictícios e lista de aulas provisória |
-| `src/data/campaign.ts` | Meta de R$ 48.000 real; arrecadação e divisão por item fictícias |
+| `src/data/courses.ts` | Cursos, horário e limite de 12 por turma conforme o planejamento de 2027. Programa de 12 semanas do planejamento pedagógico. Inscritos fictícios |
+| `src/data/campaign.ts` | Meta de R$ 48.000 e preços de referência de dezembro de 2026, sem valor de cotação; arrecadação fictícia |
+| `src/data/tracking.ts` | Real: tarefas do painel de acompanhamento, com o andamento salvo no navegador |
 | `src/data/student.ts` | Fictício |
 | `src/data/admin.ts` | Fictício |
 
@@ -59,6 +60,5 @@ As fotos marcadas como "Foto de referência" vêm de acervos abertos, com crédi
 
 - Remover a faixa de protótipo e a marcação `noindex` do `index.html`.
 - Trocar os dados fictícios e as fotos de referência.
-- Trocar a lista provisória de aulas pelo programa definitivo.
-- Confirmar o dia de cada curso, a lista de parceiros e orçamento.
+- Confirmar a data de início, a lista de parceiros e orçamento.
 - Implementar login, banco de dados e o envio dos formulários.

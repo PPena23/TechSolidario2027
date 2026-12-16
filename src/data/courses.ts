@@ -1,10 +1,7 @@
 /**
- * Os quatro cursos de 2027, conforme o planejamento do projeto: um por noite,
- * de segunda a quinta, das 19h15 às 21h. A ordem dos dias é A CONFIRMAR.
- *
- * `topics` vem do planejamento e aparece no portal público.
- * `lessons` é PROVISÓRIA: só alimenta a demonstração do portal do aluno e do
- * painel, até o programa definitivo (produzido à parte) ficar pronto.
+ * Os quatro cursos de 2027, conforme o planejamento pedagógico do projeto: um por
+ * noite, de segunda a quinta, das 19h15 às 21h, durante 12 semanas.
+ * O conteúdo de cada aula é produzido à parte; aqui ficam o tema e a entrega.
  */
 export type Tone = 'brand' | 'teal' | 'orange' | 'green'
 export type Course = {
@@ -23,6 +20,11 @@ export type Course = {
   alt: string
   tone: Tone
   area: 'Primeiros passos' | 'Programação e sites' | 'Produtividade'
+  goal: string
+  tools: string
+  project: { title: string; items: string[] }
+  /** Doze semanas: tema da aula e o que a pessoa entrega. */
+  weeks: [lesson: string, delivery: string][]
   lessons: string[]
 }
 
@@ -32,8 +34,17 @@ export const CLASS_START = '19h15'
 
 /** Vagas presenciais por turma. Ao completar, a turma está formada e o resto vai para a espera. */
 export const CLASS_LIMIT = 12
+/** Mínimo de inscritos para a turma acontecer. */
+export const CLASS_MIN = 7
 
-export const courses: Course[] = [
+/** 12 encontros de 1h45. A parte online segue a proposta de 30 minutos por semana. */
+export const WORKLOAD = { weeks: 12, inPerson: 21, online: 6 }
+
+/** Proposta pedagógica para receber o certificado. */
+export const certificateRules = ['Estar em pelo menos 75% das aulas', 'Entregar pelo menos 70% das atividades', 'Entregar e apresentar o projeto final', 'Ter aproveitamento de pelo menos 70%']
+export const grading: [string, number][] = [['Exercícios práticos', 30], ['Projeto final', 30], ['Participação e presença', 20], ['Atividades online', 20]]
+
+const base: Omit<Course, 'lessons'>[] = [
   {
     slug: 'programacao-do-zero',
     title: 'Programação do Zero',
@@ -50,9 +61,22 @@ export const courses: Course[] = [
     alt: 'Estudantes lado a lado em uma bancada com computadores de mesa',
     tone: 'brand',
     area: 'Programação e sites',
-    lessons: [
-      'O que é programar', 'Pensando em passos', 'Guardando informações', 'Contas e comparações', 'Tomando decisões',
-      'Repetindo tarefas', 'Listas', 'Dividindo o problema', 'Encontrando erros', 'Meu primeiro projeto',
+    goal: 'Desenvolver o raciocínio lógico, entender algoritmos e construir pequenos programas.',
+    tools: 'Python, com Thonny ou VS Code',
+    project: { title: 'Sistema de cadastro e organização', items: ['Cadastrar informações', 'Listar e pesquisar registros', 'Apresentar os resultados'] },
+    weeks: [
+      ['O que é programação', 'Primeiro algoritmo'],
+      ['Lógica e algoritmos', 'Sequência de instruções'],
+      ['Conhecendo Python', 'Primeiro programa'],
+      ['Variáveis e tipos de dados', 'Cadastro simples'],
+      ['Operadores e cálculos', 'Calculadora'],
+      ['Entrada e saída de dados', 'Programa interativo'],
+      ['Condições: se e senão', 'Verificador de situações'],
+      ['Repetições', 'Tabuada automática'],
+      ['Listas e organização de dados', 'Lista de tarefas'],
+      ['Funções', 'Programa organizado'],
+      ['Desenvolvimento do projeto', 'Sistema em construção'],
+      ['Testes e apresentação', 'Projeto final'],
     ],
   },
   {
@@ -71,9 +95,22 @@ export const courses: Course[] = [
     alt: 'Mãos digitando no teclado de um notebook',
     tone: 'teal',
     area: 'Programação e sites',
-    lessons: [
-      'Como um site funciona', 'Primeira página em HTML', 'Textos, links e imagens', 'Cores e letras com CSS', 'Organizando a página',
-      'O site no celular', 'Primeiros passos em JavaScript', 'Botões e formulários', 'Publicando o site', 'Apresentação dos projetos',
+    goal: 'Construir páginas da internet que funcionam no computador e no celular.',
+    tools: 'VS Code, HTML, CSS, JavaScript e GitHub Pages',
+    project: { title: 'Meu primeiro site profissional', items: ['Página inicial e apresentação de produtos ou serviços', 'Seção de contato', 'Adaptação para o celular', 'Publicação na internet'] },
+    weeks: [
+      ['Como funcionam a internet e um site', 'Planejamento da página'],
+      ['HTML: estrutura básica', 'Primeira página'],
+      ['Textos, imagens e links', 'Página de apresentação'],
+      ['CSS: cores, fontes e estilos', 'Página personalizada'],
+      ['Layout e espaçamento', 'Página profissional'],
+      ['Organização dos elementos', 'Layout completo'],
+      ['O site no celular', 'Site adaptado'],
+      ['JavaScript: primeiros comandos', 'Botões interativos'],
+      ['Formulários', 'Formulário funcional'],
+      ['Navegação e estrutura', 'Site com várias seções'],
+      ['Desenvolvimento do projeto', 'Site em construção'],
+      ['Publicação e apresentação', 'Site publicado'],
     ],
   },
   {
@@ -92,10 +129,22 @@ export const courses: Course[] = [
     alt: 'Mulher de cabelos grisalhos digitando em um notebook sobre a mesa',
     tone: 'green',
     area: 'Primeiros passos',
-    lessons: [
-      'Conhecendo o computador', 'Windows, arquivos e pastas', 'Digitando e escrevendo', 'Internet, e-mail e segurança',
-      'Textos com boa apresentação', 'Planilhas do zero', 'Apresentações simples', 'Imprimir e salvar em PDF',
-      'Pesquisar na internet', 'Serviços públicos pela internet', 'Golpes: como reconhecer', 'Meu projeto final',
+    goal: 'Usar o computador, as ferramentas de escritório e a internet com autonomia e segurança.',
+    tools: 'Windows, navegador, e-mail, textos, planilhas e apresentações',
+    project: { title: 'Meu primeiro kit digital', items: ['Currículo formatado', 'Pastas organizadas', 'Planilha de despesas', 'Apresentação pessoal'] },
+    weeks: [
+      ['Conhecendo o computador', 'Identificação dos componentes'],
+      ['Mouse, teclado e digitação', 'Desafio de digitação'],
+      ['Windows: janelas e configurações', 'Ambiente organizado'],
+      ['Arquivos e pastas', 'Documentos organizados'],
+      ['Internet e pesquisa', 'Pesquisa orientada'],
+      ['E-mail e comunicação digital', 'E-mail com anexo'],
+      ['Textos e formatação', 'Currículo profissional'],
+      ['Documentos organizados', 'Documento formatado'],
+      ['Planilhas e cálculos básicos', 'Planilha de despesas'],
+      ['Apresentações', 'Apresentação pessoal'],
+      ['Segurança digital e cidadania', 'Lista de segurança'],
+      ['Projeto final', 'Kit digital pessoal'],
     ],
   },
   {
@@ -114,19 +163,34 @@ export const courses: Course[] = [
     alt: 'Grupo de pessoas com notebooks em volta de uma mesa acompanha uma explicação',
     tone: 'orange',
     area: 'Produtividade',
-    lessons: [
-      'Ferramentas digitais do dia a dia', 'O que é inteligência artificial', 'Conversando com um assistente', 'Textos e imagens com ajuda da IA',
-      'Organizando tarefas e documentos', 'Primeira automação', 'Um aplicativo simples', 'Apresentação dos projetos',
+    goal: 'Criar soluções digitais com ferramentas visuais, sem depender de programação complexa.',
+    tools: 'Google Forms, Planilhas Google, AppSheet e assistentes de IA, a confirmar',
+    project: { title: 'Aplicativo de organização comunitária', items: ['Uma finalidade clara: eventos, tarefas, contatos ou pequeno negócio', 'Telas que funcionam', 'Dados organizados e fictícios'] },
+    weeks: [
+      ['O que são aplicativos e sistemas', 'Ideia de aplicativo'],
+      ['Introdução ao low code e no code', 'Protótipo de telas'],
+      ['Formulários e coleta de dados', 'Formulário digital'],
+      ['Planilhas como banco de dados', 'Base organizada'],
+      ['Criando um aplicativo visual', 'Primeiro aplicativo'],
+      ['Telas, campos e funções', 'Aplicativo interativo'],
+      ['Inteligência artificial descomplicada', 'Pesquisa e criação assistida'],
+      ['IA aplicada a tarefas', 'Fluxo de trabalho com IA'],
+      ['Automação de processos', 'Processo automatizado'],
+      ['Integração e testes', 'Aplicativo aprimorado'],
+      ['Desenvolvimento do projeto', 'Solução em construção'],
+      ['Apresentação e avaliação', 'Aplicativo demonstrável'],
     ],
   },
 ]
+
+export const courses: Course[] = base.map((c) => ({ ...c, lessons: c.weeks.map(([l]) => l) }))
 
 export const courseBySlug = (slug?: string) => courses.find((c) => c.slug === slug)
 
 /** Inscritos por turma: FICTÍCIOS. Alimentam a página inicial e o painel. */
 export const signups: Record<string, { taken: number; waiting: number }> = {
   'programacao-do-zero': { taken: 9, waiting: 0 },
-  'criacao-de-sites': { taken: 7, waiting: 0 },
+  'criacao-de-sites': { taken: 5, waiting: 0 },
   'informatica-do-zero': { taken: CLASS_LIMIT, waiting: 6 },
   'aplicativos-ia-e-automacao': { taken: 11, waiting: 0 },
 }

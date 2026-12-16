@@ -13,7 +13,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { active, ages, applications, applicationsByWeek, attendanceByWeek, avgAttendance, desks, documents, reviewing, SEATS, seatsTotal, students, totalApplications, turmas, waitingTotal } from '@/data/admin'
 import { GOAL, items, money, percent, pledges, raised, unitsFunded, UNITS, weekly } from '@/data/campaign'
-import { CLASS_LIMIT, CLASS_TIME, courses } from '@/data/courses'
+import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courses } from '@/data/courses'
 import { contact, news, partners } from '@/data/site'
 import { cn } from '@/lib/utils'
 
@@ -77,7 +77,7 @@ export function Dashboard() {
           <ul className="divide-y">{fresh.map((a) => <li key={a.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><div className="min-w-0 flex-1"><p className="font-semibold">{a.name}, {a.age} anos</p><p className="text-[0.9375rem] text-muted-foreground">{a.course}. {a.level}.</p></div><Button size="sm" variant="outline" onClick={() => demoToast(`Inscrição de ${a.name} aberta`)}>Abrir</Button></li>)}</ul>
         </Panel>
         <Panel title="Inscrições por semana" note={`${totalApplications} desde 4 de janeiro`}><Columns data={applicationsByWeek} unit="inscrições" summary="Inscrições por semana, de 4 de janeiro a 22 de fevereiro. O pico foi 12, na semana de 18 de janeiro." /></Panel>
-        <Panel title="Vagas por turma" note={`A turma fecha com ${CLASS_LIMIT} pessoas`}>
+        <Panel title="Vagas por turma" note={`Mínimo de ${CLASS_MIN}, limite de ${CLASS_LIMIT}`}>
           <ul className="space-y-5">{turmas.map((t) => <li key={t.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5"><span><span className="block font-semibold">{t.course}</span><span className="text-[0.9375rem] text-muted-foreground">{t.day}{t.waiting > 0 && `, ${t.waiting} em espera`}</span></span><Seats n={t.enrolled} /></li>)}</ul>
         </Panel>
       </div>
@@ -123,7 +123,7 @@ export function Courses() {
 export function Classes() {
   return (
     <>
-      <AppHeading title="Turmas" lead={`Cada turma fecha com ${CLASS_LIMIT} pessoas. A sala tem ${SEATS} computadores: um fica de apoio.`} action={<NewDialog label="Nova turma" title="Nova turma"><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /><Field label="Início das aulas" name="inicio" type="date" /><Field label="Vagas" name="lugares" type="number" inputMode="numeric" max={CLASS_LIMIT} defaultValue={CLASS_LIMIT} /></NewDialog>} />
+      <AppHeading title="Turmas" lead={`A turma começa com ${CLASS_MIN} inscritos e fecha com ${CLASS_LIMIT}. A sala tem ${SEATS} computadores: o último fica de apoio e pode ser usado por quem precisar.`} action={<NewDialog label="Nova turma" title="Nova turma"><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /><Field label="Início das aulas" name="inicio" type="date" /><Field label="Vagas" name="lugares" type="number" inputMode="numeric" max={CLASS_LIMIT} defaultValue={CLASS_LIMIT} /></NewDialog>} />
       <DataTable rows={turmas} caption="Turmas do ciclo" filter={{ label: 'Situação', get: (t) => t.status }} search={(t) => `${t.course} ${t.day}`} searchLabel="Buscar turma" columns={[
         { head: 'Curso', main: true, cell: (t) => t.course }, { head: 'Dia', cell: (t) => t.day }, { head: 'Vagas ocupadas', cell: (t) => <Seats n={t.enrolled} /> }, { head: 'Espera', right: true, cell: (t) => t.waiting }, { head: 'Presença', right: true, cell: (t) => `${t.attendance}%` }, { head: 'Professor', cell: (t) => <span className="text-muted-foreground">{t.teacher}</span> }, { head: 'Situação', cell: (t) => <Status>{t.status}</Status> }, { head: 'Ações', right: true, cell: (t) => <RowMenu name={t.course} actions={['Fazer chamada', 'Ver estudantes', 'Editar turma']} /> },
       ]} />
@@ -172,7 +172,7 @@ export function Applications() {
 export function Partners() {
   return (
     <>
-      <AppHeading title="Empresas parceiras" lead="Lista publicada hoje no site do projeto. Aqui a equipe atualiza nomes, logotipos e contatos." action={<NewDialog label="Nova empresa" title="Nova empresa parceira"><Field label="Nome da empresa" name="nome" required className="sm:col-span-2" /><Field label="Ramo" name="ramo" /><Field label="Cidade" name="cidade" /><Field label="Logotipo" name="logo" type="file" accept="image/*" hint="PNG ou JPG, até 2 MB." className="sm:col-span-2" /></NewDialog>} />
+      <AppHeading title="Empresas parceiras" lead="Lista publicada hoje no site do projeto. Aqui a equipe atualiza nomes, logotipos e contatos." action={<NewDialog label="Nova empresa" title="Nova empresa parceira"><Field label="Nome da empresa" name="nome" required className="sm:col-span-2" /><Field label="Ramo" name="ramo" /><Field label="Cidade" name="cidade" /><SelectField label="Situação do contato" name="situacao" options={['Prospectada', 'Primeiro contato feito', 'Proposta enviada', 'Aguardando retorno', 'Em negociação', 'Parceira confirmada', 'Sem interesse']} className="sm:col-span-2" /><Field label="Logotipo" name="logo" type="file" accept="image/*" hint="PNG ou JPG, até 2 MB." className="sm:col-span-2" /></NewDialog>} />
       <DataTable rows={partners.map((p) => ({ ...p, id: p.name }))} caption="Empresas parceiras" search={(p) => `${p.name} ${p.city} ${p.field}`} searchLabel="Buscar empresa" filter={{ label: 'Cidade', all: 'Todas as cidades', get: (p) => p.city }} columns={[
         { head: 'Empresa', main: true, cell: (p) => <span className="flex items-center gap-4"><img src={`/img/parceiros/${p.img}.webp`} alt="" className="h-11 w-14 rounded-md border object-cover" />{p.name}</span> }, { head: 'Ramo', cell: (p) => p.field }, { head: 'Cidade', cell: (p) => p.city }, { head: 'No portal', cell: () => <Status>Publicada</Status> }, { head: 'Ações', right: true, cell: (p) => <RowMenu name={p.name} actions={['Editar', 'Trocar logotipo', 'Ocultar do portal']} /> },
       ]} />
@@ -183,10 +183,10 @@ export function Partners() {
 export function Campaign() {
   return (
     <>
-      <AppHeading title="Apadrinhe um Computador" lead={`Faltam ${UNITS - unitsFunded} computadores e ${money(GOAL - raised)} para a meta, neste exemplo.`} action={<Button asChild variant="outline"><Link to="/apadrinhe">Ver página pública</Link></Button>} />
+      <AppHeading title="Apadrinhe um Computador" lead={`Faltam ${UNITS - unitsFunded} estações e ${money(GOAL - raised)} para a meta, neste exemplo.`} action={<Button asChild variant="outline"><Link to="/apadrinhe-um-computador">Ver página pública</Link></Button>} />
       <div className="grid gap-5 xl:grid-cols-2">
         <Panel title="Andamento"><CampaignMeter /></Panel>
-        <Panel title="Arrecadação acumulada"><Trend step data={weekly} format={money} domain={[0, GOAL]} ticks={[0, 16000, 32000, 48000]} target={GOAL} targetLabel={`Meta: ${money(GOAL)}`} summary={`Arrecadação acumulada de exemplo em 8 semanas, de R$ 1.850 a ${money(raised)}.`} /></Panel>
+        <Panel title="Arrecadação acumulada"><Trend step data={weekly} format={money} domain={[0, GOAL]} ticks={[0, 16000, 32000, 48000]} target={GOAL} targetLabel={`Meta: ${money(GOAL)}`} summary={`Arrecadação acumulada de exemplo em 8 semanas, de ${money(weekly[0].value)} a ${money(raised)}.`} /></Panel>
       </div>
       <Tabs defaultValue="apoios" className="mt-8">
         <TabsList className="h-12! bg-secondary"><TabsTrigger value="apoios">Apoios</TabsTrigger><TabsTrigger value="itens">Itens da meta</TabsTrigger></TabsList>
@@ -238,7 +238,7 @@ export function News() {
 const tabs = ['Projeto', 'Gamificação', 'Equipe'] as const
 export function Settings() {
   const [tab, setTab] = useState<(typeof tabs)[number]>('Projeto')
-  const rules: [string, string, boolean][] = [['Pontos de aprendizagem', 'Somar pontos por aula e atividade.', true], ['Teclas de conquista', 'Mostrar conquistas no portal do aluno.', true], ['Ranking opcional', 'O estudante escolhe se participa. Começa desligado para todos.', true], ['Certificado automático', 'Liberar ao concluir todas as aulas.', false]]
+  const rules: [string, string, boolean][] = [['Pontos de aprendizagem', 'Somar pontos por aula e atividade.', true], ['Teclas de conquista', 'Mostrar conquistas no portal do aluno.', true], ['Ranking opcional', 'O estudante escolhe se participa. Começa desligado para todos.', true], ['Certificado automático', 'Liberar com 75% de presença, 70% das atividades e o projeto final.', false]]
   return (
     <>
       <AppHeading title="Configurações" />

@@ -4,14 +4,14 @@ import { LabCampaign } from '@/components/brand'
 import { demoToast, DemoNote, Field, Photo, Reveal, SectionTitle, SelectField, TextField } from '@/components/shared'
 import { CampaignMeter, NeedsList } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
-import { GOAL, items, money, UNITS, unitsFunded } from '@/data/campaign'
+import { GOAL, money, STATION, UNITS, unitsFunded } from '@/data/campaign'
 import { contact } from '@/data/site'
 import { cn } from '@/lib/utils'
 
 const ways = [
-  { id: 'Uma pessoa', icon: UserRound, title: 'Uma pessoa', text: 'Doe um equipamento novo ou em bom estado, como monitor, teclado ou fone.', ask: 'Fone com microfone' },
-  { id: 'Um grupo', icon: UsersRound, title: 'Um grupo', text: 'Família, turma, igreja ou time: junte as pessoas e apadrinhem uma máquina juntos.', ask: 'Um computador' },
-  { id: 'Uma empresa', icon: Building2, title: 'Uma empresa', text: 'Assuma um ou mais computadores, a rede da sala ou o kit de gravação.', ask: 'Um computador' },
+  { id: 'Uma pessoa', icon: UserRound, title: 'Uma pessoa', text: 'Doe um equipamento novo ou em bom estado, como monitor, memória ou fonte, ou contribua com uma parte.', ask: 'Uma peça ou um monitor' },
+  { id: 'Um grupo', icon: UsersRound, title: 'Um grupo', text: 'Família, turma, igreja ou time: junte as pessoas e apadrinhem uma máquina juntos.', ask: 'Uma estação completa' },
+  { id: 'Uma empresa', icon: Building2, title: 'Uma empresa', text: 'Assuma uma ou mais estações, doe componentes ou ofereça apoio técnico.', ask: 'Uma estação completa' },
 ]
 
 export function Sponsor() {
@@ -30,7 +30,7 @@ export function Sponsor() {
               </div>
             </div>
           </div>
-          <LabCampaign lit={unitsFunded} total={UNITS} unitPrice={money(items[0].unit)} className="mt-12 lg:mt-14" />
+          <LabCampaign lit={unitsFunded} total={UNITS} unitPrice={money(STATION)} className="mt-12 lg:mt-14" />
         </div>
       </section>
 
@@ -38,7 +38,7 @@ export function Sponsor() {
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-20">
           <div>
             <h2 className="t-title">Quanto falta</h2>
-            <p className="t-lead mt-4 text-muted-foreground">A meta de {money(GOAL)} é uma referência inicial. O valor arrecadado abaixo é só um exemplo de como a página vai funcionar.</p>
+            <p className="t-lead mt-4 text-muted-foreground">A meta de {money(GOAL)} é uma referência inicial, sujeita às cotações finais. O valor arrecadado abaixo é só um exemplo de como a página vai funcionar.</p>
           </div>
           <CampaignMeter />
         </div>
@@ -55,7 +55,7 @@ export function Sponsor() {
             <div className="mt-6 space-y-4 text-lg">
               <p>Os computadores da sala vieram de equipamentos parados, consertados por voluntários. Foi o que permitiu começar.</p>
               <p>Eles são antigos e precisam ser renovados para acompanhar os cursos de programação, sites e inteligência artificial.</p>
-              <p className="font-semibold">Com 13 máquinas iguais, cada uma das 12 pessoas da turma tem a sua e sobra uma de apoio.</p>
+              <p className="font-semibold">Com 13 máquinas iguais, cada uma das 12 pessoas da turma tem a sua. A 13ª fica de apoio e pode ser usada por quem precisar.</p>
             </div>
           </Reveal>
         </div>
@@ -63,7 +63,7 @@ export function Sponsor() {
 
       <section id="equipamentos" className="bg-ground py-20 md:py-28">
         <div className="wrap">
-          <SectionTitle title="O que o laboratório precisa" lead="Cada item tem um valor de exemplo. O orçamento definitivo será publicado na página de transparência." action={<DemoNote>Valores fictícios de protótipo</DemoNote>} />
+          <SectionTitle title="O que o laboratório precisa" lead="Preços de referência levantados em dezembro de 2026, sem valor de cotação. O orçamento definitivo será publicado na página de transparência." action={<DemoNote>Apoios fictícios de protótipo</DemoNote>} />
           <Reveal><NeedsList /></Reveal>
         </div>
       </section>
@@ -83,7 +83,7 @@ export function Sponsor() {
             <form className="grid gap-5 rounded-xl bg-ground p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); demoToast('Intenção de apoio registrada no exemplo') }}>
               <Field label={who.id === 'Uma empresa' ? 'Nome da empresa' : 'Seu nome'} name="nome" required className="sm:col-span-2" />
               <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
-              <SelectField key={who.id} label="O que você quer apadrinhar?" name="item" defaultValue={who.ask} options={['Um computador', 'Mais de um computador', 'Rede da sala', 'Kit de gravação', 'Fone com microfone', 'Quero conversar primeiro']} />
+              <SelectField key={who.id} label="O que você quer apadrinhar?" name="item" defaultValue={who.ask} options={['Uma estação completa', 'Mais de uma estação', 'Uma peça ou um monitor', 'Uma parte do valor', 'Apoio técnico', 'Quero conversar primeiro']} />
               <TextField label="Recado (opcional)" name="recado" className="sm:col-span-2" />
               <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
                 <Button size="lg">Enviar intenção de apoio</Button>

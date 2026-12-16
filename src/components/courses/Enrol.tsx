@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Check } from 'lucide-react'
 import { Keycap } from '@/components/brand'
-import { DemoNote, Field, SelectField } from '@/components/shared'
+import { Consent, DemoNote, Field, SelectField } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { CLASS_LIMIT, courses, signups, type Course } from '@/data/courses'
+import { CLASS_LIMIT, CLASS_MIN, courses, signups, type Course } from '@/data/courses'
 import { cn } from '@/lib/utils'
 
+/** Situação da turma em uma frase. */
+const stage = (n: number) => n >= CLASS_LIMIT ? 'Turma formada, com lista de espera' : n >= CLASS_MIN ? 'Turma confirmada' : `${CLASS_MIN - n === 1 ? 'Falta 1 inscrição' : `Faltam ${CLASS_MIN - n} inscrições`} para confirmar a turma`
 const left = (n: number) => (n === 1 ? '1 vaga livre' : `${n} vagas livres`)
 
 /** As 12 vagas da turma, uma tecla por pessoa. */
@@ -34,6 +36,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
   const [slug, setSlug] = useState((fixed ?? courses[0]).slug)
   const [mine, setMine] = useState<Record<string, 'vaga' | 'espera'>>({})
   const [sent, setSent] = useState(false)
+  const [minor, setMinor] = useState(false)
   const result = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (sent) result.current?.focus() }, [sent])
 
@@ -41,7 +44,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
   const course = courses.find((c) => c.slug === slug)!
   const taken = takenOf(slug)
   const full = taken >= CLASS_LIMIT
-  const pick = (s: string) => { setSlug(s); setSent(false) }
+  const pick = (s: string) => { setSlug(s); setSent(false); setMinor(false) }
 
   return (
     <div className={cn('grid gap-6', !fixed && 'lg:grid-cols-[1fr_1.15fr] lg:gap-10')}>
@@ -59,7 +62,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
                   <span className="min-w-0 flex-1">
                     <span className="block text-xl leading-tight font-bold [font-stretch:88%]">{c.title}</span>
                     <span className={cn('mt-1 block', on ? 'text-on-navy' : 'text-muted-foreground')}>{c.day}, {c.time}</span>
-                    <span className="mt-1 block font-semibold">{free > 0 ? left(free) : 'Turma formada, com lista de espera'}</span>
+                    <span className="mt-1 block font-semibold">{free > 0 ? `${left(free)}. ${stage(takenOf(c.slug))}.` : stage(CLASS_LIMIT)}</span>
                   </span>
                   {on && <Check className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />}
                 </label>
@@ -76,7 +79,8 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
             <p className="text-muted-foreground">{taken} de {CLASS_LIMIT} inscritos</p>
           </div>
           <SeatKeys taken={taken} mine={mine[slug] === 'vaga'} />
-          <DemoNote className="mt-5">Inscritos fictícios, para demonstração</DemoNote>
+          {!full && <p className="mt-4 font-semibold">{stage(taken)}. <span className="font-normal text-muted-foreground">O mínimo é {CLASS_MIN} e o limite é {CLASS_LIMIT}.</span></p>}
+          <DemoNote className="mt-4">Inscritos fictícios, para demonstração</DemoNote>
         </div>
 
         {sent ? (
@@ -89,13 +93,15 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
         ) : mine[slug] ? (
           <p className="text-lg font-semibold">{mine[slug] === 'vaga' ? 'Você já tem uma vaga neste curso.' : 'Você já está na lista de espera deste curso.'}{!fixed && ' Escolha outro para fazer mais uma inscrição.'}</p>
         ) : (
-          <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setMine({ ...mine, [slug]: full ? 'espera' : 'vaga' }); setSent(true) }}>
+          <form key={slug} className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setMine({ ...mine, [slug]: full ? 'espera' : 'vaga' }); setSent(true); setMinor(false) }}>
             <p className="text-xl font-bold sm:col-span-2">{fixed ? 'Seus dados' : `2. Seus dados para ${course.short}`}</p>
             {full && <p className="sm:col-span-2">As {CLASS_LIMIT} vagas já foram preenchidas. Deixe seu contato: chamamos você se alguém desistir ou se abrir outra turma.</p>}
             <Field label="Nome de quem vai estudar" name="nome" autoComplete="name" required className="sm:col-span-2" />
             <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
-            <SelectField label="Idade" name="idade" options={['Até 17 anos', '18 a 29', '30 a 59', '60 ou mais']} />
+            <SelectField label="Idade" name="idade" options={['18 a 29', '30 a 59', '60 ou mais', 'Até 17 anos']} onChange={(e) => setMinor(e.target.value === 'Até 17 anos')} />
+            {minor && <Field label="Nome do responsável" hint="Quem tem menos de 18 anos precisa da autorização do responsável." name="responsavel" required className="sm:col-span-2" />}
             <SelectField label="Como você usa o computador hoje?" name="nivel" options={['Nunca usei', 'Sei o básico', 'Uso bem e quero evoluir']} className="sm:col-span-2" />
+            <Consent>Autorizo o Tech Solidário a usar estes dados para falar comigo sobre o curso.</Consent>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
               <Button size="lg">{full ? 'Entrar na lista de espera' : 'Fazer inscrição'}</Button>
               {!fixed && <Link to={`/cursos/${slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline decoration-2 underline-offset-4">Ver detalhes do curso</Link>}

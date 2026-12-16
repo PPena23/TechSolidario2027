@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { InstagramIcon } from '@/components/brand'
-import { demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
+import { Consent, demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { documents } from '@/data/admin'
@@ -11,9 +11,11 @@ import { contact, news, partners } from '@/data/site'
 /* ---------- Empresas parceiras ---------- */
 
 const offers = [
-  { title: 'Equipamentos', text: 'Computadores, monitores, rede, câmeras, microfones ou móveis para a sala.' },
-  { title: 'Serviços', text: 'Instalação, elétrica, internet, gráfica, transporte ou manutenção.' },
-  { title: 'Conhecimento', text: 'Um profissional da sua equipe conversa com a turma sobre o trabalho dele.' },
+  { title: 'Estação de trabalho', text: 'Apadrinhe um ou mais dos 13 computadores do laboratório.' },
+  { title: 'Apoio financeiro', text: 'Contribua com o valor total ou com uma parte da meta.' },
+  { title: 'Equipamentos e componentes', text: 'Monitores, processadores, placas, memórias, fontes ou gabinetes.' },
+  { title: 'Apoio técnico', text: 'Montagem, manutenção, elétrica, internet ou transporte.' },
+  { title: 'Palestras e oficinas', text: 'Um profissional da sua equipe conversa com a turma sobre o trabalho que faz.' },
   { title: 'Divulgação', text: 'Conte aos seus clientes e funcionários que há cursos gratuitos na cidade.' },
 ]
 
@@ -53,8 +55,12 @@ export function Partners() {
             <Field label="Nome da empresa" name="empresa" autoComplete="organization" required />
             <Field label="Cidade" name="cidade" autoComplete="address-level2" />
             <Field label="Com quem falamos?" name="nome" autoComplete="name" required />
+            <Field label="Cargo" name="cargo" autoComplete="organization-title" />
+            <Field label="E-mail da empresa" name="email" type="email" autoComplete="email" required />
             <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
-            <SelectField label="Como gostaria de apoiar?" name="forma" options={[...offers.map((o) => o.title), 'Apadrinhar um computador', 'Ainda não sei']} className="sm:col-span-2" />
+            <SelectField label="Como gostaria de apoiar?" name="forma" options={[...offers.map((o) => o.title), 'Ainda não sei']} className="sm:col-span-2" />
+            <TextField label="Mensagem (opcional)" name="mensagem" className="sm:col-span-2" />
+            <Consent>Autorizo o Tech Solidário a entrar em contato sobre a parceria.</Consent>
             <Button size="lg" className="sm:col-span-2 sm:justify-self-start">Enviar contato</Button>
           </form>
         </div>
@@ -78,7 +84,7 @@ export function Transparency() {
         <div className="wrap mt-14">
           <div className="overflow-x-auto rounded-xl bg-ground px-5 py-2 md:px-8" tabIndex={0} role="region" aria-label="Orçamento por item">
             <table className="w-full min-w-[34rem] text-left">
-              <caption className="sr-only">Orçamento de exemplo por item</caption>
+              <caption className="sr-only">Orçamento de referência por item</caption>
               <thead><tr className="border-b border-input text-muted-foreground">{['Item', 'Quantidade', 'Valor previsto', 'Apoiado'].map((h, i) => <th key={h} scope="col" className={`py-4 font-semibold ${i ? 'text-right' : ''}`}>{h}</th>)}</tr></thead>
               <tbody className="tabular-nums">
                 {items.map((i) => <tr key={i.name} className="border-b last:border-0"><th scope="row" className="py-4 pr-4 font-semibold">{i.name}</th><td className="py-4 text-right">{i.qty}</td><td className="py-4 text-right">{money(i.qty * i.unit)}</td><td className="py-4 text-right">{i.funded ? money(i.funded * i.unit) : <span className="text-muted-foreground">Nenhum</span>}</td></tr>)}

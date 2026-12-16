@@ -167,7 +167,7 @@ export function Stat({ value, label, hint, className }: { value: ReactNode; labe
 const statusTone: Record<string, string> = {
   'Em dia': 'bg-green-tint text-green-strong', Aprovada: 'bg-green-tint text-green-strong', Confirmado: 'bg-green-tint text-green-strong', Publicada: 'bg-green-tint text-green-strong', 'Com vagas': 'bg-green-tint text-green-strong', Ativo: 'bg-green-tint text-green-strong',
   Nova: 'bg-brand-tint text-brand-deep', 'Em análise': 'bg-brand-tint text-brand-deep', 'Em conversa': 'bg-brand-tint text-brand-deep', 'Em preparação': 'bg-brand-tint text-brand-deep',
-  'Atenção': 'bg-orange-tint text-orange-strong', 'Lista de espera': 'bg-orange-tint text-orange-strong', 'Quase cheia': 'bg-orange-tint text-orange-strong', 'A publicar': 'bg-orange-tint text-orange-strong',
+  'Atenção': 'bg-orange-tint text-orange-strong', 'Lista de espera': 'bg-orange-tint text-orange-strong', 'Aguardando mínimo': 'bg-orange-tint text-orange-strong', 'Quase cheia': 'bg-orange-tint text-orange-strong', 'A publicar': 'bg-orange-tint text-orange-strong',
   Formada: 'bg-navy text-white',
 }
 export function Status({ children }: { children: string }) {
@@ -247,6 +247,16 @@ export function SelectField({ label, options, className, hideLabel, ...props }: 
         <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
       </div>
     </div>
+  )
+}
+
+/** Consentimento de uso dos dados, obrigatório nos formulários. */
+export function Consent({ children }: { children: ReactNode }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 sm:col-span-full">
+      <input type="checkbox" name="consentimento" required className="mt-0.5 size-5 shrink-0 accent-brand-strong" />
+      <span>{children}</span>
+    </label>
   )
 }
 

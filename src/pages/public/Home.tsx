@@ -6,8 +6,8 @@ import { EnrolForm } from '@/components/courses/Enrol'
 import { Photo, Reveal, SectionTitle } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
-import { items, money, UNITS, unitsFunded } from '@/data/campaign'
-import { CLASS_LIMIT, CLASS_TIME } from '@/data/courses'
+import { money, STATION, UNITS, unitsFunded } from '@/data/campaign'
+import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, WORKLOAD } from '@/data/courses'
 import { history, indicators, partners } from '@/data/site'
 
 /** Antes e depois com fotos reais da sala. Funciona com mouse, dedo e teclado. */
@@ -66,7 +66,7 @@ export function Home() {
       {/* Inscrição presencial */}
       <section id="inscricao" className="scroll-mt-20 bg-ground py-16 md:py-24">
         <div className="wrap">
-          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite. Cada turma fecha com ${CLASS_LIMIT} pessoas.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <SectionTitle title="Inscreva-se em um curso presencial" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas. A turma começa com pelo menos ${CLASS_MIN} inscritos e fecha com ${CLASS_LIMIT}.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
           <EnrolForm />
         </div>
       </section>
@@ -101,7 +101,7 @@ export function Home() {
               <p>O Tech Solidário nasceu dentro da Casa da Cultura, ao lado da biblioteca. A sala de informática estava tomada pela umidade e tinha quatro computadores quebrados.</p>
               <p>Prefeitura, servidores, voluntários e empresas da região reformaram o espaço e recuperaram as máquinas. Hoje, quem nunca teve a chance aprende ali a usar o computador e a internet.</p>
             </div>
-            <Button asChild variant="outline" size="lg" className="mt-8"><Link to="/projeto">Conheça o projeto</Link></Button>
+            <Button asChild variant="outline" size="lg" className="mt-8"><Link to="/sobre">Conheça o projeto</Link></Button>
           </Reveal>
           <Reveal delay={90}><BeforeAfter /></Reveal>
         </div>
@@ -114,9 +114,9 @@ export function Home() {
             <h2 className="t-title">Apadrinhe um computador</h2>
             <p className="t-lead mt-5">O laboratório precisa de 13 máquinas novas. Cada apoio acende uma tela na sala. Toque em uma bancada para ver.</p>
             <CampaignMeter dark className="mt-10" />
-            <Button asChild variant="light" size="lg" className="mt-9"><Link to="/apadrinhe"><HeartHandshake aria-hidden="true" /> Quero apadrinhar</Link></Button>
+            <Button asChild variant="light" size="lg" className="mt-9"><Link to="/apadrinhe-um-computador"><HeartHandshake aria-hidden="true" /> Quero apadrinhar</Link></Button>
           </Reveal>
-          <Reveal delay={90}><LabCampaign lit={unitsFunded} total={UNITS} unitPrice={money(items[0].unit)} /></Reveal>
+          <Reveal delay={90}><LabCampaign lit={unitsFunded} total={UNITS} unitPrice={money(STATION)} /></Reveal>
         </div>
       </section>
 
@@ -151,7 +151,7 @@ export function Home() {
       <section className="grid md:grid-cols-2">
         {[
           { to: '/cursos', title: 'Quero aprender', text: 'De graça, mesmo que você nunca tenha ligado um computador.', cls: 'bg-teal-tint md:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
-          { to: '/apadrinhe', title: 'Quero apoiar', text: 'Um computador, um equipamento ou a divulgação do projeto: tudo ajuda.', cls: 'bg-brand-tint md:pr-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
+          { to: '/apadrinhe-um-computador', title: 'Quero apoiar', text: 'Um computador, um equipamento ou a divulgação do projeto: tudo ajuda.', cls: 'bg-brand-tint md:pr-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
         ].map((c) => (
           <Link key={c.to} to={c.to} className={`group flex flex-col justify-between gap-10 px-5 py-14 md:px-10 md:py-20 ${c.cls}`}>
             <span className="t-title font-bold [font-stretch:88%]">{c.title}</span>

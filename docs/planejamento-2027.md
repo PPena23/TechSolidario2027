@@ -3,7 +3,10 @@
 ## Decisões registradas
 
 - Cursos presenciais na Casa da Cultura, de segunda a quinta, das 19h15 às 21h, um por noite.
-- Cada turma fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
+- Os cursos duram 12 semanas: 21 horas na sala e cerca de 6 horas online. Início previsto para janeiro de 2027, data a confirmar.
+- A turma começa com pelo menos 7 inscritos e fecha com 12 pessoas. Depois disso, as inscrições vão para a lista de espera.
+- A sala terá 13 computadores. O 13º fica de apoio e pode ser usado por quem precisar.
+- Realização: Prefeitura Municipal de Serra Azul. Apoio: Casa da Cultura de Serra Azul.
 - O conteúdo das aulas é produzido no ChatGPT e publicado depois no portal do aluno.
 - Antes de abrir a arrecadação, definir formalmente quem recebe e administra os recursos.
 
@@ -14,7 +17,7 @@
 | Quarta | Informática do Zero | Computador, Windows, digitação, internet, arquivos, escritório |
 | Quinta | Aplicativos, IA e Automação | Ferramentas digitais, IA, produtividade, automações |
 
-A ordem dos dias ainda precisa ser confirmada.
+O programa das 12 semanas de cada curso está em `src/data/courses.ts` e aparece na página do curso.
 
 ## Ordem de prioridade
 
@@ -28,6 +31,8 @@ A ordem dos dias ainda precisa ser confirmada.
 8. Preparação do laboratório e início das turmas.
 
 ## Acompanhamento das 12 frentes
+
+A versão para marcar está no painel, em `/admin/acompanhamento`.
 
 ### 01. Site institucional
 - [ ] Revisar páginas e navegação
@@ -72,7 +77,7 @@ A ordem dos dias ainda precisa ser confirmada.
 - [ ] Documentar processos
 
 ### 08. Infraestrutura
-- [ ] Conferir inventário (15 SSDs: 13 em uso, 2 de reserva)
+- [ ] Conferir inventário (15 SSDs: 13 em uso, 2 de reserva; falta contar os gabinetes)
 - [ ] Validar cotações
 - [ ] Preparar laboratório
 - [ ] Instalar e testar equipamentos
