@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/open-sans/wdth.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   TOKENS DE MARCA
+   As sete cores institucionais estão marcadas com (oficial).
+   As variações existem só para garantir contraste de leitura (WCAG AA).
+------------------------------------------------------------------- */
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
+    --color-brand: var(--brand);
+    --color-brand-strong: var(--brand-strong);
+    --color-brand-deep: var(--brand-deep);
+    --color-brand-tint: var(--brand-tint);
+    --color-navy: var(--navy);
+    --color-navy-soft: var(--navy-soft);
+    --color-navy-line: var(--navy-line);
+    --color-on-navy: var(--on-navy);
+    --color-green: var(--green);
+    --color-green-strong: var(--green-strong);
+    --color-green-tint: var(--green-tint);
+    --color-teal: var(--teal);
+    --color-teal-strong: var(--teal-strong);
+    --color-teal-tint: var(--teal-tint);
+    --color-orange: var(--orange);
+    --color-orange-strong: var(--orange-strong);
+    --color-orange-tint: var(--orange-tint);
+    --color-ground: var(--ground);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --brand: #0092d6;         /* Azul principal (oficial): áreas, ícones, gráficos */
+    --brand-strong: #0072a8;  /* Azul para texto e botões: 5,3:1 sobre branco */
+    --brand-deep: #00557f;    /* Borda inferior das teclas azuis */
+    --brand-tint: #e2f2fb;
+    --navy: #0f2942;          /* Azul profundo (oficial) */
+    --navy-soft: #1a3a59;
+    --navy-line: #2d4d6c;
+    --on-navy: #c9d8e6;       /* Texto de apoio sobre azul profundo */
+    --green: #15803d;         /* Verde (oficial) */
+    --green-strong: #11652f;  /* Verde para texto sobre fundo claro */
+    --green-tint: #e2f3e8;
+    --teal: #0d9488;          /* Verde-água (oficial) */
+    --teal-strong: #0b6f67;
+    --teal-tint: #dff3f1;
+    --orange: #d97706;        /* Laranja (oficial) */
+    --orange-strong: #96500a;
+    --orange-tint: #fcefdc;
+    --ground: #f3f5f7;        /* Cinza de fundo (oficial) */
+
+    --background: #ffffff;
+    --foreground: var(--navy);
+    --card: #ffffff;
+    --card-foreground: var(--navy);
+    --popover: #ffffff;
+    --popover-foreground: var(--navy);
+    --primary: var(--brand-strong);
+    --primary-foreground: #ffffff;
+    --secondary: #e7ecf1;
+    --secondary-foreground: var(--navy);
+    --muted: var(--ground);
+    --muted-foreground: #4a5d70;
+    --accent: var(--brand-tint);
+    --accent-foreground: var(--navy);
+    --destructive: #b42318;
+    --border: #d8e0e7;
+    --input: #8496a8;
+    --ring: var(--brand);
+    --chart-1: var(--brand);
+    --chart-2: var(--orange);
+    --chart-3: var(--teal);
+    --chart-4: var(--navy);
+    --chart-5: #8496a8;
+    --radius: 0.625rem;
+    --sidebar: var(--navy);
+    --sidebar-foreground: var(--on-navy);
+    --sidebar-primary: var(--brand);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--navy-soft);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: var(--navy-line);
+    --sidebar-ring: var(--brand);
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 6rem;
+  }
+  /* Tamanho do texto escolhido pela pessoa (botão "Tamanho do texto") */
+  html[data-text="lg"] { font-size: 112.5%; }
+  html[data-text="xl"] { font-size: 125%; }
+  body { @apply bg-background text-foreground antialiased; line-height: 1.6; }
+  h1, h2, h3, h4 {
+    font-stretch: 88%;
+    font-weight: 750;
+    letter-spacing: -0.018em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  a, button, [role="button"], summary, label { touch-action: manipulation; }
+  button, [role="button"], [role="tab"] { -webkit-touch-callout: none; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: #ffffff; }
+  main:focus { outline: none; }
+  ::selection { background: var(--brand); color: #fff; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Tamanhos de título: o mesmo vocabulário nas três experiências */
+  .t-display { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4rem); letter-spacing: -0.03em; line-height: 1.04; }
+  .t-title { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); letter-spacing: -0.025em; }
+  .t-heading { font-size: 1.375rem; }
+  .t-lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.55; }
+  .num { font-stretch: 85%; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+
+  /* A TECLA: assinatura da marca, herdada do logotipo.
+     Todo elemento "apertável" tem uma base mais escura e afunda ao toque. */
+  .key {
+    --key-edge: var(--border);
+    --key-depth: 3px;
+    box-shadow: inset 0 calc(var(--key-depth) * -1) 0 var(--key-edge);
+    transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 120ms;
+  }
+  button.key:active, a.key:active { --key-depth: 1px; transform: translateY(2px); }
+
+  .skip { position: absolute; left: 1rem; top: -5rem; z-index: 100; background: #fff; padding: .75rem 1.25rem; font-weight: 700; border-radius: .5rem; }
+  .skip:focus { top: 1rem; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: var(--d, 0ms); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .grow-x { transform-origin: left; animation: grow-x 900ms var(--ease-out) both; }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  .power-on { animation: power-on 500ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  @keyframes power-on { from { opacity: 0; transform: scaleY(0.1); } }
+  .pad-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media print { .no-print { display: none !important; } }

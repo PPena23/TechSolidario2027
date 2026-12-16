@@ -1,0 +1,5 @@
+export { Home } from './Home'
+export { Project, Impact } from './About'
+export { Courses, CourseDetail } from './CoursePages'
+export { Sponsor } from './Sponsor'
+export { Partners, Transparency, News, Article, Contact, NotFound } from './Other'
