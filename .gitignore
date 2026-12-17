@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Grafo do projeto: gerado em cada computador
+graphify-out/

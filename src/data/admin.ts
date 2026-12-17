@@ -78,5 +78,5 @@ export const documents = [
   { title: 'Orçamento detalhado do laboratório', group: 'Campanha', status: 'Em preparação' },
   { title: 'Prestação de contas da campanha', group: 'Campanha', status: 'Após a campanha' },
   { title: 'Relatório de atividades de 2024 e 2025', group: 'Resultados', status: 'Em preparação' },
-  { title: 'Política de privacidade e uso de imagem', group: 'Institucional', status: 'Em preparação' },
+  { title: 'Política de privacidade', group: 'Institucional', status: 'Em revisão' },
 ]

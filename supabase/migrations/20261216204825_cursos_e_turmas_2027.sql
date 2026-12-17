@@ -1,0 +1,65 @@
+-- Os quatro cursos, as turmas do primeiro ciclo e as 48 aulas do planejamento.
+-- As inscrições nascem fechadas: abra só depois de publicar a política de privacidade.
+-- Terça, 9 de fevereiro de 2027, é Carnaval. Se a aula for reposta, ajuste o fim da turma de sites.
+
+insert into public.cursos (id, titulo, ordem) values
+  ('programacao-do-zero', 'Programação do Zero', 1),
+  ('criacao-de-sites', 'Criação de Sites', 2),
+  ('informatica-do-zero', 'Informática do Zero', 3),
+  ('aplicativos-ia-e-automacao', 'Aplicativos, IA e Automação', 4);
+
+insert into public.turmas (curso_id, ciclo, inicio, fim, horario) values
+  ('programacao-do-zero', '2027-1', '2027-01-11', '2027-03-29', 'Segunda-feira, 19h15 às 21h'),
+  ('criacao-de-sites', '2027-1', '2027-01-12', '2027-03-30', 'Terça-feira, 19h15 às 21h'),
+  ('informatica-do-zero', '2027-1', '2027-01-13', '2027-03-31', 'Quarta-feira, 19h15 às 21h'),
+  ('aplicativos-ia-e-automacao', '2027-1', '2027-01-14', '2027-04-01', 'Quinta-feira, 19h15 às 21h');
+
+insert into public.aulas (curso_id, numero, titulo, entrega) values
+  ('programacao-do-zero', 1, 'O que é programação', 'Primeiro algoritmo'),
+  ('programacao-do-zero', 2, 'Lógica e algoritmos', 'Sequência de instruções'),
+  ('programacao-do-zero', 3, 'Conhecendo Python', 'Primeiro programa'),
+  ('programacao-do-zero', 4, 'Variáveis e tipos de dados', 'Cadastro simples'),
+  ('programacao-do-zero', 5, 'Operadores e cálculos', 'Calculadora'),
+  ('programacao-do-zero', 6, 'Entrada e saída de dados', 'Programa interativo'),
+  ('programacao-do-zero', 7, 'Condições: se e senão', 'Verificador de situações'),
+  ('programacao-do-zero', 8, 'Repetições', 'Tabuada automática'),
+  ('programacao-do-zero', 9, 'Listas e organização de dados', 'Lista de tarefas'),
+  ('programacao-do-zero', 10, 'Funções', 'Programa organizado'),
+  ('programacao-do-zero', 11, 'Desenvolvimento do projeto', 'Sistema em construção'),
+  ('programacao-do-zero', 12, 'Testes e apresentação', 'Projeto final'),
+  ('criacao-de-sites', 1, 'Como funcionam a internet e um site', 'Planejamento da página'),
+  ('criacao-de-sites', 2, 'HTML: estrutura básica', 'Primeira página'),
+  ('criacao-de-sites', 3, 'Textos, imagens e links', 'Página de apresentação'),
+  ('criacao-de-sites', 4, 'CSS: cores, fontes e estilos', 'Página personalizada'),
+  ('criacao-de-sites', 5, 'Layout e espaçamento', 'Página profissional'),
+  ('criacao-de-sites', 6, 'Organização dos elementos', 'Layout completo'),
+  ('criacao-de-sites', 7, 'O site no celular', 'Site adaptado'),
+  ('criacao-de-sites', 8, 'JavaScript: primeiros comandos', 'Botões interativos'),
+  ('criacao-de-sites', 9, 'Formulários', 'Formulário funcional'),
+  ('criacao-de-sites', 10, 'Navegação e estrutura', 'Site com várias seções'),
+  ('criacao-de-sites', 11, 'Desenvolvimento do projeto', 'Site em construção'),
+  ('criacao-de-sites', 12, 'Publicação e apresentação', 'Site publicado'),
+  ('informatica-do-zero', 1, 'Conhecendo o computador', 'Identificação dos componentes'),
+  ('informatica-do-zero', 2, 'Mouse, teclado e digitação', 'Desafio de digitação'),
+  ('informatica-do-zero', 3, 'Windows: janelas e configurações', 'Ambiente organizado'),
+  ('informatica-do-zero', 4, 'Arquivos e pastas', 'Documentos organizados'),
+  ('informatica-do-zero', 5, 'Internet e pesquisa', 'Pesquisa orientada'),
+  ('informatica-do-zero', 6, 'E-mail e comunicação digital', 'E-mail com anexo'),
+  ('informatica-do-zero', 7, 'Textos e formatação', 'Currículo profissional'),
+  ('informatica-do-zero', 8, 'Documentos organizados', 'Documento formatado'),
+  ('informatica-do-zero', 9, 'Planilhas e cálculos básicos', 'Planilha de despesas'),
+  ('informatica-do-zero', 10, 'Apresentações', 'Apresentação pessoal'),
+  ('informatica-do-zero', 11, 'Segurança digital e cidadania', 'Lista de segurança'),
+  ('informatica-do-zero', 12, 'Projeto final', 'Kit digital pessoal'),
+  ('aplicativos-ia-e-automacao', 1, 'O que são aplicativos e sistemas', 'Ideia de aplicativo'),
+  ('aplicativos-ia-e-automacao', 2, 'Introdução ao low code e no code', 'Protótipo de telas'),
+  ('aplicativos-ia-e-automacao', 3, 'Formulários e coleta de dados', 'Formulário digital'),
+  ('aplicativos-ia-e-automacao', 4, 'Planilhas como banco de dados', 'Base organizada'),
+  ('aplicativos-ia-e-automacao', 5, 'Criando um aplicativo visual', 'Primeiro aplicativo'),
+  ('aplicativos-ia-e-automacao', 6, 'Telas, campos e funções', 'Aplicativo interativo'),
+  ('aplicativos-ia-e-automacao', 7, 'Inteligência artificial descomplicada', 'Pesquisa e criação assistida'),
+  ('aplicativos-ia-e-automacao', 8, 'IA aplicada a tarefas', 'Fluxo de trabalho com IA'),
+  ('aplicativos-ia-e-automacao', 9, 'Automação de processos', 'Processo automatizado'),
+  ('aplicativos-ia-e-automacao', 10, 'Integração e testes', 'Aplicativo aprimorado'),
+  ('aplicativos-ia-e-automacao', 11, 'Desenvolvimento do projeto', 'Solução em construção'),
+  ('aplicativos-ia-e-automacao', 12, 'Apresentação e avaliação', 'Aplicativo demonstrável');

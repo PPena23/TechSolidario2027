@@ -9,7 +9,7 @@ const gmailOptions = [
   { value: 'criar', label: 'Ainda não tenho' },
 ] as const
 
-/** Dados obrigatórios da matrícula. É o mesmo conjunto na inscrição do site e no painel. */
+/** Dados da matrícula. Só a foto é opcional. É o mesmo conjunto na inscrição do site e no painel. */
 export function StudentFields({ onAge }: { onAge?: (age: number) => void }) {
   const [age, setAge] = useState(0)
   const [gmail, setGmail] = useState<'tenho' | 'criar'>('tenho')
@@ -17,7 +17,6 @@ export function StudentFields({ onAge }: { onAge?: (age: number) => void }) {
   const child = minor && age < GOOGLE_MIN_AGE
   return (
     <>
-      <PhotoField className="sm:col-span-2" />
       <Field label="Nome completo de quem vai estudar" name="nome" autoComplete="name" required className="sm:col-span-2" />
       <Field label="Telefone com WhatsApp e DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
       <Field label={`Idade (a partir de ${MIN_AGE} anos)`} name="idade" type="number" inputMode="numeric" min={MIN_AGE} max={110} required onChange={(e) => { const n = Number(e.target.value); setAge(n); onAge?.(n) }} />
@@ -46,6 +45,7 @@ export function StudentFields({ onAge }: { onAge?: (age: number) => void }) {
         )}
         {child && <p className="mt-3 font-semibold">Com menos de {GOOGLE_MIN_AGE} anos, a conta do Google precisa ser criada pelo responsável.</p>}
       </fieldset>
+      <PhotoField className="sm:col-span-2" />
     </>
   )
 }

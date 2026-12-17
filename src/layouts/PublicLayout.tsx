@@ -118,7 +118,10 @@ function Footer() {
       </div>
       <div className="bg-[#0a1d30]">
         <div className="wrap flex flex-col gap-4 py-6 text-[0.9375rem] text-on-navy lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <p className="shrink-0">© 2026 Tech Solidário. Protótipo visual, sem coleta de dados.</p>
+          <div className="shrink-0">
+            <p>© 2026 Tech Solidário. Protótipo visual, sem coleta de dados.</p>
+            <Link to="/privacidade" className="inline-flex min-h-9 items-center font-semibold text-white underline underline-offset-4">Política de privacidade</Link>
+          </div>
           <details className="lg:text-right">
             <summary className="inline-flex min-h-9 cursor-pointer items-center font-semibold text-white underline underline-offset-4">Créditos das fotos de referência</summary>
             <ul className="mt-2 space-y-1">

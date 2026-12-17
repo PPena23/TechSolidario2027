@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { InstagramIcon, YoutubeIcon } from '@/components/brand'
-import { Consent, demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
+import { Consent, PrivacyLink, demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { documents } from '@/data/admin'
@@ -60,7 +60,7 @@ export function Partners() {
             <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
             <SelectField label="Como gostaria de apoiar?" name="forma" options={[...offers.map((o) => o.title), 'Ainda não sei']} className="sm:col-span-2" />
             <TextField label="Mensagem (opcional)" name="mensagem" className="sm:col-span-2" />
-            <Consent>Autorizo o Tech Solidário a entrar em contato sobre a parceria.</Consent>
+            <Consent>Autorizo o Tech Solidário a entrar em contato sobre a parceria. <PrivacyLink />.</Consent>
             <Button size="lg" className="sm:col-span-2 sm:justify-self-start">Enviar contato</Button>
           </form>
         </div>

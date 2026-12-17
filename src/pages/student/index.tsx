@@ -325,7 +325,7 @@ export function Profile() {
       <AppHeading title="Meu perfil" lead={`Aluna desde ${student.since}.`} />
       <div className="grid items-start gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel title="Seus dados">
-          <div className="mb-6 flex items-center gap-5"><img src={student.photo} alt={`Foto de ${student.name}`} width={112} height={112} className="size-28 shrink-0 rounded-full object-cover" /><div><p className="font-semibold">Foto do cadastro</p><p className="text-muted-foreground">É a foto enviada na inscrição e não pode ser trocada.</p><DemoNote className="mt-2">Foto de referência</DemoNote></div></div>
+          <div className="mb-6 flex items-center gap-5"><img src={student.photo} alt={`Foto de ${student.name}`} width={112} height={112} className="size-28 shrink-0 rounded-full object-cover" /><div><p className="font-semibold">Foto do cadastro</p><p className="text-muted-foreground">É a foto enviada na inscrição. Para tirar ou corrigir, fale com a equipe.</p><DemoNote className="mt-2">Foto de referência</DemoNote></div></div>
           <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); demoToast('Dados salvos no exemplo') }}>
             <Field label="Nome" name="nome" autoComplete="name" defaultValue={student.name} className="sm:col-span-2" /><Field label="Gmail" name="email" type="email" autoComplete="email" defaultValue={student.email} /><Field label="Cidade" name="cidade" defaultValue={student.city} />
             <Button size="lg" className="sm:justify-self-start">Salvar</Button>

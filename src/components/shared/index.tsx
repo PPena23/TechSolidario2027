@@ -166,7 +166,7 @@ export function Stat({ value, label, hint, className }: { value: ReactNode; labe
 
 const statusTone: Record<string, string> = {
   'Em dia': 'bg-green-tint text-green-strong', Aprovada: 'bg-green-tint text-green-strong', Confirmado: 'bg-green-tint text-green-strong', Publicada: 'bg-green-tint text-green-strong', 'Com vagas': 'bg-green-tint text-green-strong', Ativo: 'bg-green-tint text-green-strong',
-  Nova: 'bg-brand-tint text-brand-deep', 'Em análise': 'bg-brand-tint text-brand-deep', 'Em conversa': 'bg-brand-tint text-brand-deep', 'Em preparação': 'bg-brand-tint text-brand-deep',
+  Nova: 'bg-brand-tint text-brand-deep', 'Em análise': 'bg-brand-tint text-brand-deep', 'Em conversa': 'bg-brand-tint text-brand-deep', 'Em preparação': 'bg-brand-tint text-brand-deep', 'Em revisão': 'bg-brand-tint text-brand-deep',
   'Atenção': 'bg-orange-tint text-orange-strong', 'Lista de espera': 'bg-orange-tint text-orange-strong', 'Aguardando mínimo': 'bg-orange-tint text-orange-strong', 'Quase cheia': 'bg-orange-tint text-orange-strong', 'A publicar': 'bg-orange-tint text-orange-strong',
   Formada: 'bg-navy text-white',
 }
@@ -251,9 +251,10 @@ export function SelectField({ label, options, className, hideLabel, ...props }: 
 }
 
 const MAX_PHOTO_MB = 10
-/** Foto obrigatória do cadastro. Vai para o perfil e não pode ser trocada depois. */
+/** Foto opcional do cadastro. Se enviada, vai para o perfil e o aluno não troca depois. */
 export function PhotoField({ className }: { className?: string }) {
   const id = useId()
+  const input = useRef<HTMLInputElement>(null)
   const [url, setUrl] = useState('')
   const [error, setError] = useState('')
   useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
@@ -270,16 +271,24 @@ export function PhotoField({ className }: { className?: string }) {
         {url ? <img src={url} alt="Foto escolhida" className="size-full object-cover" /> : <Camera className="size-8" aria-hidden="true" />}
       </span>
       <div className="min-w-0">
-        <p className="font-semibold" id={id + 'l'}>Foto de quem vai estudar</p>
-        <p id={id + 'h'} className="text-[0.9375rem] text-muted-foreground">Obrigatória. Rosto de frente e com boa luz. Ela vai para o perfil e não pode ser trocada depois.</p>
-        <label className="relative mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-input bg-white px-4 font-semibold hover:bg-muted has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+        <p className="font-semibold" id={id + 'l'}>Foto de quem vai estudar (opcional)</p>
+        <p id={id + 'h'} className="text-[0.9375rem] text-muted-foreground">Ajuda o professor a reconhecer a turma. Se enviar, use uma foto de rosto: depois não dá para trocar pelo portal.</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-input bg-white px-4 font-semibold hover:bg-muted has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
           <span aria-hidden="true">{url ? 'Escolher outra' : 'Escolher foto'}</span>
-          <input type="file" name="foto" accept="image/*" required aria-labelledby={id + 'l'} aria-describedby={`${id}h ${id}e`} onChange={(e) => pick(e.target)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
+          <input ref={input} type="file" name="foto" accept="image/*" aria-labelledby={id + 'l'} aria-describedby={`${id}h ${id}e`} onChange={(e) => pick(e.target)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
         </label>
+        {url && <button type="button" onClick={() => { if (input.current) input.current.value = ''; setUrl(''); input.current?.focus() }} className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline underline-offset-4">Tirar foto</button>}
+        </div>
         <p id={id + 'e'} role="alert" className="mt-2 font-semibold text-destructive empty:hidden">{error}</p>
       </div>
     </div>
   )
+}
+
+/** Abre em outra aba para não perder o que já foi preenchido. */
+export function PrivacyLink() {
+  return <a href="/privacidade" target="_blank" rel="noreferrer" className="font-semibold text-brand-strong underline underline-offset-4">Leia a política de privacidade<span className="sr-only"> (abre em outra aba)</span></a>
 }
 
 /** Consentimento de uso dos dados, obrigatório nos formulários. */

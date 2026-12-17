@@ -16,7 +16,7 @@ const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
 const P = {
   Home: from(pub, 'Home'), Project: from(pub, 'Project'), Courses: from(pub, 'Courses'), CourseDetail: from(pub, 'CourseDetail'), Impact: from(pub, 'Impact'),
   Sponsor: from(pub, 'Sponsor'), Partners: from(pub, 'Partners'), Transparency: from(pub, 'Transparency'), News: from(pub, 'News'), Article: from(pub, 'Article'),
-  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
+  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), Privacy: from(pub, 'Privacy'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
 }
 const S = {
   Dashboard: from(stu, 'Dashboard'), MyCourses: from(stu, 'MyCourses'), Course: from(stu, 'Course'), Classroom: from(stu, 'Classroom'), Activities: from(stu, 'Activities'),
@@ -60,6 +60,7 @@ export default function App() {
             <Route path="noticias/:slug" element={<P.Article />} />
             <Route path="contato" element={<P.Contact />} />
             <Route path="criar-gmail" element={<P.GmailGuide />} />
+            <Route path="privacidade" element={<P.Privacy />} />
             <Route path="projeto" element={<Navigate to="/sobre" replace />} />
             <Route path="apadrinhe" element={<Navigate to="/apadrinhe-um-computador" replace />} />
             <Route path="design-system" element={<P.DesignSystem />} />
