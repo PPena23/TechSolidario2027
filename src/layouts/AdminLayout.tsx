@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
-import { BookOpen, Building2, CalendarDays, ChartColumn, FileCheck2, HeartHandshake, Inbox, ListChecks, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
+import { LogOut, BookOpen, Building2, CalendarDays, ChartColumn, FileCheck2, HeartHandshake, Inbox, ListChecks, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
 import { Logo } from '@/components/brand'
 import { DemoNote, PrototypeBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ const groups = [
   ] },
   { title: 'Apoio', items: [{ to: '/admin/campanha', label: 'Campanha', icon: HeartHandshake }, { to: '/admin/parceiros', label: 'Empresas parceiras', icon: Building2 }] },
   { title: 'Portal', items: [{ to: '/admin/noticias', label: 'Notícias', icon: Newspaper }, { to: '/admin/transparencia', label: 'Transparência', icon: FileCheck2 }, { to: '/admin/configuracoes', label: 'Configurações', icon: Settings }] },
+  { title: 'Conta', items: [{ to: '/sair', label: 'Sair', icon: LogOut }] },
 ] as { title: string; items: { to: string; label: string; icon: typeof Users; end?: boolean; count?: number }[] }[]
 
 function Nav() {

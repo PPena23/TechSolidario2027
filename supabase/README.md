@@ -38,7 +38,7 @@ Quem está na coordenação não altera nem remove o próprio acesso, para a equ
 - A 13ª pessoa vai para a lista de espera. A turma é travada durante a contagem, para duas pessoas não ocuparem a mesma vaga.
 - Cancelou antes do início das aulas: a primeira da espera recebe a vaga. O campo `chamada_em` avisa a equipe para ligar.
 - Menor de 18 anos exige responsável. Matrícula exige Gmail. Telefone e endereço são obrigatórios. A foto é opcional.
-- O site não grava direto: a inscrição passa por uma função de servidor (próxima etapa), que confere se não é robô e guarda a foto, se houver.
+- O site não grava direto: a inscrição passa por uma função de servidor (`functions/inscrever`), que confere se não é robô e guarda a foto, se houver.
 
 ## Primeira pessoa da coordenação
 

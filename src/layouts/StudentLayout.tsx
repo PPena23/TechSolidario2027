@@ -66,7 +66,7 @@ export default function StudentLayout() {
         <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r bg-white p-5 lg:flex">
           <div className="px-2 pt-2 pb-7"><Logo to="/aluno" label="Início do portal do aluno" /></div>
           <nav aria-label="Portal do aluno"><NavList items={nav} /></nav>
-          <Link to="/" className="mt-auto flex min-h-12 items-center gap-3.5 rounded-lg px-4 font-semibold text-muted-foreground hover:bg-muted"><LogOut className="size-6" aria-hidden="true" /> Sair</Link>
+          <Link to="/sair" className="mt-auto flex min-h-12 items-center gap-3.5 rounded-lg px-4 font-semibold text-muted-foreground hover:bg-muted"><LogOut className="size-6" aria-hidden="true" /> Sair</Link>
         </aside>
 
         <div className="min-w-0">
@@ -105,7 +105,7 @@ export default function StudentLayout() {
                 <SheetDescription className="sr-only">Outras páginas do portal do aluno</SheetDescription>
                 <nav aria-label="Mais opções" className="mt-3"><NavList items={nav.slice(4)} /></nav>
                 <TextSize className="mt-4 flex-wrap rounded-lg bg-muted p-4" />
-                <Link to="/" className="mt-2 flex min-h-13 items-center gap-3.5 px-4 text-[1.0625rem] font-semibold"><LogOut className="size-6" aria-hidden="true" /> Sair</Link>
+                <Link to="/sair" className="mt-2 flex min-h-13 items-center gap-3.5 px-4 text-[1.0625rem] font-semibold"><LogOut className="size-6" aria-hidden="true" /> Sair</Link>
               </SheetContent>
             </Sheet>
           </li>

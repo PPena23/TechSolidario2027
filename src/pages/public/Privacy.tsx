@@ -4,9 +4,10 @@ import { PageHero } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { MIN_AGE } from '@/data/courses'
 import { contact } from '@/data/site'
+import { producao } from '@/lib/modo'
 
 /**
- * RASCUNHO para aprovação. Os prazos repetem as regras de supabase/migrations (dados_vencidos):
+ * Texto aprovado pela coordenação em 16/12/2026. Ao mudar, atualize a data e POLICY_VERSION. Os prazos repetem as regras de supabase/migrations (dados_vencidos):
  * ao mudar um, mude o outro. Pendências em docs/fase-2-producao.md.
  */
 const LAW_URL = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
@@ -32,6 +33,7 @@ const keep: [what: string, time: string][] = [
 const services: [who: string, what: string][] = [
   ['Supabase', 'guarda o cadastro e as fotos, em área fechada.'],
   ['Google', 'confirma a sua conta na entrada do portal e exibe os vídeos das aulas pelo YouTube.'],
+  ['Cloudflare', 'confere se quem envia a inscrição é uma pessoa, e não um robô. Para isso, recebe dados técnicos do seu aparelho, como o IP.'],
   ['Hostinger', 'hospeda o site e mantém registros técnicos de acesso, como data e endereço de internet (IP).'],
 ]
 
@@ -69,14 +71,14 @@ export function Privacy() {
         <div className="wrap grid gap-14 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
           <div className="min-w-0">
             <div className="mb-14 rounded-xl bg-orange-tint p-6 text-lg md:p-7">
-              <p className="font-bold">Texto em revisão, de 16 de dezembro de 2026</p>
-              <p className="mt-2">Esta política passa a valer quando as inscrições pelo site começarem a ser gravadas. Hoje o formulário é uma demonstração e não guarda nem envia seus dados.</p>
+              <p className="font-bold">Versão de 16 de dezembro de 2026</p>
+              <p className="mt-2">{producao ? 'Esta política vale para as inscrições feitas pelo site e para o acesso ao portal do aluno.' : 'Esta política passa a valer quando as inscrições pelo site começarem a ser gravadas. Hoje o formulário é uma demonstração e não guarda nem envia seus dados.'}</p>
             </div>
 
             <Block title="Dados que pedimos">
               <Rows items={data} />
               <p>Não pedimos CPF, RG, dados de banco ou de cartão. Não vendemos seus dados nem os usamos para propaganda de outras empresas.</p>
-              <p>No formulário de parceria, usamos os dados da empresa só para conversar sobre o apoio ao projeto.</p>
+              <p>Os formulários de contato, de parceria e de apoio não guardam nada no site: eles montam uma mensagem e abrem o WhatsApp do projeto, e você decide se envia.</p>
             </Block>
 
             <Block title="Crianças e adolescentes">

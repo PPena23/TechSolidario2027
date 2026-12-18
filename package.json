@@ -8,10 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:banco": "node --test supabase/tests/banco.test.mjs"
+    "test:banco": "node --test supabase/tests/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/open-sans": "^5.3.1",
+    "@supabase/supabase-js": "2.120.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.92.0",

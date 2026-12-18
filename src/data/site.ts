@@ -3,6 +3,9 @@
  * e dos documentos do projeto. Nada neste arquivo é fictício; metas e
  * planejamentos estão sempre identificados como tal.
  */
+/** Versão do texto de /privacidade que a pessoa aceita. Mude junto com a data da página. */
+export const POLICY_VERSION = '2026-12-16'
+
 export const contact = {
   email: 'contato@techsolidario.com.br',
   whatsapp: '(16) 99197-5558',

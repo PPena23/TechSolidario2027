@@ -2,9 +2,17 @@ import { Check } from 'lucide-react'
 import { alreadyHave, GOAL, items, money, percent, raised } from '@/data/campaign'
 import { cn } from '@/lib/utils'
 import { DemoNote, ProgressBar } from '.'
+import { producao } from '@/lib/modo'
 
 /** Barra da campanha. O selo de dado fictício faz parte do componente. */
 export function CampaignMeter({ dark, className }: { dark?: boolean; className?: string }) {
+  if (producao) return (
+    <div className={className}>
+      <p className={cn('block', dark ? 'text-white' : 'text-muted-foreground')}>Meta inicial de referência</p>
+      <p className="num mt-1.5 text-[2.75rem] md:text-[3.5rem]">{money(GOAL)}</p>
+      <p className="mt-4 text-lg font-semibold">A arrecadação ainda não começou. Quando abrir, o valor recebido aparece aqui, com a prestação de contas.</p>
+    </div>
+  )
   return (
     <div className={className}>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
@@ -42,7 +50,7 @@ export function NeedsList() {
               <ProgressBar value={Math.round((i.funded / i.qty) * 100)} label={`${i.name}: ${i.funded} de ${i.qty}`} tone={full ? 'bg-green' : 'bg-brand'} />
               <p className="mt-2 flex items-center gap-1.5 text-[0.9375rem]">
                 {full && <Check className="size-4 text-green" strokeWidth={3} aria-hidden="true" />}
-                {full ? 'Completo no exemplo' : `${i.funded} de ${i.qty} no exemplo`}
+                {producao ? `${i.qty} ${i.qty === 1 ? 'item' : 'unidades'}` : full ? 'Completo no exemplo' : `${i.funded} de ${i.qty} no exemplo`}
               </p>
             </div>
             <p className="text-lg font-bold tabular-nums md:text-right">{money(i.qty * i.unit)}</p>

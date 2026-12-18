@@ -6,7 +6,10 @@
  */
 export const GOAL = 48000
 export const UNITS = 13
-const FUNDED = 5
+import { producao } from '@/lib/modo'
+
+/** Na versão de produção, nada foi arrecadado ainda: o medidor parte do zero. */
+const FUNDED = producao ? 0 : 5
 
 export type CampaignItem = { name: string; detail: string; qty: number; unit: number; funded: number }
 const cents = (n: number) => Math.round(n * 100) / 100

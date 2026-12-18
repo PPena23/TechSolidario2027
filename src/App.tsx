@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
+import { Guard } from '@/components/shared/Guard'
+import { authLive } from '@/lib/conta'
 import PublicLayout from '@/layouts/PublicLayout'
 
 /** Cada área é um pacote separado: quem visita o portal não baixa o painel. */
@@ -10,13 +12,14 @@ const from = <M extends Record<string, unknown>>(load: () => Promise<M>, name: k
 const pub = () => import('@/pages/public')
 const stu = () => import('@/pages/student')
 const adm = () => import('@/pages/admin')
+const StudentEnrolment = lazy(async () => ({ default: (await import('@/pages/student/Inscricao')).StudentEnrolment }))
 const StudentLayout = lazy(() => import('@/layouts/StudentLayout'))
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
 
 const P = {
   Home: from(pub, 'Home'), Project: from(pub, 'Project'), Courses: from(pub, 'Courses'), CourseDetail: from(pub, 'CourseDetail'), Impact: from(pub, 'Impact'),
   Sponsor: from(pub, 'Sponsor'), Partners: from(pub, 'Partners'), Transparency: from(pub, 'Transparency'), News: from(pub, 'News'), Article: from(pub, 'Article'),
-  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), Privacy: from(pub, 'Privacy'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
+  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), Privacy: from(pub, 'Privacy'), Login: from(pub, 'Login'), Logout: from(pub, 'Logout'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
 }
 const S = {
   Dashboard: from(stu, 'Dashboard'), MyCourses: from(stu, 'MyCourses'), Course: from(stu, 'Course'), Classroom: from(stu, 'Classroom'), Activities: from(stu, 'Activities'),
@@ -61,12 +64,16 @@ export default function App() {
             <Route path="contato" element={<P.Contact />} />
             <Route path="criar-gmail" element={<P.GmailGuide />} />
             <Route path="privacidade" element={<P.Privacy />} />
+            <Route path="entrar" element={<P.Login />} />
+            <Route path="sair" element={<P.Logout />} />
             <Route path="projeto" element={<Navigate to="/sobre" replace />} />
             <Route path="apadrinhe" element={<Navigate to="/apadrinhe-um-computador" replace />} />
             <Route path="design-system" element={<P.DesignSystem />} />
             <Route path="*" element={<P.NotFound />} />
           </Route>
-          <Route path="aluno" element={<StudentLayout />}>
+          {/* Com a entrada real, o aluno vê só a própria inscrição até o portal completo ler o banco. */}
+          {authLive && <Route path="aluno/*" element={<Guard need="aluno"><StudentEnrolment /></Guard>} />}
+          {!authLive && <Route path="aluno" element={<StudentLayout />}>
             <Route index element={<S.Dashboard />} />
             <Route path="cursos" element={<S.MyCourses />} />
             <Route path="cursos/:slug" element={<S.Course />} />
@@ -76,8 +83,8 @@ export default function App() {
             <Route path="progresso" element={<S.Progress />} />
             <Route path="certificados" element={<S.Certificates />} />
             <Route path="perfil" element={<S.Profile />} />
-          </Route>
-          <Route path="admin" element={<AdminLayout />}>
+          </Route>}
+          <Route path="admin" element={<Guard need="equipe"><AdminLayout /></Guard>}>
             <Route index element={<A.Dashboard />} />
             <Route path="acompanhamento" element={<A.Tracking />} />
             <Route path="indicadores" element={<A.Indicators />} />

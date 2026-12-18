@@ -7,6 +7,7 @@ import { TextSize } from '@/components/shared/TextSize'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { contact, photoCredits } from '@/data/site'
+import { producao } from '@/lib/modo'
 import { cn } from '@/lib/utils'
 
 const nav = [
@@ -39,7 +40,7 @@ function Header() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-2.5">
-          <Button asChild variant="outline" size="sm" className="max-sm:hidden"><Link to="/aluno"><LogIn aria-hidden="true" /> Sou aluno</Link></Button>
+          <Button asChild variant="outline" size="sm" className="max-sm:hidden"><Link to="/entrar"><LogIn aria-hidden="true" /> Sou aluno</Link></Button>
           <Button asChild size="sm" className="max-[26rem]:hidden"><Link to="/apadrinhe-um-computador">Apadrinhe</Link></Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -59,7 +60,7 @@ function Header() {
               </nav>
               <div className="mt-6 grid grid-cols-1 gap-3">
                 <Button asChild size="lg"><Link to="/apadrinhe-um-computador">Apadrinhe um computador</Link></Button>
-                <Button asChild size="lg" variant="outline"><Link to="/aluno"><LogIn aria-hidden="true" /> Entrar como aluno</Link></Button>
+                <Button asChild size="lg" variant="outline"><Link to="/entrar"><LogIn aria-hidden="true" /> Entrar como aluno</Link></Button>
                 <TextSize className="mt-2" />
               </div>
             </SheetContent>
@@ -119,7 +120,7 @@ function Footer() {
       <div className="bg-[#0a1d30]">
         <div className="wrap flex flex-col gap-4 py-6 text-[0.9375rem] text-on-navy lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="shrink-0">
-            <p>© 2026 Tech Solidário. Protótipo visual, sem coleta de dados.</p>
+            <p>© 2026 Tech Solidário.{producao ? '' : ' Protótipo visual, sem coleta de dados.'}</p>
             <Link to="/privacidade" className="inline-flex min-h-9 items-center font-semibold text-white underline underline-offset-4">Política de privacidade</Link>
           </div>
           <details className="lg:text-right">

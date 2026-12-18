@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { InstagramIcon, YoutubeIcon } from '@/components/brand'
-import { Consent, PrivacyLink, demoToast, DemoNote, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
+import { Consent, PrivacyLink, Field, PageHero, Photo, Reveal, SectionTitle, SelectField, Status, TextField } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { documents } from '@/data/admin'
 import { items, money } from '@/data/campaign'
 import { contact, news, partners } from '@/data/site'
+import { sendByWhatsApp } from '@/lib/whatsapp'
 
 /* ---------- Empresas parceiras ---------- */
 
@@ -50,8 +51,8 @@ export function Partners() {
       </section>
       <section id="quero" className="bg-ground py-20 md:py-28">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <div><h2 className="t-title">Vamos conversar</h2><p className="t-lead mt-4 text-muted-foreground">Conte o que sua empresa faz e como gostaria de participar.</p><DemoNote className="mt-6">Demonstração: nada é enviado</DemoNote></div>
-          <form className="grid gap-5 rounded-xl bg-white p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); demoToast('Contato registrado no exemplo') }}>
+          <div><h2 className="t-title">Vamos conversar</h2><p className="t-lead mt-4 text-muted-foreground">Conte o que sua empresa faz e como gostaria de participar. Ao enviar, abrimos o WhatsApp do projeto com a sua mensagem pronta.</p></div>
+          <form className="grid gap-5 rounded-xl bg-white p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); sendByWhatsApp(e.currentTarget, 'Olá! Quero conversar sobre apoiar o Tech Solidário.') }}>
             <Field label="Nome da empresa" name="empresa" autoComplete="organization" required />
             <Field label="Cidade" name="cidade" autoComplete="address-level2" />
             <Field label="Com quem falamos?" name="nome" autoComplete="name" required />
@@ -61,7 +62,7 @@ export function Partners() {
             <SelectField label="Como gostaria de apoiar?" name="forma" options={[...offers.map((o) => o.title), 'Ainda não sei']} className="sm:col-span-2" />
             <TextField label="Mensagem (opcional)" name="mensagem" className="sm:col-span-2" />
             <Consent>Autorizo o Tech Solidário a entrar em contato sobre a parceria. <PrivacyLink />.</Consent>
-            <Button size="lg" className="sm:col-span-2 sm:justify-self-start">Enviar contato</Button>
+            <Button size="lg" className="sm:col-span-2 sm:justify-self-start"><MessageCircle aria-hidden="true" />Enviar pelo WhatsApp</Button>
           </form>
         </div>
       </section>
@@ -199,13 +200,13 @@ export function Contact() {
               <div className="p-6"><h3 className="text-xl">{contact.place}</h3><p className="mt-1 text-muted-foreground">{contact.city}. As aulas acontecem na sala ao lado da biblioteca.</p><Button asChild variant="outline" className="mt-5"><a href={contact.mapUrl} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />Abrir no mapa</a></Button></div>
             </div>
           </div>
-          <form className="grid gap-5 self-start rounded-xl bg-ground p-6 md:p-9" onSubmit={(e) => { e.preventDefault(); demoToast('Mensagem registrada no exemplo') }}>
+          <form className="grid gap-5 self-start rounded-xl bg-ground p-6 md:p-9" onSubmit={(e) => { e.preventDefault(); sendByWhatsApp(e.currentTarget, 'Olá! Escrevo pelo site do Tech Solidário.') }}>
             <h2 className="t-heading">Ou escreva aqui</h2>
             <Field label="Seu nome" name="nome" autoComplete="name" required />
             <Field label="WhatsApp ou e-mail" name="contato" hint="Para podermos responder." required />
             <SelectField label="Assunto" name="assunto" options={['Quero fazer um curso', 'Quero apoiar o projeto', 'Sou de uma empresa', 'Imprensa', 'Outro assunto']} />
             <TextField label="Sua mensagem" name="mensagem" required />
-            <div className="flex flex-wrap items-center gap-4"><Button size="lg">Enviar mensagem</Button><DemoNote>Demonstração: nada é enviado</DemoNote></div>
+            <div><Button size="lg"><MessageCircle aria-hidden="true" />Enviar pelo WhatsApp</Button><p className="mt-3 text-muted-foreground">Abrimos o WhatsApp do projeto com a sua mensagem pronta. É só conferir e enviar.</p></div>
           </form>
         </div>
       </section>

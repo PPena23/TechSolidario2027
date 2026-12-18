@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
 import type { Tone } from '@/data/courses'
 import type { DeskState } from '@/data/admin'
+import { producao } from '@/lib/modo'
 
 export function Logo({ to = '/', className, label = 'Tech Solidário, página inicial' }: { to?: string; className?: string; label?: string }) {
   return (
@@ -80,7 +81,7 @@ export function LabCampaign({ lit, total, unitPrice, className }: { lit: number;
             <button
               type="button"
               aria-pressed={sel === n}
-              aria-label={`Computador ${n}: ${n <= lit ? 'apadrinhado no exemplo' : 'aguardando apoio'}`}
+              aria-label={`Computador ${n}: ${n <= lit ? (producao ? 'apadrinhado' : 'apadrinhado no exemplo') : 'aguardando apoio'}`}
               onClick={() => setSel(n)}
               className={cn('block w-full rounded-lg p-2 text-center transition-colors duration-150 hover:bg-navy/30', sel === n && 'bg-navy/45')}
               style={{ '--d': `${n * 70}ms` } as CSSProperties}
@@ -91,12 +92,12 @@ export function LabCampaign({ lit, total, unitPrice, className }: { lit: number;
           </li>
         ))}
         <li className="col-span-3 flex items-center pl-3 sm:col-span-2 md:col-span-1 md:pl-0">
-          <p className="leading-tight font-bold"><span className="num block text-[2.25rem]">{lit}/{total}</span> no exemplo</p>
+          <p className="leading-tight font-bold"><span className="num block text-[2.25rem]">{lit}/{total}</span> {producao ? 'apadrinhados' : 'no exemplo'}</p>
         </li>
       </ul>
       <p className="mt-5 min-h-14 rounded-lg bg-navy/45 px-5 py-3.5 text-base" aria-live="polite">
         <strong>Computador {sel}.</strong>{' '}
-        {isLit ? 'Apadrinhado neste exemplo. A tela acende quando o apoio é confirmado.' : `Aguardando apoio. Referência: ${unitPrice} em processador, placa-mãe, memória, fonte e monitor.`}
+        {isLit ? (producao ? 'Apadrinhado. A tela acende quando o apoio é confirmado.' : 'Apadrinhado neste exemplo. A tela acende quando o apoio é confirmado.') : `Aguardando apoio. Referência: ${unitPrice} em processador, placa-mãe, memória, fonte e monitor.`}
       </p>
     </div>
   )

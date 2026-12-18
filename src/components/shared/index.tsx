@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { producao } from '@/lib/modo'
 
 /* ---------- Protótipo ---------- */
 
@@ -17,6 +18,7 @@ const areas = [
 ]
 /** Faixa presente em todas as telas: avisa que é protótipo e troca de experiência. */
 export function PrototypeBar() {
+  if (producao) return null
   return (
     <aside aria-label="Aviso de protótipo" className="on-dark no-print bg-[#081a2b] text-white">
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 px-4 md:px-6">

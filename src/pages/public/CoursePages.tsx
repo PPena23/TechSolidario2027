@@ -12,6 +12,7 @@ import { certificateRules, CLASS_LIMIT, CLASS_TIME, courseBySlug, courses, first
 import { coursePages } from '@/data/course-pages'
 import { cn } from '@/lib/utils'
 import { NotFound } from './Other'
+import { useEnrolmentOpen } from '@/lib/inscricao'
 
 const areas = ['Todos', 'Primeiros passos', 'Programação e sites', 'Produtividade'] as const
 
@@ -70,7 +71,9 @@ export function Courses() {
 
 /** Página de cada curso: por que aprender, experimente, onde usar, ementa, projeto final e inscrição. */
 export function CourseDetail() {
-  const c = courseBySlug(useParams().slug)
+  const slug = useParams().slug
+  const open = useEnrolmentOpen(slug)
+  const c = courseBySlug(slug)
   if (!c) return <NotFound />
   const page = coursePages[c.slug]
   const next = courseBySlug(page.next.slug)!
@@ -81,7 +84,7 @@ export function CourseDetail() {
       <PageHero title={c.title} lead={page.pitch} photo={c.photo} alt={c.alt} credit>
         <Button asChild size="lg"><a href="#inscricao">Garantir minha vaga</a></Button>
         <Button asChild size="lg" variant="light"><a href="#ementa">Ver a ementa</a></Button>
-        <p className="w-full text-lg"><strong>Inscrições abertas. São só {CLASS_LIMIT} vagas.</strong> Completou a turma, só lista de espera.</p>
+        <p className="w-full text-lg">{open ? <><strong>Inscrições abertas. São só {CLASS_LIMIT} vagas.</strong> Completou a turma, só lista de espera.</> : <><strong>Inscrições em breve.</strong> São só {CLASS_LIMIT} vagas. Acompanhe pelo Instagram ou pelo WhatsApp.</>}</p>
       </PageHero>
       <section aria-label="Resumo do curso" className="bg-brand-tint">
         <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">

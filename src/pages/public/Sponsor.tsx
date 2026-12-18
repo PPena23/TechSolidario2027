@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Building2, MessageCircle, UserRound, UsersRound } from 'lucide-react'
 import { LabCampaign } from '@/components/brand'
-import { demoToast, DemoNote, Field, Photo, Reveal, SectionTitle, SelectField, TextField } from '@/components/shared'
+import { DemoNote, Field, Photo, Reveal, SectionTitle, SelectField, TextField } from '@/components/shared'
 import { CampaignMeter, NeedsList } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { GOAL, money, STATION, UNITS, unitsFunded } from '@/data/campaign'
 import { contact } from '@/data/site'
+import { producao } from '@/lib/modo'
+import { sendByWhatsApp } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
 
 const ways = [
@@ -38,7 +40,7 @@ export function Sponsor() {
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-20">
           <div>
             <h2 className="t-title">Quanto falta</h2>
-            <p className="t-lead mt-4 text-muted-foreground">A meta de {money(GOAL)} é uma referência inicial, sujeita às cotações finais. O valor arrecadado abaixo é só um exemplo de como a página vai funcionar.</p>
+            <p className="t-lead mt-4 text-muted-foreground">A meta de {money(GOAL)} é uma referência inicial, sujeita às cotações finais.{producao ? '' : ' O valor arrecadado abaixo é só um exemplo de como a página vai funcionar.'}</p>
           </div>
           <CampaignMeter />
         </div>
@@ -63,7 +65,7 @@ export function Sponsor() {
 
       <section id="equipamentos" className="bg-ground py-20 md:py-28">
         <div className="wrap">
-          <SectionTitle title="O que o laboratório precisa" lead="Preços de referência levantados em dezembro de 2026, sem valor de cotação. O orçamento definitivo será publicado na página de transparência." action={<DemoNote>Apoios fictícios de protótipo</DemoNote>} />
+          <SectionTitle title="O que o laboratório precisa" lead="Preços de referência levantados em dezembro de 2026, sem valor de cotação. O orçamento definitivo será publicado na página de transparência." action={producao ? undefined : <DemoNote>Apoios fictícios de protótipo</DemoNote>} />
           <Reveal><NeedsList /></Reveal>
         </div>
       </section>
@@ -80,14 +82,14 @@ export function Sponsor() {
                 </button>
               ))}
             </div>
-            <form className="grid gap-5 rounded-xl bg-ground p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); demoToast('Intenção de apoio registrada no exemplo') }}>
+            <form className="grid gap-5 rounded-xl bg-ground p-6 sm:grid-cols-2 md:p-8" onSubmit={(e) => { e.preventDefault(); sendByWhatsApp(e.currentTarget, `Olá! Quero apoiar a campanha Apadrinhe um Computador (${who.id.toLowerCase()}).`) }}>
               <Field label={who.id === 'Uma empresa' ? 'Nome da empresa' : 'Seu nome'} name="nome" required className="sm:col-span-2" />
               <Field label="WhatsApp com DDD" name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="(16) 90000-0000" />
               <SelectField key={who.id} label="O que você quer apadrinhar?" name="item" defaultValue={who.ask} options={['Uma estação completa', 'Mais de uma estação', 'Uma peça ou um monitor', 'Uma parte do valor', 'Apoio técnico', 'Quero conversar primeiro']} />
               <TextField label="Recado (opcional)" name="recado" className="sm:col-span-2" />
               <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-                <Button size="lg">Enviar intenção de apoio</Button>
-                <DemoNote>Demonstração: nada é enviado</DemoNote>
+                <Button size="lg"><MessageCircle aria-hidden="true" />Enviar pelo WhatsApp</Button>
+                <p className="text-muted-foreground">Abrimos o WhatsApp do projeto com a sua mensagem. Nenhum pagamento é feito pelo site.</p>
               </div>
             </form>
           </div>
