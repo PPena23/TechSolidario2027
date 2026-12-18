@@ -28,6 +28,7 @@ const S = {
 const A = {
   Dashboard: from(adm, 'Dashboard'), Indicators: from(adm, 'Indicators'), Courses: from(adm, 'Courses'), Classes: from(adm, 'Classes'), Students: from(adm, 'Students'), Applications: from(adm, 'Applications'),
   Partners: from(adm, 'Partners'), Campaign: from(adm, 'Campaign'), Transparency: from(adm, 'Transparency'), News: from(adm, 'News'), Settings: from(adm, 'Settings'), Tracking: from(() => import('@/pages/admin/Tracking'), 'Tracking'),
+  Inscricoes: from(() => import('@/pages/admin/Inscricoes'), 'Inscricoes'),
 }
 
 /** A cada troca de página: volta ao topo, atualiza o título e leva o foco ao conteúdo. */
@@ -91,7 +92,7 @@ export default function App() {
             <Route path="cursos" element={<A.Courses />} />
             <Route path="turmas" element={<A.Classes />} />
             <Route path="estudantes" element={<A.Students />} />
-            <Route path="inscricoes" element={<A.Applications />} />
+            <Route path="inscricoes" element={authLive ? <A.Inscricoes /> : <A.Applications />} />
             <Route path="parceiros" element={<A.Partners />} />
             <Route path="campanha" element={<A.Campaign />} />
             <Route path="transparencia" element={<A.Transparency />} />

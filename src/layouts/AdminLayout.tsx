@@ -6,6 +6,9 @@ import { DemoNote, PrototypeBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { reviewing } from '@/data/admin'
+import { authLive } from '@/lib/conta'
+import { PainelProvider } from '@/components/shared/PainelProvider'
+import { usePainel } from '@/lib/painel'
 import { cn } from '@/lib/utils'
 
 const groups = [
@@ -20,20 +23,22 @@ const groups = [
 ] as { title: string; items: { to: string; label: string; icon: typeof Users; end?: boolean; count?: number }[] }[]
 
 function Nav() {
+  const painel = usePainel()
+  const contar = (to: string, count?: number) => (authLive && to === '/admin/inscricoes' ? painel?.pendentes : count)
   return (
     <nav aria-label="Administração" className="space-y-6">
       {groups.map((g) => (
         <div key={g.title}>
           <p className="mb-1 px-3 text-sm text-on-navy">{g.title}</p>
           <ul>
-            {g.items.map(({ to, label, icon: Icon, end, count }) => (
+            {g.items.map(({ to, label, icon: Icon, end, count: demo }) => { const count = contar(to, demo); return (
               <li key={to}>
                 <NavLink to={to} end={end} className={({ isActive }) => cn('flex h-11 items-center gap-3 rounded-lg px-3 text-[0.9375rem] font-semibold text-white/90 hover:bg-navy-soft lg:h-10', isActive && 'bg-white text-navy hover:bg-white')}>
                   <Icon className="size-[1.15rem] shrink-0" aria-hidden="true" /> {label}
-                  {!!count && <span className="ml-auto rounded-md bg-brand-strong px-2 text-sm text-white">{count}<span className="sr-only"> aguardando resposta</span></span>}
+                  {!!count && <span className="ml-auto rounded-md bg-brand-strong px-2 text-sm text-white">{count}<span className="sr-only"> {authLive ? 'esperando mensagem' : 'aguardando resposta'}</span></span>}
                 </NavLink>
               </li>
-            ))}
+            )})}
           </ul>
         </div>
       ))}
@@ -45,7 +50,10 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
+  // Na versão real, só a página de inscrições traz dados de verdade; as outras seguem como exemplo.
+  const real = authLive && pathname === '/admin/inscricoes'
   return (
+    <PainelProvider ativo={authLive}>
     <div className="min-h-dvh bg-ground">
       <a href="#conteudo" className="skip">Ir para o conteúdo</a>
       <PrototypeBar />
@@ -66,7 +74,7 @@ export default function AdminLayout() {
                 </SheetContent>
               </Sheet>
               <p className="font-semibold max-sm:hidden">Novo ciclo <span className="font-normal text-muted-foreground">Casa da Cultura, Serra Azul</span></p>
-              {pathname === '/admin/acompanhamento' ? <span className="ml-auto" /> : <DemoNote className="ml-auto">Registros fictícios</DemoNote>}
+              {pathname === '/admin/acompanhamento' || real ? <span className="ml-auto" /> : <DemoNote className="ml-auto">{authLive ? 'Página de exemplo' : 'Registros fictícios'}</DemoNote>}
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" title="Equipe do projeto" aria-hidden="true">EP</span>
             </div>
           </header>
@@ -74,5 +82,6 @@ export default function AdminLayout() {
         </div>
       </div>
     </div>
+    </PainelProvider>
   )
 }
