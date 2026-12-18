@@ -1,7 +1,8 @@
 # Site de página única: qualquer endereço que não seja um arquivo abre o index.html,
 # e o próprio site mostra a página certa (/cursos, /entrar, /privacidade...).
 Options -Indexes
-DirectoryIndex index.html
+# index.php continua valendo nas pastas antigas (provas, ead, 2026).
+DirectoryIndex index.html index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -11,7 +12,9 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-  RewriteRule ^ index.html [L]
+  # Só o site principal cai no index.html; o subdomínio ead (pasta /ead) segue com as regras dele.
+  RewriteCond %{HTTP_HOST} ^(www\.)?techsolidario\.com\.br$ [NC]
+  RewriteRule ^ /index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
