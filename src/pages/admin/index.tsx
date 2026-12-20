@@ -16,6 +16,7 @@ import { documents, SEATS } from '@/data/admin'
 import { GOAL, items, money, UNITS } from '@/data/campaign'
 import { authLive } from '@/lib/conta'
 import { useDados } from '@/lib/dadosAdmin'
+import { EditarAulas } from './EditarAulas'
 import { StudentFields } from '@/components/courses/StudentFields'
 import { CLASS_LIMIT, CLASS_MIN, CLASS_TIME, courses } from '@/data/courses'
 import { contact, news, partners } from '@/data/site'
@@ -45,11 +46,11 @@ function NewDialog({ label, title, children }: { label: string; title: string; c
   )
 }
 
-function RowMenu({ name, actions }: { name: string; actions: string[] }) {
+function RowMenu({ name, actions, handlers }: { name: string; actions: string[]; handlers?: Record<string, () => void> }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Ações para ${name}`}><MoreHorizontal aria-hidden="true" /></Button></DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">{actions.map((a) => <DropdownMenuItem key={a} className="min-h-10 px-3 text-[0.9375rem]" onSelect={() => acao(`${a}: ${name}`)}>{a}</DropdownMenuItem>)}</DropdownMenuContent>
+      <DropdownMenuContent align="end" className="w-56">{actions.map((a) => <DropdownMenuItem key={a} className="min-h-10 px-3 text-[0.9375rem]" onSelect={() => (handlers?.[a] ? handlers[a]() : acao(`${a}: ${name}`))}>{a}</DropdownMenuItem>)}</DropdownMenuContent>
     </DropdownMenu>
   )
 }
@@ -119,18 +120,22 @@ export function Indicators() {
 
 export function Courses() {
   const d = useDados()
+  const [editando, setEditando] = useState<string | null>(null)
+  const editar = (slug: string) => (authLive ? setEditando(slug) : acao('O editor do curso abriria aqui'))
+  const cursoEditado = courses.find((c) => c.slug === editando)
   return (
     <>
       <AppHeading title="Cursos" lead="Os quatro cursos previstos para o novo ciclo." action={<NewDialog label="Novo curso" title="Novo curso"><Field label="Nome do curso" name="nome" required className="sm:col-span-2" /><SelectField label="Dia" name="dia" options={['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado']} /><Field label="Horário" name="hora" defaultValue={CLASS_TIME} /><TextField label="Descrição" name="desc" className="sm:col-span-2" /></NewDialog>} />
       <ul className="grid gap-5 lg:grid-cols-2">
         {courses.map((c, i) => (
           <li key={c.slug} className="flex flex-col rounded-xl border bg-white p-5 md:p-6">
-            <div className="flex items-start gap-4"><Keycap tone={c.tone}>{c.dayShort}</Keycap><div className="flex-1"><h2 className="text-xl">{c.title}</h2><p className="mt-1 text-muted-foreground">{c.time}. {c.lessons.length} aulas.</p></div><RowMenu name={c.short} actions={['Editar aulas', 'Duplicar curso', 'Arquivar']} /></div>
+            <div className="flex items-start gap-4"><Keycap tone={c.tone}>{c.dayShort}</Keycap><div className="flex-1"><h2 className="text-xl">{c.title}</h2><p className="mt-1 text-muted-foreground">{c.time}. {c.lessons.length} aulas.</p></div><RowMenu name={c.short} actions={['Editar aulas', 'Duplicar curso', 'Arquivar']} handlers={{ 'Editar aulas': () => editar(c.slug) }} /></div>
             <dl className="mt-5 grid grid-cols-3 gap-4"><Stat label={d.real ? 'Com vaga' : 'Matriculados'} value={d.turmas[i].enrolled} /><Stat label="Em espera" value={d.turmas[i].waiting} /><Stat label="Presença" value={pct(d.turmas[i].attendance)} /></dl>
-            <div className="mt-6 flex gap-3"><Button variant="outline" size="sm" onClick={() => acao('O editor do curso abriria aqui')}><Pencil aria-hidden="true" />Editar</Button><Button asChild variant="ghost" size="sm"><Link to={`/cursos/${c.slug}`}>Ver no portal</Link></Button></div>
+            <div className="mt-6 flex gap-3"><Button variant="outline" size="sm" onClick={() => editar(c.slug)}><Pencil aria-hidden="true" />Editar aulas<span className="sr-only"> de {c.title}</span></Button><Button asChild variant="ghost" size="sm"><Link to={`/cursos/${c.slug}`}>Ver no portal</Link></Button></div>
           </li>
         ))}
       </ul>
+      {cursoEditado && <EditarAulas curso={cursoEditado.slug} titulo={cursoEditado.title} open onOpenChange={(v) => !v && setEditando(null)} />}
     </>
   )
 }
