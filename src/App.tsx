@@ -13,6 +13,7 @@ const pub = () => import('@/pages/public')
 const stu = () => import('@/pages/student')
 const adm = () => import('@/pages/admin')
 const StudentLesson = lazy(async () => ({ default: (await import('@/pages/student/Aula')).StudentLesson }))
+const StudentReport = lazy(async () => ({ default: (await import('@/pages/student/Boletim')).StudentReport }))
 const StudentEnrolment = lazy(async () => ({ default: (await import('@/pages/student/Inscricao')).StudentEnrolment }))
 const StudentLayout = lazy(() => import('@/layouts/StudentLayout'))
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
@@ -75,6 +76,7 @@ export default function App() {
           </Route>
           {/* Com a entrada real, o aluno vê só a própria inscrição até o portal completo ler o banco. */}
           {authLive && <Route path="aluno/aula/:id" element={<Guard need="aluno"><StudentLesson /></Guard>} />}
+          {authLive && <Route path="aluno/boletim/:curso" element={<Guard need="aluno"><StudentReport /></Guard>} />}
           {authLive && <Route path="aluno/*" element={<Guard need="aluno"><StudentEnrolment /></Guard>} />}
           {!authLive && <Route path="aluno" element={<StudentLayout />}>
             <Route index element={<S.Dashboard />} />
