@@ -12,7 +12,7 @@ import { supabase } from '@/lib/conta'
  * lidas do banco. Nada de dados de exemplo.
  */
 type Linha = { situacao: string; turma_id: string; chamada_em: string | null }
-type Dados = { nome: string; inscricoes: (Linha & { curso?: (typeof courses)[number] })[] }
+type Dados = { nome: string; inscricoes: (Linha & { curso?: (typeof courses)[number] })[]; aulas: { id: string; curso_id: string; numero: number; titulo: string }[] }
 
 const situacao: Record<string, string> = {
   reservada: 'Vaga reservada. A equipe confirma a matrícula pelo WhatsApp.',
@@ -27,14 +27,15 @@ export function StudentEnrolment() {
   const [falhou, setFalhou] = useState(false)
   useEffect(() => {
     void (async () => {
-      const [pessoa, inscricoes, vagas] = await Promise.all([
+      const [pessoa, inscricoes, vagas, aulas] = await Promise.all([
         supabase!.from('estudantes').select('nome').maybeSingle(),
         supabase!.from('inscricoes').select('situacao, turma_id, chamada_em').order('criado_em'),
         supabase!.from('vagas').select('turma_id, curso_id'),
+        supabase!.from('aulas').select('id, curso_id, numero, titulo').eq('publicada', true).order('numero'),
       ])
       if (pessoa.error || inscricoes.error || vagas.error || !pessoa.data) { setFalhou(true); return }
       const cursoDa = new Map((vagas.data ?? []).map((v) => [v.turma_id, courses.find((c) => c.slug === v.curso_id)]))
-      setDados({ nome: pessoa.data.nome, inscricoes: (inscricoes.data as Linha[]).map((i) => ({ ...i, curso: cursoDa.get(i.turma_id) })) })
+      setDados({ nome: pessoa.data.nome, inscricoes: (inscricoes.data as Linha[]).map((i) => ({ ...i, curso: cursoDa.get(i.turma_id) })), aulas: aulas.data ?? [] })
     })().catch(() => setFalhou(true))
   }, [])
 
@@ -62,6 +63,7 @@ export function StudentEnrolment() {
                     <h2 className="t-heading">{i.curso?.title ?? 'Curso'}</h2>
                     {i.curso && <p className="mt-2 text-lg">{i.curso.day}, {i.curso.time}, na {contact.place}. Primeira aula em {firstClass[i.curso.dayShort]}.</p>}
                     <p className="mt-4 rounded-lg bg-brand-tint p-4 text-lg font-semibold">{situacao[i.situacao] ?? i.situacao}</p>
+                    {i.curso && (i.situacao === 'matriculada' || i.situacao === 'concluida') && (() => { const lista = dados.aulas.filter((a) => a.curso_id === i.curso!.slug); return lista.length > 0 ? (<div className="mt-6"><h3 className="text-lg font-bold">Aulas liberadas</h3><ul className="mt-3 grid gap-2">{lista.map((a) => <li key={a.id}><Link to={`/aluno/aula/${a.id}`} className="flex min-h-12 items-center gap-3 rounded-lg bg-ground px-4 py-2 font-semibold hover:bg-brand-tint"><span className="text-muted-foreground">Aula {a.numero}</span> {a.titulo}</Link></li>)}</ul></div>) : <p className="mt-4 text-muted-foreground">As aulas aparecem aqui assim que a equipe liberar.</p> })()}
                     {i.curso && <Link to={`/cursos/${i.curso.slug}#ementa`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-strong underline underline-offset-4">Ver o que você vai aprender</Link>}
                   </li>
                 ))}

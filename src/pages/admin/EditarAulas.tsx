@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Bold, Check, Eye, FileUp, Heading2, Image, Italic, List, ListOrdered, MessageSquareQuote, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bold, Eye, FileUp, Heading2, Image, Italic, List, ListOrdered, MessageSquareQuote, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { Field, Panel, TextField } from '@/components/shared'
+import { Field, TextField } from '@/components/shared'
 import { courses } from '@/data/courses'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { supabase } from '@/lib/conta'
-import { Markdown } from '@/lib/markdown'
+import { AulaAluno } from '@/components/courses/AulaAluno'
 import { cn } from '@/lib/utils'
 
 const CAMPOS = 'id, curso_id, numero, titulo, subtitulo, slug, duracao_presencial, duracao_online, conteudo, entrega, desafio, dicionario, encerramento, youtube_id, material_url, publicada'
@@ -129,66 +129,6 @@ function EditorTexto({ label, hint, value, onChange, linhas = 10 }: { label: str
 }
 
 const Erro = ({ msg }: { msg?: string }) => (msg ? <p role="alert" className="mt-1.5 text-[0.9375rem] text-destructive">{msg}</p> : null)
-
-/** A aula como o aluno vai ver: a mesma tela de aula do portal (vídeo, passos, material e lista de aulas). */
-function Previa({ e, questoes, aulas, cursoTitulo, foto }: { e: Edicao; questoes: Questao[]; aulas: Aula[]; cursoTitulo: string; foto?: string }) {
-  const [resp, setResp] = useState<Record<number, number>>({})
-  const [conferido, setConferido] = useState(false)
-  const yt = codigoYoutube(e.video)
-  const bloco = (titulo: string, texto: string | null) => vazio(texto) && <Panel title={titulo} className="mt-6"><Markdown texto={texto!} className="-mt-4" /></Panel>
-  const contam = questoes.filter((q) => q.conta_nota)
-  const acertos = questoes.filter((q, i) => q.conta_nota && resp[i] === q.correta).length
-  const dur = [e.duracao_presencial && `${e.duracao_presencial} min na sala`, e.duracao_online && `${e.duracao_online} min online`].filter(Boolean).join(' · ')
-  return (
-    <div className="bg-ground px-4 py-6 text-[1.0625rem] md:px-8 md:py-8">
-      <header className="mb-7">
-        <p className="mb-3 font-semibold text-brand-strong">← Voltar para o curso</p>
-        <h1 className="text-3xl md:text-4xl">{e.titulo}</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Aula {e.numero} de {aulas.length}. {cursoTitulo}.{e.subtitulo ? ` ${e.subtitulo}.` : ''}</p>
-        {dur && <p className="mt-1 text-muted-foreground">{dur}</p>}
-      </header>
-      <div className="grid items-start gap-6 xl:grid-cols-[2.1fr_1fr]">
-        <div>
-          <div className="relative aspect-video overflow-hidden rounded-xl bg-navy">
-            {yt ? <iframe className="size-full" src={`https://www.youtube-nocookie.com/embed/${yt}`} title={`Vídeo da aula ${e.numero}`} allowFullScreen />
-              : <>{foto && <img src={foto} alt="" className="size-full object-cover opacity-45" />}<span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-white">Esta aula ainda não tem vídeo</span></>}
-          </div>
-          <div className="mt-5 flex flex-col gap-3 rounded-xl border bg-white p-4 sm:flex-row sm:items-center sm:justify-between md:p-5">
-            <p className="text-lg font-semibold">Terminou a aula?</p>
-            <Button size="lg" type="button"><Check aria-hidden="true" />Marcar como feita</Button>
-          </div>
-          {vazio(e.conteudo) && <Panel title="Conteúdo da aula" className="mt-6"><Markdown texto={e.conteudo!} className="-mt-4" /></Panel>}
-          {bloco('Atividade prática', e.entrega)}
-          {bloco('Desafio extra', e.desafio)}
-          {bloco('Dicionário digital', e.dicionario)}
-          {questoes.length > 0 && (
-            <Panel title="Questionário" className="mt-6">
-              <ol className="space-y-6">{questoes.map((q, i) => (
-                <li key={i}><fieldset><legend className="text-lg font-semibold">{i + 1}. {q.enunciado}{!q.conta_nota && <span className="font-normal text-muted-foreground"> (não vale nota)</span>}</legend>
-                  <div className="mt-2 space-y-2">{q.alternativas.map((a, j) => (
-                    <label key={j} className={cn('flex min-h-12 items-center gap-3 rounded-lg border bg-white p-3', conferido && j === q.correta && 'border-emerald-600 bg-emerald-50', conferido && resp[i] === j && j !== q.correta && 'border-destructive bg-red-50')}>
-                      <input type="radio" name={`p${i}`} checked={resp[i] === j} onChange={() => { setResp({ ...resp, [i]: j }); setConferido(false) }} className="size-5" />{a}
-                    </label>))}</div></fieldset></li>))}
-              </ol>
-              <div className="mt-5 flex items-center gap-4"><Button type="button" size="lg" onClick={() => setConferido(true)}>Conferir respostas</Button>{conferido && <p aria-live="polite" className="text-lg font-semibold">{acertos} de {contam.length} certas</p>}</div>
-            </Panel>
-          )}
-          {bloco('Encerramento', e.encerramento)}
-        </div>
-        <div className="space-y-6">
-          <Panel title="Material desta aula">
-            {e.material_url ? <a href={e.material_url} target="_blank" rel="noreferrer" className="font-semibold text-brand-strong underline underline-offset-4">Abrir o material</a> : <p className="text-muted-foreground">Esta aula não tem material para baixar.</p>}
-          </Panel>
-          <Panel title="Aulas do curso">
-            <ol className="-mx-2">{aulas.map((a) => (
-              <li key={a.id} className={cn('flex min-h-12 items-center gap-3 rounded-lg px-3 py-2 leading-snug', a.numero === e.numero && 'bg-brand-tint font-bold')}><span className="w-6 shrink-0 tabular-nums">{a.numero}</span>{a.numero === e.numero ? e.titulo : a.titulo}</li>))}
-            </ol>
-          </Panel>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 /** Editor das aulas de um curso: lê e grava as tabelas aulas, questoes e gabaritos do banco. */
 export function EditarAulas({ curso, titulo, open, onOpenChange }: { curso: string; titulo: string; open: boolean; onOpenChange: (v: boolean) => void }) {
@@ -424,7 +364,7 @@ export function EditarAulas({ curso, titulo, open, onOpenChange }: { curso: stri
               <DialogDescription className="text-[0.9375rem] text-white">Prévia: é assim que o aluno matriculado vê a aula no portal. Nada foi salvo.</DialogDescription>
               <Button type="button" size="sm" variant="secondary" onClick={() => setPrevia(false)}><ArrowLeft aria-hidden="true" />Voltar ao editor</Button>
             </div>
-            <Previa e={ed} questoes={questoes} aulas={aulas ?? []} cursoTitulo={titulo} foto={courses.find((c) => c.slug === curso)?.photo} />
+            <div className="px-4 py-6 md:px-8 md:py-8"><AulaAluno aula={{ ...ed, youtube_id: codigoYoutube(ed.video) || null }} perguntas={questoes} aulas={aulas ?? []} cursoTitulo={titulo} foto={courses.find((c) => c.slug === curso)?.photo} voltar={<p className="font-semibold text-brand-strong">← Voltar para o curso</p>} /></div>
           </DialogContent>
         </Dialog>
       )}
