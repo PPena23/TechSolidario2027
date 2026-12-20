@@ -22,19 +22,12 @@ const groups = [
   { title: 'Conta', items: [{ to: '/sair', label: 'Sair', icon: LogOut }] },
 ] as { title: string; items: { to: string; label: string; icon: typeof Users; end?: boolean; count?: number }[] }[]
 
-/** Na versão real, o menu leva só às telas que leem o banco (e à lista de tarefas do projeto). */
-const reais = [
-  { title: 'Visão geral', items: [{ to: '/admin', label: 'Painel', icon: LayoutDashboard, end: true }, { to: '/admin/inscricoes', label: 'Inscrições', icon: Inbox }] },
-  { title: 'Projeto', items: [{ to: '/admin/acompanhamento', label: 'Acompanhamento', icon: ListChecks }] },
-  { title: 'Conta', items: [{ to: '/sair', label: 'Sair', icon: LogOut }] },
-] as typeof groups
-
 function Nav() {
   const painel = usePainel()
   const contar = (to: string, count?: number) => (authLive && to === '/admin/inscricoes' ? painel?.pendentes : count)
   return (
     <nav aria-label="Administração" className="space-y-6">
-      {(authLive ? reais : groups).map((g) => (
+      {groups.map((g) => (
         <div key={g.title}>
           <p className="mb-1 px-3 text-sm text-on-navy">{g.title}</p>
           <ul>
@@ -78,7 +71,8 @@ export default function AdminLayout() {
                   <Nav />
                 </SheetContent>
               </Sheet>
-              <p className="font-semibold max-sm:hidden">{authLive ? 'Ciclo 2027' : 'Novo ciclo'} <span className="font-normal text-muted-foreground">Casa da Cultura, Serra Azul</span></p>
+              <p className="font-semibold max-sm:hidden">Novo ciclo <span className="font-normal text-muted-foreground">Casa da Cultura, Serra Azul</span></p>
+              {/* Na versão real todas as páginas leem o banco ou o conteúdo publicado: o selo de exemplo só aparece na demonstração. */}
               {authLive || pathname === '/admin/acompanhamento' ? <span className="ml-auto" /> : <DemoNote className="ml-auto">Registros fictícios</DemoNote>}
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" title="Equipe do projeto" aria-hidden="true">EP</span>
             </div>
