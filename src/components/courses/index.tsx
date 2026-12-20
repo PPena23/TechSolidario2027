@@ -10,7 +10,7 @@ import { pct, type Enrolment } from '@/data/student'
 export function CourseCard({ course }: { course: Course }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-white">
-      <Photo src={course.photo} alt={course.alt} reference className="aspect-[16/9] rounded-none" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" />
+      <Photo src={course.photo} alt={course.alt} className="aspect-[16/9] rounded-none" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" />
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <div className="flex items-start gap-4">
           <Keycap tone={course.tone} className="mt-0.5">{course.dayShort}</Keycap>

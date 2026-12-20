@@ -73,10 +73,10 @@ export type DeskState = 'uso' | 'livre' | 'manutencao'
 export const desks: { n: number; state: DeskState }[] = Array.from({ length: SEATS }, (_, i) => ({ n: i + 1, state: i === 8 ? 'manutencao' : i === 11 ? 'livre' : 'uso' }))
 
 export const documents = [
+  { title: 'Política de privacidade', group: 'Institucional', status: 'Publicada' },
   { title: 'Termo de uso do espaço da Casa da Cultura', group: 'Institucional', status: 'A publicar' },
-  { title: 'Plano de trabalho do novo ciclo', group: 'Planejamento', status: 'Em preparação' },
-  { title: 'Orçamento detalhado do laboratório', group: 'Campanha', status: 'Em preparação' },
-  { title: 'Prestação de contas da campanha', group: 'Campanha', status: 'Após a campanha' },
-  { title: 'Relatório de atividades de 2024 e 2025', group: 'Resultados', status: 'Em preparação' },
-  { title: 'Política de privacidade', group: 'Institucional', status: 'Aprovada' },
+  { title: 'Plano de trabalho do novo ciclo', group: 'Planejamento', status: 'A publicar' },
+  { title: 'Orçamento detalhado do laboratório', group: 'Campanha', status: 'A publicar' },
+  { title: 'Prestação de contas da campanha', group: 'Campanha', status: 'A publicar' },
+  { title: 'Relatório de atividades de 2024 e 2025', group: 'Resultados', status: 'A publicar' },
 ]

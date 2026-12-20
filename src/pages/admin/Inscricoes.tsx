@@ -13,7 +13,7 @@ type Filtro = (typeof filtros)[number]
 const TODOS = 'Todos os cursos'
 const ocupa = (i: Inscricao) => i.situacao === 'reservada' || i.situacao === 'matriculada'
 
-function Lugares({ n, de }: { n: number; de: number }) {
+export function Lugares({ n, de }: { n: number; de: number }) {
   return (
     <span className="inline-flex items-center gap-3">
       <span className="flex gap-[2px]" aria-hidden="true">{Array.from({ length: de }, (_, i) => <span key={i} className={cn('h-4 w-[6px] rounded-[2px]', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>

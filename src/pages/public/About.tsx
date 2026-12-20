@@ -80,7 +80,7 @@ export function Project() {
 const fronts = [
   { title: 'Laboratório de informática', state: 'Em funcionamento', text: 'Doze computadores recuperados por voluntários, em uma sala reformada ao lado da biblioteca.', photo: '/img/sala/bancada-2025.webp', alt: 'Bancada com computadores, teclados e mouses enfileirados na sala do projeto' },
   { title: 'Recuperação de equipamentos', state: 'Realizado em 2024', text: 'Gabinetes parados nas escolas municipais foram recolhidos, abertos e testados.', photo: '/img/sala/gabinete.webp', alt: 'Gabinete de computador com manchas na tampa' },
-  { title: 'Videoaulas abertas', state: 'Planejado', text: 'Gravar os mesmos cursos para quem não consegue ir até a sala. Depende de câmera, luz e microfone.', photo: '/img/referencia/video.webp', alt: 'Caderno de roteiro, claquete e câmera sobre a mesa', reference: true },
+  { title: 'Videoaulas abertas', state: 'Planejado', text: 'Gravar os mesmos cursos para quem não consegue ir até a sala. Depende de câmera, luz e microfone.', photo: '/img/sala/biblioteca.webp', alt: 'Estantes de livros e janela na biblioteca da Casa da Cultura' },
 ]
 
 export function Impact() {
@@ -111,7 +111,7 @@ export function Impact() {
           <div className="space-y-6">
             {fronts.map((f) => (
               <Reveal key={f.title} className="grid overflow-hidden rounded-xl bg-white md:grid-cols-[1fr_1.4fr]">
-                <Photo src={f.photo} alt={f.alt} reference={f.reference} className="aspect-[16/9] rounded-none md:aspect-auto md:h-72" />
+                <Photo src={f.photo} alt={f.alt} className="aspect-[16/9] rounded-none md:aspect-auto md:h-72" />
                 <div className="flex flex-col justify-center p-7 md:p-12">
                   <h3 className="text-[1.75rem]">{f.title}</h3>
                   <p className="mt-2 font-semibold text-brand-strong">{f.state}</p>

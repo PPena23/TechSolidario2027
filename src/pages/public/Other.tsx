@@ -76,7 +76,7 @@ export function Transparency() {
   const groups = [...new Set(documents.map((d) => d.group))]
   return (
     <>
-      <PageHero title="De onde vem e para onde vai" lead="Aqui ficam os documentos, o orçamento e a prestação de contas do projeto. Esta página mostra como a informação será organizada." />
+      <PageHero title="De onde vem e para onde vai" lead="Aqui ficam os documentos, o orçamento e a prestação de contas do projeto. Cada documento entra nesta página assim que é publicado." />
       <section className="py-16 md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div><h2 className="t-title">Campanha de computadores</h2><p className="t-lead mt-4 text-muted-foreground">Cada apoio confirmado aparece aqui, com o item que ele pagou.</p></div>
@@ -96,7 +96,7 @@ export function Transparency() {
       </section>
       <section className="bg-ground py-16 md:py-24">
         <div className="wrap">
-          <SectionTitle title="Documentos" lead="Nenhum documento foi publicado ainda. A situação de cada um está indicada ao lado." />
+          <SectionTitle title="Documentos" lead="A situação de cada documento está indicada ao lado." />
           <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
             {groups.map((g) => (
               <div key={g}>
@@ -121,7 +121,7 @@ export function News() {
   const [first, ...rest] = news
   return (
     <>
-      <PageHero title="Notícias da sala" lead="O que acontece no Tech Solidário e na Casa da Cultura. Textos de modelo, escritos com fatos da história do projeto." />
+      <PageHero title="Notícias da sala" lead="Os passos do Tech Solidário na Casa da Cultura, da sala esquecida ao laboratório pronto para ensinar." />
       <section className="py-16 md:py-24">
         <div className="wrap">
           <Link to={`/noticias/${first.slug}`} className="group grid gap-7 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-14">

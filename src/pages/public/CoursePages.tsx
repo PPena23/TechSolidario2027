@@ -81,7 +81,7 @@ export function CourseDetail() {
   const facts = [['Objetivo', c.goal], ['Onde', contact.place], ['Carga horária', `${WORKLOAD.inPerson} horas na sala e cerca de ${WORKLOAD.online} horas online`], ['Vagas', `${CLASS_LIMIT} alunos por turma`], ['Ferramentas', c.tools], ['Para quem', c.audience], ['Requisitos', `Ter a partir de ${MIN_AGE} anos, saber ler e escrever e ter um Gmail`], ['O que levar', c.bring]]
   return (
     <>
-      <PageHero title={c.title} lead={page.pitch} photo={c.photo} alt={c.alt} credit>
+      <PageHero title={c.title} lead={page.pitch} photo={c.photo} alt={c.alt}>
         <Button asChild size="lg"><a href="#inscricao">Garantir minha vaga</a></Button>
         <Button asChild size="lg" variant="light"><a href="#ementa">Ver a ementa</a></Button>
         <p className="w-full text-lg">{open ? <><strong>Inscrições abertas. São só {CLASS_LIMIT} vagas.</strong> Completou a turma, só lista de espera.</> : <><strong>Inscrições em breve.</strong> São só {CLASS_LIMIT} vagas. Acompanhe pelo Instagram ou pelo WhatsApp.</>}</p>
@@ -212,7 +212,7 @@ export function CourseDetail() {
           <SectionTitle title="Depois deste curso" lead={page.next.text} action={<Button asChild variant="outline"><Link to={`/cursos/${next.slug}`}>Conhecer {next.short}</Link></Button>} />
           <ul className="grid gap-5 sm:grid-cols-3">
             {courses.filter((o) => o !== c).map((o) => (
-              <li key={o.slug}><Link to={`/cursos/${o.slug}`} className="group block"><Photo src={o.photo} alt="" reference className="aspect-[3/2]" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" /><span className="mt-4 block text-xl font-bold [font-stretch:88%] group-hover:underline">{o.short}</span><span className="text-muted-foreground">{o.day}</span></Link></li>
+              <li key={o.slug}><Link to={`/cursos/${o.slug}`} className="group block"><Photo src={o.photo} alt="" className="aspect-[3/2]" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" /><span className="mt-4 block text-xl font-bold [font-stretch:88%] group-hover:underline">{o.short}</span><span className="text-muted-foreground">{o.day}</span></Link></li>
             ))}
           </ul>
         </div>

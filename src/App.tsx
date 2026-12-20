@@ -28,7 +28,7 @@ const S = {
 const A = {
   Dashboard: from(adm, 'Dashboard'), Indicators: from(adm, 'Indicators'), Courses: from(adm, 'Courses'), Classes: from(adm, 'Classes'), Students: from(adm, 'Students'), Applications: from(adm, 'Applications'),
   Partners: from(adm, 'Partners'), Campaign: from(adm, 'Campaign'), Transparency: from(adm, 'Transparency'), News: from(adm, 'News'), Settings: from(adm, 'Settings'), Tracking: from(() => import('@/pages/admin/Tracking'), 'Tracking'),
-  Inscricoes: from(() => import('@/pages/admin/Inscricoes'), 'Inscricoes'),
+  Inscricoes: from(() => import('@/pages/admin/Inscricoes'), 'Inscricoes'), Visao: from(() => import('@/pages/admin/Visao'), 'Visao'),
 }
 
 /** A cada troca de página: volta ao topo, atualiza o título e leva o foco ao conteúdo. */
@@ -85,20 +85,27 @@ export default function App() {
             <Route path="certificados" element={<S.Certificates />} />
             <Route path="perfil" element={<S.Profile />} />
           </Route>}
-          <Route path="admin" element={<Guard need="equipe"><AdminLayout /></Guard>}>
+          {/* Na versão real o painel só mostra o que vem do banco; as telas de exemplo ficam para a demonstração. */}
+          {authLive && <Route path="admin" element={<Guard need="equipe"><AdminLayout /></Guard>}>
+            <Route index element={<A.Visao />} />
+            <Route path="inscricoes" element={<A.Inscricoes />} />
+            <Route path="acompanhamento" element={<A.Tracking />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Route>}
+          {!authLive && <Route path="admin" element={<Guard need="equipe"><AdminLayout /></Guard>}>
             <Route index element={<A.Dashboard />} />
             <Route path="acompanhamento" element={<A.Tracking />} />
             <Route path="indicadores" element={<A.Indicators />} />
             <Route path="cursos" element={<A.Courses />} />
             <Route path="turmas" element={<A.Classes />} />
             <Route path="estudantes" element={<A.Students />} />
-            <Route path="inscricoes" element={authLive ? <A.Inscricoes /> : <A.Applications />} />
+            <Route path="inscricoes" element={<A.Applications />} />
             <Route path="parceiros" element={<A.Partners />} />
             <Route path="campanha" element={<A.Campaign />} />
             <Route path="transparencia" element={<A.Transparency />} />
             <Route path="noticias" element={<A.News />} />
             <Route path="configuracoes" element={<A.Settings />} />
-          </Route>
+          </Route>}
         </Routes>
       </Suspense>
       <Toaster position="top-center" />

@@ -196,7 +196,7 @@ export function ProjectPreview({ slug, title }: { slug: string; title: string })
   return (
     <figure>
       <div role="img" aria-label={`Ilustração de como pode ficar o projeto: ${title}`}>{previews[slug]}</div>
-      <figcaption className="mt-4 text-on-navy">Exemplo ilustrativo, com dados fictícios.</figcaption>
+      <figcaption className="mt-4 text-on-navy">Ilustração de como o projeto final da turma pode ficar.</figcaption>
     </figure>
   )
 }

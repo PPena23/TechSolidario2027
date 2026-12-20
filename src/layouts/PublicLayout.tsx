@@ -123,14 +123,17 @@ function Footer() {
             <p>© 2026 Tech Solidário.{producao ? '' : ' Protótipo visual, sem coleta de dados.'}</p>
             <Link to="/privacidade" className="inline-flex min-h-9 items-center font-semibold text-white underline underline-offset-4">Política de privacidade</Link>
           </div>
-          <details className="lg:text-right">
-            <summary className="inline-flex min-h-9 cursor-pointer items-center font-semibold text-white underline underline-offset-4">Créditos das fotos de referência</summary>
-            <ul className="mt-2 space-y-1">
-              {photoCredits.map((c) => (
-                <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer" className="hover:underline">“{c.title}”, {c.author}, {c.licence}</a></li>
-              ))}
-            </ul>
-          </details>
+          {/* As fotos de banco aberto só aparecem na demonstração; o site real usa as fotos da sala. */}
+          {!producao && (
+            <details className="lg:text-right">
+              <summary className="inline-flex min-h-9 cursor-pointer items-center font-semibold text-white underline underline-offset-4">Créditos das fotos de referência</summary>
+              <ul className="mt-2 space-y-1">
+                {photoCredits.map((c) => (
+                  <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer" className="hover:underline">“{c.title}”, {c.author}, {c.licence}</a></li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </div>
     </footer>
