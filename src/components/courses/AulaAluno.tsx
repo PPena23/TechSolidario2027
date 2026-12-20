@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, Check, List } from 'lucide-react'
 import { Panel } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Markdown } from '@/lib/markdown'
@@ -20,10 +20,13 @@ const tem = (s?: string | null) => !!s && !!s.trim()
  * A tela de aula do portal do aluno. A mesma serve para a prévia da equipe
  * (que conhece a resposta certa) e para o aluno (que recebe a correção do banco).
  */
-export function AulaAluno({ aula, perguntas, aulas, cursoTitulo, foto, voltar, linkAula, corrigir }: {
+export function AulaAluno({ aula, perguntas, aulas, cursoTitulo, foto, voltar, linkAula, corrigir, listaAulas }: {
   aula: AulaTela; perguntas: PerguntaTela[]; aulas: Item[]; cursoTitulo: string; foto?: string; voltar?: ReactNode
   linkAula?: (a: Item) => string; corrigir?: (respostas: number[]) => Promise<{ acertos: number; total: number }>
+  /** Endereço da lista de aulas do aluno (ex.: /aluno). */
+  listaAulas?: string
 }) {
+  const topo = useRef<HTMLDivElement>(null)
   const [resp, setResp] = useState<Record<number, number>>({})
   const [resultado, setResultado] = useState<{ acertos: number; total: number } | null>(null)
   const [enviando, setEnviando] = useState(false)
@@ -49,7 +52,7 @@ export function AulaAluno({ aula, perguntas, aulas, cursoTitulo, foto, voltar, l
   }
 
   return (
-    <div className="text-[1.0625rem]">
+    <div ref={topo} className="scroll-mt-24 text-[1.0625rem]">
       <header className="mb-7">
         {voltar && <div className="mb-3">{voltar}</div>}
         <h1 className="text-3xl md:text-4xl">{aula.titulo}</h1>
@@ -87,7 +90,36 @@ export function AulaAluno({ aula, perguntas, aulas, cursoTitulo, foto, voltar, l
             </Panel>
           )}
           {bloco('Encerramento', aula.encerramento)}
-        </div>
+          <nav aria-label="Navegação entre aulas" className="mt-8 rounded-xl border bg-white p-4 md:p-5">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(() => {
+                const ant = atual > 0 ? aulas[atual - 1] : undefined
+                const prox = atual >= 0 && atual < aulas.length - 1 ? aulas[atual + 1] : undefined
+                const cartao = (a: Item | undefined, lado: 'ant' | 'prox') => {
+                  const rotulo = lado === 'ant' ? 'Aula anterior' : 'Próxima aula'
+                  const corpo = (
+                    <>
+                      {lado === 'ant' && <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />}
+                      <span className={cn('min-w-0 flex-1', lado === 'prox' && 'text-right')}>
+                        <span className="block text-[0.9375rem] text-muted-foreground">{rotulo}</span>
+                        <span className="block truncate font-semibold">{a ? `${a.numero}. ${a.titulo}` : lado === 'ant' ? 'Esta é a primeira aula' : 'Esta é a última aula'}</span>
+                      </span>
+                      {lado === 'prox' && <ArrowRight className="size-5 shrink-0" aria-hidden="true" />}
+                    </>
+                  )
+                  const cls = cn('flex min-h-16 items-center gap-3 rounded-lg border px-4 py-3', lado === 'prox' && 'sm:col-start-2')
+                  return a && linkAula
+                    ? <Link to={linkAula(a)} rel={lado === 'ant' ? 'prev' : 'next'} className={cn(cls, 'transition-colors hover:border-brand hover:bg-brand-tint')}>{corpo}</Link>
+                    : <div className={cn(cls, 'text-muted-foreground opacity-70')} aria-disabled="true">{corpo}</div>
+                }
+                return <>{cartao(ant, 'ant')}{cartao(prox, 'prox')}</>
+              })()}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-3">
+              {listaAulas && <Button asChild variant="outline"><Link to={listaAulas}><List aria-hidden="true" />Todas as aulas</Link></Button>}
+              <Button type="button" variant="outline" onClick={() => topo.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}><ArrowUp aria-hidden="true" />Voltar ao topo</Button>
+            </div>
+          </nav>        </div>
         <div className="space-y-6">
           <Panel title="Material desta aula">
             {aula.material_url ? <a href={aula.material_url} target="_blank" rel="noreferrer" className="font-semibold text-brand-strong underline underline-offset-4">Abrir o material</a> : <p className="text-muted-foreground">Esta aula não tem material para baixar.</p>}

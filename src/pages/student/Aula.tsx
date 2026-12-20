@@ -49,6 +49,7 @@ export function StudentLesson() {
             aula={dados.aula} perguntas={dados.perguntas} aulas={dados.aulas} cursoTitulo={curso?.title ?? 'Curso'} foto={curso?.photo}
             voltar={<Link to="/aluno" className="font-semibold text-brand-strong underline underline-offset-4">← Voltar para o início</Link>}
             linkAula={(a) => `/aluno/aula/${a.id}`}
+            listaAulas="/aluno"
             corrigir={async (respostas) => {
               const { data, error } = await supabase!.rpc('corrigir_questionario', { p_aula: dados.aula.id, p_respostas: respostas })
               if (error) throw error
