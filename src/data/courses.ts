@@ -18,6 +18,8 @@ export type Course = {
   bring: string
   photo: string
   alt: string
+  /** Foto do cartão (por exemplo, gerada no Google Flow). Sem ela, o cartão mostra o desenho do curso. */
+  cardImage?: { src: string; alt: string; ilustrativa: boolean }
   tone: Tone
   area: 'Primeiros passos' | 'Programação e sites' | 'Produtividade'
   goal: string
@@ -53,8 +55,14 @@ export const firstClass: Record<string, string> = { Seg: '11 de janeiro de 2027'
 export const WORKLOAD = { weeks: 12, inPerson: 21, online: 6 }
 
 /** Proposta pedagógica para receber o certificado. */
-export const certificateRules = ['Estar em pelo menos 75% das aulas', 'Entregar pelo menos 70% das atividades', 'Entregar e apresentar o projeto final', 'Ter aproveitamento de pelo menos 70%']
-export const grading: [string, number][] = [['Exercícios práticos', 30], ['Projeto final', 30], ['Participação e presença', 20], ['Atividades online', 20]]
+/**
+ * Regras do certificado e da nota, iguais às do servidor (`interno.situacao_certificacao` e `interno.media_ponderada`).
+ * Nas aulas de 2027 só o projeto final vale nota; os exercícios e os treinos online são prática.
+ * O servidor deixa de fora a categoria sem nota e redistribui o peso: projeto 30 e participação 20 viram 60% e 40%.
+ * Se uma aula passar a ter outra atividade que vale nota, atualize este texto.
+ */
+export const certificateRules = ['Estar em pelo menos 75% das aulas', 'Entregar e apresentar o projeto final', 'Ter nota final de pelo menos 7, numa escala de 0 a 10']
+export const grading: [string, number][] = [['Projeto final', 60], ['Presença nas aulas', 40]]
 
 const base: Omit<Course, 'lessons'>[] = [
   {
@@ -70,6 +78,7 @@ const base: Omit<Course, 'lessons'>[] = [
     topics: ['Lógica de programação', 'Fundamentos da programação', 'Algoritmos passo a passo', 'Seus primeiros projetos'],
     bring: 'Só a vontade de aprender. O computador é da sala.',
     photo: '/img/sala/sala-2025.webp',
+    cardImage: { src: '/img/cursos/programacao-do-zero.webp', alt: 'Rapaz programa num computador da sala, com um caderno de fluxograma ao lado do teclado.', ilustrativa: true },
     alt: 'Sala de informática da Casa da Cultura, com fileiras de computadores e estantes da biblioteca ao fundo',
     tone: 'brand',
     area: 'Programação e sites',
@@ -104,6 +113,7 @@ const base: Omit<Course, 'lessons'>[] = [
     topics: ['HTML: a estrutura da página', 'CSS: cores, letras e organização', 'JavaScript: páginas que respondem', 'Construção e publicação do site'],
     bring: 'Uma ideia de site. Pode ser bem simples.',
     photo: '/img/sala/bancada-2025.webp',
+    cardImage: { src: '/img/cursos/criacao-de-sites.webp', alt: 'Duas pessoas olham juntas o esboço de uma página no monitor; o celular na mesa mostra a mesma página.', ilustrativa: true },
     alt: 'Bancada da sala do projeto com monitores, teclados e mouses enfileirados',
     tone: 'teal',
     area: 'Programação e sites',
@@ -138,6 +148,7 @@ const base: Omit<Course, 'lessons'>[] = [
     topics: ['Computador e Windows', 'Digitação', 'Internet', 'Arquivos e pastas', 'Ferramentas de escritório'],
     bring: 'Só a vontade de aprender. O computador é da sala.',
     photo: '/img/sala/sala-2024.webp',
+    cardImage: { src: '/img/cursos/informatica-do-zero.webp', alt: 'Senhora sorridente aprende a usar o mouse, com um voluntário apontando para a tela.', ilustrativa: true },
     alt: 'Mesas com computadores de mesa na sala de informática, com a biblioteca ao fundo',
     tone: 'green',
     area: 'Primeiros passos',
@@ -172,6 +183,7 @@ const base: Omit<Course, 'lessons'>[] = [
     topics: ['Ferramentas digitais', 'Inteligência artificial', 'Produtividade', 'Automações'],
     bring: 'Uma tarefa repetitiva que você gostaria de facilitar.',
     photo: '/img/sala/montagem.webp',
+    cardImage: { src: '/img/cursos/aplicativos-ia-e-automacao.webp', alt: 'Mulher monta um fluxo de automação no notebook e confere o resultado no celular.', ilustrativa: true },
     alt: 'Computadores sendo montados nas mesas da sala, com a biblioteca atrás do vidro',
     tone: 'orange',
     area: 'Produtividade',

@@ -48,7 +48,7 @@ export function StudentEnrolment() {
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-          <Link to="/" aria-label="Tech Solidário, ir para o site"><Logo /></Link>
+          <Logo label="Tech Solidário, ir para o site" />
           <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
         </div>
       </header>
@@ -62,7 +62,7 @@ export function StudentEnrolment() {
             <div className="min-w-0">
               <h1 className="t-display">Olá, {dados.nome.split(' ')[0]}</h1>
               <p className="t-lead mt-5 text-muted-foreground">Aqui você acompanha sua inscrição. As aulas, os vídeos e as atividades aparecem neste portal a partir da primeira aula.</p>
-              {(() => { const hoje = hojeSP(); const aula = Object.values(dados.progresso).flat().find((a) => a.data === hoje && a.estado !== 'bloqueada' && !a.presenca); return aula ? (<Link to={`/aluno/aula/${aula.aula_id}`} className="mt-8 flex items-center gap-4 rounded-xl bg-brand-strong p-5 text-lg font-semibold text-white hover:opacity-95"><CalendarCheck className="size-7 shrink-0" aria-hidden="true" /><span>Hoje tem encontro: Aula {aula.numero}, {aula.titulo}. Abra a aula e confirme sua presença.</span></Link>) : null })()}
+              {(() => { const hoje = hojeSP(); const aula = Object.values(dados.progresso).flat().find((a) => a.data === hoje && a.estado !== 'bloqueada' && !a.presenca); return aula ? (<Link to={`/aluno/aula/${aula.aula_id}`} className="mt-8 flex items-center gap-4 rounded-xl bg-brand-strong p-5 text-lg font-semibold text-white hover:opacity-95"><CalendarCheck className="size-7 shrink-0" aria-hidden="true" /><span>Hoje tem encontro: Aula {aula.numero}, {aula.titulo.replace(/[.!?]+$/, '')}. Abra a aula e confirme sua presença.</span></Link>) : null })()}
               <ul className="mt-10 space-y-4">
                 {dados.inscricoes.map((i) => (
                   <li key={i.turma_id} className="rounded-xl bg-white p-6 md:p-8">

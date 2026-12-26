@@ -72,7 +72,7 @@ function Header() {
 }
 
 const footerCols = [
-  { title: 'Estudar', links: [['/cursos', 'Cursos gratuitos'], ['/aluno', 'Portal do aluno'], ['/criar-gmail', 'Como criar um Gmail'], ['/contato', 'Tirar uma dúvida']] },
+  { title: 'Estudar', links: [['/cursos', 'Cursos gratuitos'], ['/aluno', 'Portal do aluno'], ['/criar-gmail', 'Como criar um Gmail'], ['/perdi-o-acesso', 'Perdi o acesso'], ['/contato', 'Tirar uma dúvida']] },
   { title: 'Apoiar', links: [['/apadrinhe-um-computador', 'Apadrinhe um computador'], ['/parceiros', 'Empresas parceiras'], ['/transparencia', 'Transparência']] },
   { title: 'Conhecer', links: [['/sobre', 'O projeto'], ['/impacto', 'Projetos e impacto'], ['/noticias', 'Notícias']] },
 ]
@@ -82,7 +82,7 @@ function Footer() {
     <footer className="on-dark bg-navy text-white">
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:gap-20 lg:py-20">
         <div>
-          <Logo className="h-12" />
+          <Logo claro className="h-12" />
           <p className="mt-6 max-w-sm text-lg text-on-navy">Educação e inclusão digital gratuita, na Casa da Cultura de Serra Azul.</p>
           <ul className="mt-7 space-y-1">
             <li><a href={contact.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"><MessageCircle className="size-5 text-brand" aria-hidden="true" />{contact.whatsapp}</a></li>
@@ -115,9 +115,13 @@ function Footer() {
             <div><p className="text-muted-foreground">Realização</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Prefeitura Municipal<br />de Serra Azul</p></div>
           </div>
           <div><p className="text-muted-foreground">Apoio</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Casa da Cultura<br />de Serra Azul</p></div>
+          <div className="flex items-center gap-4 sm:ml-auto">
+            <img src="/img/marca/mp-digital.webp" alt="" width={374} height={227} loading="lazy" className="h-14 w-auto" />
+            <div><p className="text-muted-foreground">Desenvolvimento do sistema</p><p className="text-xl leading-tight font-bold">MP Digital</p></div>
+          </div>
         </div>
       </div>
-      <div className="bg-[#0a1d30]">
+      <div className="bg-ink-deep">
         <div className="wrap flex flex-col gap-4 py-6 text-[0.9375rem] text-on-navy lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="shrink-0">
             <p>© 2026 Tech Solidário.{producao ? '' : ' Protótipo visual, sem coleta de dados.'}</p>

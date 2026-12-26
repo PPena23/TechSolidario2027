@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/open-sans/wdth.css";
+/* Manrope variável (doc 11): só o arquivo do alfabeto usado na página é baixado (unicode-range). */
+@import "@fontsource-variable/manrope/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,7 +13,7 @@
 ------------------------------------------------------------------- */
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
+    --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --color-brand: var(--brand);
     --color-brand-strong: var(--brand-strong);
     --color-brand-deep: var(--brand-deep);
@@ -31,6 +32,27 @@
     --color-orange-strong: var(--orange-strong);
     --color-orange-tint: var(--orange-tint);
     --color-ground: var(--ground);
+    --color-ink-deep: var(--ink-deep);
+    --color-action: var(--sol);
+    --color-action-hover: var(--sol-hover);
+    --color-on-action: #ffffff;
+    --color-creme: var(--creme);
+    --color-curso-informatica: var(--curso-informatica);
+    --color-curso-programacao: var(--curso-programacao);
+    --color-curso-sites: var(--curso-sites);
+    --color-curso-aplicativos: var(--curso-aplicativos);
+    /* Semântica de estado (doc 11): sempre com ícone e texto, nunca só cor */
+    --color-sucesso: var(--sucesso);
+    --color-sucesso-tint: var(--sucesso-tint);
+    --color-atencao: var(--atencao);
+    --color-atencao-tint: var(--atencao-tint);
+    --color-erro: var(--erro);
+    --color-erro-tint: var(--erro-tint);
+    --color-info: var(--info);
+    --color-info-tint: var(--info-tint);
+    --color-foco: var(--foco);
+    --color-telao: var(--telao);
+    --color-on-telao: var(--on-telao);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -72,6 +94,7 @@
 }
 
 :root {
+    /* Marca oficial do projeto: azul e suas variantes. Decisão do Pedro (26/12/2026): a cor do projeto é sempre azul. */
     --brand: #0092d6;         /* Azul principal (oficial): áreas, ícones, gráficos */
     --brand-strong: #0072a8;  /* Azul para texto e botões: 5,3:1 sobre branco */
     --brand-deep: #00557f;    /* Borda inferior das teclas azuis */
@@ -80,6 +103,18 @@
     --navy-soft: #1a3a59;
     --navy-line: #2d4d6c;
     --on-navy: #c9d8e6;       /* Texto de apoio sobre azul profundo */
+    --ink-deep: #0a1d30;      /* Faixa final do rodapé */
+    /* Botão de ação (Garantir vaga, Apadrinhe): o mesmo azul dos botões */
+    --sol: var(--brand-strong);
+    --sol-hover: #00669a;
+    --sol-edge: var(--brand-deep);
+    --creme: #ffffff;
+    --areia: #f3f5f7;         /* Cinza de fundo (oficial) */
+    /* Cor de apoio de cada curso: as cores oficiais de cada um, só como fundo */
+    --curso-programacao: var(--brand-tint);
+    --curso-sites: var(--teal-tint);
+    --curso-informatica: var(--green-tint);
+    --curso-aplicativos: var(--orange-tint);
     --green: #15803d;         /* Verde (oficial) */
     --green-strong: #11652f;  /* Verde para texto sobre fundo claro */
     --green-tint: #e2f3e8;
@@ -90,6 +125,19 @@
     --orange-strong: #96500a;
     --orange-tint: #fcefdc;
     --ground: #f3f5f7;        /* Cinza de fundo (oficial) */
+
+    /* Camada semântica (A7). Aponta para a marca atual; trocar a marca (decisão 1) é trocar só os valores acima. */
+    --sucesso: var(--green-strong);       /* 7,0:1 sobre branco */
+    --sucesso-tint: var(--green-tint);
+    --atencao: var(--orange-strong);      /* 6,3:1 sobre branco */
+    --atencao-tint: var(--orange-tint);
+    --erro: #b42318;                      /* 6,0:1 sobre branco */
+    --erro-tint: #fdecea;
+    --info: #0b5cad;                      /* azul só para informação, para não confundir com sucesso: 6,7:1 sobre branco */
+    --info-tint: #e3eefa;
+    --foco: var(--brand);
+    --telao: var(--navy);                 /* fundo do telão */
+    --on-telao: #ffffff;
 
     --background: #ffffff;
     --foreground: var(--navy);
@@ -135,21 +183,21 @@
     -webkit-tap-highlight-color: transparent;
     scroll-padding-top: 6rem;
   }
-  /* Tamanho do texto escolhido pela pessoa (botão "Tamanho do texto") */
-  html[data-text="lg"] { font-size: 112.5%; }
-  html[data-text="xl"] { font-size: 125%; }
-  body { @apply bg-background text-foreground antialiased; line-height: 1.6; }
+  /* Tamanho do texto escolhido pela pessoa (A8: 100, 115, 130 e 150%). Tudo na interface usa rem. */
+  html[data-text="m"] { font-size: 115%; }
+  html[data-text="lg"] { font-size: 130%; }
+  html[data-text="xl"] { font-size: 150%; }
+  body { @apply bg-background text-foreground antialiased; line-height: 1.6; font-weight: 500; }
   h1, h2, h3, h4 {
-    font-stretch: 88%;
-    font-weight: 750;
-    letter-spacing: -0.018em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     line-height: 1.12;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
   a, button, [role="button"], summary, label { touch-action: manipulation; }
   button, [role="button"], [role="tab"] { -webkit-touch-callout: none; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
   .on-dark :focus-visible { outline-color: #ffffff; }
   main:focus { outline: none; }
   ::selection { background: var(--brand); color: #fff; }
@@ -205,6 +253,22 @@
   @keyframes film-line { from { transform: translateY(105%); } }
   @keyframes film-rise { from { opacity: 0; transform: translateY(18px); } }
   .pad-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* Alto contraste (A8): botão "Contraste" ou preferência do sistema. Tinta pura sobre branco, bordas pretas e foco de 4 px. */
+@layer base {
+  html[data-contraste="alto"] {
+    --foreground: #000000; --card-foreground: #000000; --popover-foreground: #000000; --secondary-foreground: #000000; --accent-foreground: #000000;
+    --muted-foreground: #1f1f1f; --border: #000000; --input: #000000; --ground: #ffffff; --muted: #f2f2f2;
+    --brand-strong: #00456b; --primary: #000000; --info: #00456b; --sucesso: #0b4a22; --atencao: #6b3905; --erro: #8a1a12; --foco: #000000;
+    --background: #ffffff; --areia: #ffffff; --creme: #ffffff;
+  }
+  html[data-contraste="alto"] :focus-visible { outline: 4px solid #000; outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
+  html[data-contraste="alto"] .on-dark :focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px #000; }
+  html[data-contraste="alto"] a { text-decoration: underline; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid CanvasText; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,11 +8,23 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:banco": "node --test supabase/tests/*.test.mjs"
+    "test:banco": "node --test supabase/tests/*.test.mjs",
+    "dev:homolog": "node scripts/ambiente/conferir.mjs homologacao && vite --mode homologacao",
+    "build:homolog": "node scripts/ambiente/conferir.mjs homologacao && tsc -b && vite build --mode homologacao --outDir dist-homologacao",
+    "conferir:producao": "node scripts/ambiente/conferir.mjs producao",
+    "versao:guardar": "node scripts/publicar/guardar-versao.mjs",
+    "conferir:no-ar": "node scripts/publicar/conferir-no-ar.mjs",
+    "aulas:validar": "node scripts/aulas/validar.mjs",
+    "test:aulas": "node --test scripts/aulas/*.test.mjs",
+    "previa:aulas": "vite --config scripts/previa-aulas/vite.config.ts",
+    "previa:site": "vite --config scripts/previa-site/vite.config.ts",
+    "simulador": "node scripts/simulador/iniciar.mjs",
+    "test:telas": "node --test --test-concurrency=1 tests/telas/*.test.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/open-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@supabase/supabase-js": "2.120.1",
+    "ajv": "^8.20.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.92.0",
@@ -33,6 +45,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"

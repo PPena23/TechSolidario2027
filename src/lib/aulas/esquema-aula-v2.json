@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techsolidario.com.br/esquemas/aula-v2.json",
+  "title": "Aula do Tech Solidário (importação v2)",
+  "description": "Uma aula ou um lote. Toda importação entra como RASCUNHO e nunca publica sozinha. A aula é localizada pela 'chave' (estável), não pelo número. Conteúdo idêntico ao da última versão (mesmo hash SHA-256 do JSON canônico) não cria versão nova. Regras que o JSON Schema não expressa estão em 'x-regras-do-importador' e são conferidas antes da prévia.",
+  "oneOf": [
+    { "$ref": "#/$defs/aula" },
+    {
+      "type": "object",
+      "required": ["formato", "aulas"],
+      "additionalProperties": false,
+      "properties": {
+        "formato": { "const": "tech-solidario/aulas@2" },
+        "aulas": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/aula" } }
+      }
+    }
+  ],
+  "x-regras-do-importador": [
+    "R1. 'id' de etapa, atividade, questionário, recurso e habilidade é único dentro da aula.",
+    "R2. Toda referência (etapa.recurso, etapa.atividade, etapa.questionario, *.habilidades, cronograma.etapa) aponta para algo que existe na mesma aula.",
+    "R3. Equidade: etapa ou atividade disponível só em 'presencial' que seja exercicio, simulador, codigo ou desafio precisa de 'alternativa_celular' OU de 'reposicao_no_laboratorio': true. Nenhuma atividade avaliativa pode depender de computador em casa.",
+    "R4. Atividade avaliativa precisa aparecer em ao menos uma etapa (para o aluno ver o selo 'Vale nota' antes de começar).",
+    "R5. Imagem não decorativa precisa de 'alt'. Vídeo precisa de 'transcricao' ou legenda no YouTube marcada em 'legendado': true.",
+    "R6. Peso: imagem até 300 KB (WebP recomendado), simulador até 1,5 MB. Soma dos recursos da experiência 'celular' até 1 MB.",
+    "R7. 'chave' existente com outro 'curso' ou 'numero' = conflito: a importação para e mostra a diferença.",
+    "R8. Gabarito ('correta') nunca é gravado junto da questão: vai para a tabela gabaritos.",
+    "R9. Simulador nunca gera nota, presença ou conclusão. Só o servidor registra essas coisas.",
+    "R10. Texto em Markdown simples. HTML, <script>, iframe e links não https são recusados."
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60 },
+    "curto": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "texto": { "type": "string", "maxLength": 20000, "description": "Markdown simples: negrito, itálico, listas, links https. Sem HTML." },
+    "experiencias": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["telao", "presencial", "celular"] },
+      "description": "telao = projeção do professor; presencial = aluno no computador do laboratório; celular = aluno em casa."
+    },
+    "aula": {
+      "type": "object",
+      "required": ["formato", "chave", "curso", "numero", "titulo", "etapas"],
+      "additionalProperties": false,
+      "properties": {
+        "formato": { "const": "tech-solidario/aula@2" },
+        "chave": { "type": "string", "pattern": "^[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+$", "description": "curso/NN-slug. Nunca muda depois de criada. Ex.: informatica-do-zero/03-windows-janelas." },
+        "curso": { "enum": ["informatica-do-zero", "programacao-do-zero", "criacao-de-sites", "aplicativos-ia-e-automacao"] },
+        "numero": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "encontro": { "type": "integer", "minimum": 1, "maximum": 60, "description": "Omitido: aulas 0 e 1 no encontro 1; as outras no próprio número." },
+        "titulo": { "$ref": "#/$defs/curto" },
+        "subtitulo": { "type": "string", "maxLength": 240 },
+        "versao_conteudo": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$", "description": "Versão do autor (ex.: 1.2). A versão do sistema é criada na importação." },
+        "autores": { "type": "array", "items": { "type": "string", "maxLength": 80 }, "maxItems": 6 },
+        "notas_da_revisao": { "type": "string", "maxLength": 2000, "description": "O que mudou desde a versão anterior. Aparece só para a equipe." },
+        "duracao_presencial": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "duracao_online": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "obrigatoria": { "type": "boolean", "default": true },
+        "diagnostica": { "type": "boolean", "default": false },
+        "exige_presenca": { "type": "boolean", "default": true },
+        "objetivos": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/curto" } },
+        "habilidades": {
+          "type": "array", "maxItems": 10,
+          "description": "Habilidades trabalhadas. Viram conquistas quando o aluno conclui as etapas e atividades ligadas a elas.",
+          "items": {
+            "type": "object", "required": ["id", "nome"], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id", "description": "Código estável no curso, ex.: janelas-organizar." },
+              "nome": { "$ref": "#/$defs/curto" },
+              "descricao_para_o_aluno": { "type": "string", "maxLength": 200, "description": "Ex.: Você sabe colocar duas janelas lado a lado." }
+            }
+          }
+        },
+        "recursos": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/recurso" } },
+        "etapas": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/etapa" } },
+        "atividades": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/atividade" } },
+        "questionarios": { "type": "array", "maxItems": 6, "items": { "$ref": "#/$defs/questionario" } },
+        "dicionario": {
+          "type": "array", "maxItems": 40,
+          "items": {
+            "type": "object", "required": ["termo", "definicao"], "additionalProperties": false,
+            "properties": {
+              "termo": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "definicao": { "type": "string", "minLength": 1, "maxLength": 400 },
+              "exemplo": { "type": "string", "maxLength": 300 },
+              "recurso": { "$ref": "#/$defs/id", "description": "Imagem opcional que ilustra o termo." }
+            }
+          }
+        },
+        "cronograma": {
+          "type": "array",
+          "description": "Plano minuto a minuto do encontro. Só o professor vê.",
+          "items": {
+            "type": "object", "required": ["inicio", "etapa", "minutos"], "additionalProperties": false,
+            "properties": {
+              "inicio": { "type": "string", "pattern": "^[0-2][0-9]h[0-5][0-9]$" },
+              "minutos": { "type": "integer", "minimum": 1, "maximum": 120 },
+              "etapa": { "$ref": "#/$defs/id" },
+              "orientacao": { "type": "string", "maxLength": 1000 }
+            }
+          }
+        },
+        "encerramento": { "$ref": "#/$defs/texto" }
+      }
+    },
+    "recurso": {
+      "type": "object",
+      "required": ["id", "arquivo", "tipo", "sha256", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "arquivo": { "type": "string", "pattern": "^[a-z0-9._-]+\\.(webp|png|jpg|svg|pdf|zip|mp3)$" },
+        "tipo": { "enum": ["imagem", "simulador", "pdf", "audio"] },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Evita enviar o mesmo arquivo de novo e detecta troca silenciosa." },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 1572864 },
+        "alt": { "type": "string", "maxLength": 300 },
+        "descricao_longa": { "type": "string", "maxLength": 2000, "description": "Para imagens com informação complexa (diagramas, telas)." },
+        "decorativa": { "type": "boolean", "default": false },
+        "credito": { "type": "string", "maxLength": 200 },
+        "simulador": {
+          "type": "object", "additionalProperties": false,
+          "description": "Contrato do pacote isolado: index.html na raiz, sem rede externa, roda em iframe sandbox de outra origem.",
+          "required": ["protocolo", "cenas"],
+          "properties": {
+            "protocolo": { "const": "ts-sim@1", "description": "Mensagens: pronto, etapa, meta_atingida, altura, pedir_ajuda. Nada vale nota." },
+            "cenas": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+            "funciona_no_toque": { "type": "boolean", "default": false },
+            "alternativa_teclado": { "type": "boolean", "default": true, "description": "Toda ação de arrastar tem botão equivalente (WCAG 2.5.7)." }
+          }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "tipo": { "const": "imagem" }, "decorativa": { "const": false } }, "required": ["tipo"] }, "then": { "required": ["alt"] } },
+        { "if": { "properties": { "tipo": { "const": "simulador" } }, "required": ["tipo"] }, "then": { "required": ["simulador"] } }
+      ]
+    },
+    "conteudo": {
+      "type": "object",
+      "description": "Conteúdo de uma etapa numa experiência. Os campos de 'variantes' substituem os da etapa só naquela experiência.",
+      "additionalProperties": false,
+      "properties": {
+        "titulo": { "$ref": "#/$defs/curto" },
+        "texto": { "$ref": "#/$defs/texto" },
+        "texto_falado": { "type": "string", "maxLength": 4000, "description": "Versão para leitura em voz alta, quando o texto escrito tem símbolos ou atalhos (ex.: 'Windows mais I')." },
+        "dica": { "type": "string", "maxLength": 400 },
+        "recurso": { "$ref": "#/$defs/id" }
+      }
+    },
+    "etapa": {
+      "type": "object",
+      "required": ["id", "tipo", "titulo", "experiencias"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Usado para retomar a última etapa." },
+        "tipo": { "enum": ["abertura", "explicacao", "imagem", "video", "simulador", "exercicio", "codigo", "desafio", "votacao", "revisao", "dicionario", "atividade", "questionario", "encerramento"] },
+        "rotulo": { "type": "string", "maxLength": 60 },
+        "titulo": { "$ref": "#/$defs/curto" },
+        "experiencias": { "$ref": "#/$defs/experiencias" },
+        "texto": { "$ref": "#/$defs/texto" },
+        "texto_falado": { "type": "string", "maxLength": 4000 },
+        "dica": { "type": "string", "maxLength": 400 },
+        "recurso": { "$ref": "#/$defs/id" },
+        "habilidades": { "type": "array", "items": { "$ref": "#/$defs/id" }, "maxItems": 5 },
+        "opcional": { "type": "boolean", "default": false, "description": "Desafio extra: não bloqueia a conclusão da aula." },
+        "variantes": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "telao": { "$ref": "#/$defs/conteudo" }, "presencial": { "$ref": "#/$defs/conteudo" }, "celular": { "$ref": "#/$defs/conteudo" } }
+        },
+        "professor": {
+          "type": "object", "additionalProperties": false,
+          "description": "Só no painel do professor. Nunca vai para o telão nem para o aluno.",
+          "properties": {
+            "notas": { "type": "string", "maxLength": 2000 },
+            "minutos": { "type": "integer", "minimum": 1, "maximum": 120 },
+            "pergunta_para_turma": { "type": "string", "maxLength": 300 },
+            "sinal_de_dificuldade": { "type": "string", "maxLength": 300, "description": "O que observar e como ajudar." }
+          }
+        },
+        "video": {
+          "type": "object", "additionalProperties": false, "required": ["youtube"],
+          "properties": {
+            "youtube": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+            "inicio": { "type": "integer", "minimum": 0 },
+            "fim": { "type": "integer", "minimum": 1 },
+            "legendado": { "type": "boolean", "default": false },
+            "transcricao": { "type": "string", "maxLength": 20000 }
+          }
+        },
+        "simulador": {
+          "type": "object", "additionalProperties": false, "required": ["recurso", "cena"],
+          "properties": {
+            "recurso": { "$ref": "#/$defs/id" },
+            "cena": { "$ref": "#/$defs/id" },
+            "meta": { "type": "string", "maxLength": 200 },
+            "feedback_meta": { "type": "string", "maxLength": 200, "description": "Mensagem quando o simulador avisa meta_atingida." }
+          }
+        },
+        "interacao": { "$ref": "#/$defs/interacao" },
+        "codigo": {
+          "type": "object", "additionalProperties": false, "required": ["linguagem", "exemplo"],
+          "properties": {
+            "linguagem": { "enum": ["python", "html", "css", "javascript", "texto"] },
+            "exemplo": { "type": "string", "maxLength": 4000 },
+            "resultado_esperado": { "type": "string", "maxLength": 2000 },
+            "executavel": { "type": "boolean", "default": false, "description": "Roda no navegador, isolado. No celular, mostra o resultado pronto." }
+          }
+        },
+        "votacao": {
+          "type": "object", "additionalProperties": false, "required": ["pergunta", "opcoes"],
+          "description": "Sem nota, anônima. Contagem no telão em tempo real.",
+          "properties": {
+            "pergunta": { "$ref": "#/$defs/curto" },
+            "opcoes": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "maxLength": 80 } },
+            "revelacao": { "type": "string", "maxLength": 400 }
+          }
+        },
+        "atividade": { "$ref": "#/$defs/id" },
+        "questionario": { "$ref": "#/$defs/id" },
+        "alternativa_celular": {
+          "$ref": "#/$defs/conteudo",
+          "description": "Como quem só tem celular faz esta etapa (ex.: mesmo objetivo com o simulador de toque ou uma escolha entre capturas de tela)."
+        },
+        "reposicao_no_laboratorio": { "type": "boolean", "default": false, "description": "Sem alternativa no celular: o aluno faz no laboratório em horário combinado, sem perder nota." }
+      },
+      "allOf": [
+        { "if": { "properties": { "tipo": { "const": "simulador" } } }, "then": { "required": ["simulador"] } },
+        { "if": { "properties": { "tipo": { "const": "video" } } }, "then": { "required": ["video"] } },
+        { "if": { "properties": { "tipo": { "const": "imagem" } } }, "then": { "required": ["recurso"] } },
+        { "if": { "properties": { "tipo": { "const": "votacao" } } }, "then": { "required": ["votacao"] } },
+        { "if": { "properties": { "tipo": { "const": "codigo" } } }, "then": { "required": ["codigo"] } },
+        { "if": { "properties": { "tipo": { "const": "exercicio" } } }, "then": { "anyOf": [{ "required": ["interacao"] }, { "required": ["simulador"] }, { "required": ["atividade"] }] } },
+        { "if": { "properties": { "tipo": { "const": "atividade" } } }, "then": { "required": ["atividade"] } },
+        { "if": { "properties": { "tipo": { "const": "questionario" } } }, "then": { "required": ["questionario"] } }
+      ]
+    },
+    "interacao": {
+      "type": "object",
+      "description": "Exercício leve, sem nota, com feedback imediato, que funciona no toque. Corrigido no próprio navegador.",
+      "required": ["modo", "enunciado"],
+      "additionalProperties": false,
+      "properties": {
+        "modo": { "enum": ["escolha", "verdadeiro_falso", "ordenar", "associar", "tocar_na_imagem"] },
+        "enunciado": { "type": "string", "maxLength": 300 },
+        "itens": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 120 } },
+        "pares": { "type": "array", "maxItems": 6, "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }], "minItems": 2, "maxItems": 2 } },
+        "resposta": { "description": "Índice (escolha), booleano (verdadeiro_falso), ordem de índices (ordenar) ou área {x,y,raio} em % (tocar_na_imagem)." },
+        "feedback_certo": { "type": "string", "maxLength": 300 },
+        "feedback_errado": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "atividade": {
+      "type": "object",
+      "required": ["codigo", "titulo", "modalidade", "tipo"],
+      "additionalProperties": false,
+      "description": "Mesmos campos de public.atividades. 'avaliativa' = vale nota: o selo aparece antes de o aluno começar.",
+      "properties": {
+        "codigo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$" },
+        "ordem": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "instrucoes": { "type": "string", "maxLength": 20000 },
+        "instrucoes_celular": { "type": "string", "maxLength": 20000, "description": "Como fazer a mesma entrega pelo celular." },
+        "modalidade": { "enum": ["presencial", "online"] },
+        "tipo": { "enum": ["exercicio", "questionario", "prova", "projeto", "desafio", "participacao", "diagnostico", "treino"] },
+        "obrigatoria": { "type": "boolean", "default": false },
+        "avaliativa": { "type": "boolean", "default": false },
+        "nota_maxima": { "type": "number", "exclusiveMinimum": 0 },
+        "categoria": { "enum": ["presencial", "projeto", "participacao", "online"] },
+        "peso": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+        "criterios": { "type": "string", "maxLength": 5000 },
+        "prazo_dias": { "type": "integer", "minimum": 0, "maximum": 120 },
+        "tentativas": { "type": "integer", "minimum": 1, "maximum": 20, "default": 1 },
+        "correcao": { "enum": ["automatica", "manual"], "default": "manual" },
+        "permite_recuperacao": { "type": "boolean", "default": false },
+        "formato_entrega": { "type": "array", "uniqueItems": true, "items": { "enum": ["texto", "foto", "arquivo", "link", "apresentacao_oral"] }, "description": "Foto do caderno ou da tela permite entregar pelo celular." },
+        "habilidades": { "type": "array", "items": { "$ref": "#/$defs/id" }, "maxItems": 5 },
+        "reposicao_no_laboratorio": { "type": "boolean", "default": false }
+      },
+      "allOf": [
+        { "if": { "properties": { "avaliativa": { "const": true } }, "required": ["avaliativa"] }, "then": { "required": ["categoria", "nota_maxima"] } },
+        { "if": { "properties": { "tipo": { "enum": ["diagnostico", "treino"] } } }, "then": { "properties": { "avaliativa": { "const": false } } } }
+      ]
+    },
+    "questionario": {
+      "type": "object",
+      "required": ["id", "proposito", "questoes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "proposito": { "enum": ["revisao", "diagnostico", "avaliacao"], "description": "avaliacao = vale nota e é corrigido no servidor." },
+        "conta_nota": { "type": "boolean", "default": false },
+        "atividade": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$", "description": "Obrigatório quando conta_nota: a atividade avaliativa que recebe a nota." },
+        "experiencias": { "$ref": "#/$defs/experiencias" },
+        "tentativas": { "type": "integer", "minimum": 1, "maximum": 20, "default": 1 },
+        "mostrar_explicacao": { "enum": ["depois_de_cada", "no_fim", "nunca"], "default": "depois_de_cada" },
+        "questoes": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/questao" } }
+      },
+      "allOf": [
+        { "if": { "properties": { "conta_nota": { "const": true } }, "required": ["conta_nota"] }, "then": { "required": ["atividade"], "properties": { "mostrar_explicacao": { "enum": ["no_fim", "nunca"] } } } }
+      ]
+    },
+    "questao": {
+      "type": "object",
+      "required": ["enunciado", "alternativas", "correta"],
+      "additionalProperties": false,
+      "properties": {
+        "enunciado": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "recurso": { "$ref": "#/$defs/id" },
+        "alternativas": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "correta": { "type": "integer", "minimum": 0, "maximum": 5, "description": "Vai para gabaritos. Nunca chega ao navegador do aluno." },
+        "explicacoes": { "type": "array", "maxItems": 6, "items": { "type": "string", "maxLength": 300 } },
+        "habilidade": { "$ref": "#/$defs/id" }
+      }
+    }
+  },
+  "examples": [
+    {
+      "formato": "tech-solidario/aula@2",
+      "chave": "informatica-do-zero/03-windows-janelas",
+      "curso": "informatica-do-zero",
+      "numero": 3,
+      "titulo": "Windows e suas janelas",
+      "duracao_presencial": 105,
+      "duracao_online": 30,
+      "habilidades": [{ "id": "janelas-recuperar", "nome": "Recuperar uma janela minimizada" }],
+      "recursos": [{
+        "id": "sim-janelas", "arquivo": "sim-janelas.zip", "tipo": "simulador", "bytes": 180000,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "simulador": { "protocolo": "ts-sim@1", "cenas": ["minimizar", "encaixar"], "funciona_no_toque": true }
+      }],
+      "etapas": [
+        { "id": "abertura", "tipo": "abertura", "titulo": "Windows e suas janelas", "experiencias": ["telao", "presencial", "celular"],
+          "professor": { "minutos": 3, "notas": "Peça que abram a versão do aluno em cada PC." } },
+        { "id": "treino-minimizar", "tipo": "simulador", "titulo": "Faça a janela voltar", "experiencias": ["presencial", "celular"],
+          "habilidades": ["janelas-recuperar"],
+          "simulador": { "recurso": "sim-janelas", "cena": "minimizar", "meta": "Minimize Notas e traga de volta pela barra de tarefas.", "feedback_meta": "A palavra voltou! A janela estava só escondida." },
+          "variantes": { "celular": { "texto": "Toque no traço ao lado de Notas. Depois toque em Notas na barra de baixo." } } },
+        { "id": "revisao-1", "tipo": "questionario", "titulo": "Revisão rápida", "experiencias": ["presencial", "celular"], "questionario": "revisao" }
+      ],
+      "questionarios": [{
+        "id": "revisao", "proposito": "revisao", "conta_nota": false, "experiencias": ["presencial", "celular"],
+        "questoes": [{ "enunciado": "O que faz o botão com um traço?", "alternativas": ["Fecha", "Minimiza"], "correta": 1, "explicacoes": ["O X fecha.", "A janela sai da frente e continua aberta."], "habilidade": "janelas-recuperar" }]
+      }]
+    }
+  ]
+}

@@ -3,12 +3,13 @@ import { Link } from 'react-router'
 import { ArrowRight, HeartHandshake } from 'lucide-react'
 import { LabCampaign } from '@/components/brand'
 import { CinemaHero } from '@/components/home/CinemaHero'
+import { CourseCard } from '@/components/courses'
 import { EnrolForm } from '@/components/courses/Enrol'
 import { Photo, Reveal, SectionTitle } from '@/components/shared'
 import { CampaignMeter } from '@/components/shared/Campaign'
 import { Button } from '@/components/ui/button'
 import { money, STATION, UNITS, unitsFunded } from '@/data/campaign'
-import { CLASS_LIMIT, CLASS_TIME, MIN_AGE, START, WORKLOAD } from '@/data/courses'
+import { CLASS_LIMIT, CLASS_TIME, courses, MIN_AGE, START, WORKLOAD } from '@/data/courses'
 import { history, indicators, partners } from '@/data/site'
 
 /** Antes e depois com fotos reais da sala. Funciona com mouse, dedo e teclado. */
@@ -46,10 +47,20 @@ export function Home() {
     <>
       <CinemaHero />
 
+      {/* Os quatro cursos: um por noite, cada um com a sua cor e o seu desenho (doc 11) */}
+      <section aria-labelledby="cursos-titulo" className="py-16 md:py-24">
+        <div className="wrap">
+          <SectionTitle id="cursos-titulo" title="Quatro cursos, um por noite" lead="Todos gratuitos, na sala da Casa da Cultura. Escolha o que combina com você: dá para começar do zero." action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {courses.map((c) => <li key={c.slug}><CourseCard course={c} /></li>)}
+          </ul>
+        </div>
+      </section>
+
       {/* Inscrição presencial */}
       <section id="inscricao" className="scroll-mt-20 bg-ground py-16 md:py-24">
         <div className="wrap">
-          <SectionTitle title="Garanta sua vaga antes que a turma feche" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. São só ${CLASS_LIMIT} alunos por turma. Quando completa, quem chega depois vai para a lista de espera. Para alunos a partir de ${MIN_AGE} anos que já sabem ler e escrever.`} action={<Button asChild variant="outline"><Link to="/cursos">Comparar os cursos</Link></Button>} />
+          <SectionTitle title="Garanta sua vaga antes que a turma feche" lead={`De segunda a quinta, das ${CLASS_TIME}, um curso por noite, durante ${WORKLOAD.weeks} semanas, a partir de ${START}. São só ${CLASS_LIMIT} alunos por turma. Quando completa, quem chega depois vai para a lista de espera. Para alunos a partir de ${MIN_AGE} anos que já sabem ler e escrever.`} />
           <EnrolForm />
         </div>
       </section>

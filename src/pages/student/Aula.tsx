@@ -3,23 +3,43 @@ import { Link, useParams } from 'react-router'
 import { LogOut } from 'lucide-react'
 import { Logo } from '@/components/brand'
 import { AulaAluno, type AulaTela, type Correcao, type PerguntaTela } from '@/components/courses/AulaAluno'
+import { LeitorEtapas, type AcoesLeitor, type DadosEstudo, type RespostaQuestionario } from '@/components/aulas/LeitorEtapas'
 import { Button } from '@/components/ui/button'
 import { courses } from '@/data/courses'
 import { supabase } from '@/lib/conta'
+import { erroDoLeitor } from '@/lib/aulas/leitor'
 import type { Atividade, Entrega, ProgressoAula } from '@/lib/pedagogico'
 
-type Dados = { aula: AulaTela & { id: string; curso_id: string }; perguntas: PerguntaTela[]; atividades: Atividade[] }
+type Antiga = { aula: AulaTela & { id: string; curso_id: string }; perguntas: PerguntaTela[]; atividades: Atividade[] }
+type Carga =
+  | { tipo: 'carregando' }
+  | { tipo: 'erro'; texto: string; sessao?: boolean }
+  | { tipo: 'antiga'; dados: Antiga }
+  | { tipo: 'v2'; dados: DadosEstudo; atividades: Atividade[] }
+
+const CAMPOS_ATIVIDADE = 'id, codigo, ordem, titulo, instrucoes, modalidade, tipo, obrigatoria, avaliativa, nota_maxima, categoria, peso, criterios, prazo_dias, tentativas, correcao, permite_recuperacao'
+
+/** URLs assinadas: valem 1 hora e ficam só na memória desta página (nunca no aparelho). */
+const urls = new Map<string, { url: string; ate: number }>()
+async function urlRecurso(caminho: string) {
+  const guardada = urls.get(caminho)
+  if (guardada && guardada.ate > Date.now()) return guardada.url
+  const { data, error } = await supabase!.storage.from('aulas').createSignedUrl(caminho, 3600)
+  if (error || !data) throw error ?? new Error('recurso_indisponivel')
+  urls.set(caminho, { url: data.signedUrl, ate: Date.now() + 55 * 60 * 1000 })
+  return data.signedUrl
+}
 
 /**
- * Uma aula publicada, lida do banco. Presença, conclusão, entregas e correção passam pelas funções
- * do servidor; o estado de cada aula (bloqueada, disponível...) vem de `meu_progresso`.
+ * Uma aula publicada. A ordem é: `aula_estudo` diz se a aula está aberta e em qual formato.
+ * Aula v2 abre no leitor em etapas (A11); aula do editor antigo continua no leitor de sempre.
+ * Presença, conclusão, entregas e correção passam pelas funções do servidor.
  */
 export function StudentLesson() {
   const { id } = useParams()
-  const [dados, setDados] = useState<Dados | null>(null)
+  const [carga, setCarga] = useState<Carga>({ tipo: 'carregando' })
   const [progresso, setProgresso] = useState<ProgressoAula[]>([])
   const [entregas, setEntregas] = useState<Entrega[]>([])
-  const [falhou, setFalhou] = useState(false)
 
   const atualizar = useCallback(async (curso: string, atividades: Atividade[]) => {
     const [p, e] = await Promise.all([
@@ -33,58 +53,96 @@ export function StudentLesson() {
 
   useEffect(() => {
     if (!id) return
-    setDados(null); setFalhou(false)
+    let vivo = true
     void (async () => {
+      const est = await supabase!.rpc('aula_estudo', { p_aula: id })
+      if (est.error) {
+        const texto = erroDoLeitor(est.error)
+        if (vivo) setCarga({ tipo: 'erro', texto, sessao: texto.startsWith('Sua sessão') })
+        return
+      }
+      const r = est.data as { formato: 'antigo' | 'v2' } & DadosEstudo
+      if (r.formato === 'v2') {
+        const at = await supabase!.from('atividades').select(CAMPOS_ATIVIDADE).eq('aula_id', id).order('ordem')
+        if (at.error) throw at.error
+        const atividades = (at.data ?? []) as Atividade[]
+        await atualizar(r.curso, atividades)
+        if (vivo) setCarga({ tipo: 'v2', dados: { ...r, progresso: r.progresso ?? [], recursos: r.recursos ?? [] }, atividades })
+        return
+      }
+      // Formato antigo: o mesmo caminho de antes (as políticas novas continuam permitindo estas leituras na aula aberta).
       const a = await supabase!.from('aulas').select('id, curso_id, numero, titulo, subtitulo, duracao_presencial, duracao_online, conteudo, entrega, desafio, dicionario, encerramento, youtube_id, material_url').eq('id', id).eq('publicada', true).maybeSingle()
-      if (a.error || !a.data) { setFalhou(true); return }
+      if (a.error || !a.data) { if (vivo) setCarga({ tipo: 'erro', texto: 'Esta aula não está disponível para você.' }); return }
       const [q, at] = await Promise.all([
         supabase!.from('questoes').select('enunciado, alternativas, conta_nota').eq('aula_id', id).order('ordem'),
-        supabase!.from('atividades').select('id, codigo, ordem, titulo, instrucoes, modalidade, tipo, obrigatoria, avaliativa, nota_maxima, categoria, peso, criterios, prazo_dias, tentativas, correcao, permite_recuperacao').eq('aula_id', id).order('ordem'),
+        supabase!.from('atividades').select(CAMPOS_ATIVIDADE).eq('aula_id', id).order('ordem'),
       ])
-      if (q.error || at.error) { setFalhou(true); return }
+      if (q.error || at.error) throw q.error ?? at.error
       const atividades = (at.data ?? []) as Atividade[]
       await atualizar(a.data.curso_id, atividades)
-      setDados({ aula: a.data, perguntas: q.data as PerguntaTela[], atividades })
-      window.scrollTo(0, 0)
-    })().catch(() => setFalhou(true))
+      if (vivo) setCarga({ tipo: 'antiga', dados: { aula: a.data, perguntas: q.data as PerguntaTela[], atividades } })
+    })().catch((e) => { if (vivo) setCarga({ tipo: 'erro', texto: erroDoLeitor(e) }) })
+    return () => { vivo = false }
   }, [id, atualizar])
 
-  const curso = courses.find((c) => c.slug === dados?.aula.curso_id)
-  const minha = progresso.find((p) => p.aula_id === dados?.aula.id)
-  const recarregar = () => atualizar(dados!.aula.curso_id, dados!.atividades)
+  const cursoId = carga.tipo === 'v2' ? carga.dados.curso : carga.tipo === 'antiga' ? carga.dados.aula.curso_id : ''
+  const aulaId = carga.tipo === 'v2' ? carga.dados.aula_id : carga.tipo === 'antiga' ? carga.dados.aula.id : ''
+  const atividades = carga.tipo === 'v2' ? carga.atividades : carga.tipo === 'antiga' ? carga.dados.atividades : []
+  const curso = courses.find((c) => c.slug === cursoId)
+  const minha = progresso.find((p) => p.aula_id === aulaId)
+  const situacao = minha
+    ? { estado: minha.estado, data: minha.data, presenca: minha.presenca, solicitada_em: minha.solicitada_em, concluida_em: minha.concluida_em }
+    : { estado: 'bloqueada' as const, data: null, presenca: null, solicitada_em: null, concluida_em: null }
+  const recarregar = () => atualizar(cursoId, atividades)
+  const rpc = async (nome: string, args: Record<string, unknown>) => { const { data, error } = await supabase!.rpc(nome, args); if (error) throw error; return data }
+
+  const acoesV2: AcoesLeitor = {
+    marcarEtapa: async (etapa, concluida) => { await rpc('registrar_etapa', { p_aula: aulaId, p_etapa: etapa, p_concluida: concluida }) },
+    confirmarPresenca: async () => { await rpc('solicitar_presenca', { p_aula: aulaId }); await recarregar() },
+    concluirAula: async () => { await rpc('registrar_progresso', { p_aula: aulaId, p_acao: 'concluir' }); await recarregar() },
+    responder: async (questionario, respostas) => { const r = await rpc('responder_questionario', { p_aula: aulaId, p_questionario: questionario, p_respostas: respostas }); await recarregar(); return r as RespostaQuestionario },
+    entregar: async (atividade, resposta) => { await rpc('entregar_atividade', { p_atividade: atividade, p_resposta: resposta }); await recarregar() },
+    urlRecurso,
+  }
+
   return (
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white">
-        <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-          <Link to="/" aria-label="Tech Solidário, ir para o site"><Logo /></Link>
+        <div className="wrap flex h-18 items-center justify-between gap-4">
+          <Logo label="Tech Solidário, ir para o site" />
           <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
         </div>
       </header>
-      <main id="conteudo" className="wrap py-8 md:py-12">
-        {falhou ? (
-          <div role="alert"><p className="text-lg font-semibold">Esta aula não está disponível para você.</p><p className="mt-2 text-muted-foreground">Ela pode ainda não ter sido liberada pela equipe.</p><Link to="/aluno" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-strong underline underline-offset-4">Voltar para o início</Link></div>
-        ) : !dados ? (
+      <main id="conteudo" className="wrap py-6 md:py-10">
+        {carga.tipo === 'erro' ? (
+          <div role="alert">
+            <p className="text-lg font-semibold">{carga.texto}</p>
+            <p className="mt-2 text-muted-foreground">{carga.sessao ? 'Por segurança, a entrada vence depois de um tempo.' : 'Ela pode ainda não ter sido liberada pela equipe, ou a internet caiu.'}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {carga.sessao ? <Button asChild><Link to="/entrar">Entrar de novo</Link></Button> : <Button type="button" onClick={() => location.reload()}>Tentar de novo</Button>}
+              <Button asChild variant="outline"><Link to="/aluno">Voltar para o início</Link></Button>
+            </div>
+          </div>
+        ) : carga.tipo === 'carregando' ? (
           <p role="status" className="text-lg text-muted-foreground">Abrindo a aula…</p>
+        ) : carga.tipo === 'v2' ? (
+          <LeitorEtapas key={carga.dados.aula_id} dados={carga.dados} cursoTitulo={curso?.title ?? 'Curso'} situacao={situacao}
+            atividades={carga.atividades} entregas={entregas} linkBoletim={`/aluno/boletim/${cursoId}`} listaAulas="/aluno" acoes={acoesV2} />
         ) : (
           <AulaAluno
-            key={dados.aula.id}
-            aula={dados.aula} perguntas={dados.perguntas} cursoTitulo={curso?.title ?? 'Curso'} foto={curso?.photo}
+            key={carga.dados.aula.id}
+            aula={carga.dados.aula} perguntas={carga.dados.perguntas} cursoTitulo={curso?.title ?? 'Curso'} foto={curso?.photo}
             aulas={progresso.map((p) => ({ id: p.aula_id, numero: p.numero, titulo: p.titulo, estado: p.estado }))}
-            situacao={minha ? { estado: minha.estado, data: minha.data, presenca: minha.presenca, solicitada_em: minha.solicitada_em, concluida_em: minha.concluida_em } : { estado: 'bloqueada', data: null, presenca: null, solicitada_em: null, concluida_em: null }}
-            atividades={dados.atividades} entregas={entregas}
+            situacao={situacao}
+            atividades={carga.dados.atividades} entregas={entregas}
             voltar={<Link to="/aluno" className="font-semibold text-brand-strong underline underline-offset-4">← Voltar para o início</Link>}
             linkAula={(a) => `/aluno/aula/${a.id}`}
             listaAulas="/aluno"
             acoes={{
-              confirmarPresenca: async () => { const { error } = await supabase!.rpc('solicitar_presenca', { p_aula: dados.aula.id }); if (error) throw error; await recarregar() },
-              concluir: async () => { const { error } = await supabase!.rpc('registrar_progresso', { p_aula: dados.aula.id, p_acao: 'concluir' }); if (error) throw error; await recarregar() },
-              entregar: async (atividade, resposta) => { const { error } = await supabase!.rpc('entregar_atividade', { p_atividade: atividade, p_resposta: resposta }); if (error) throw error; await recarregar() },
-              corrigir: async (respostas) => {
-                const { data, error } = await supabase!.rpc('corrigir_questionario', { p_aula: dados.aula.id, p_respostas: respostas })
-                if (error) throw error
-                await recarregar()
-                return data as Correcao
-              },
+              confirmarPresenca: async () => { await rpc('solicitar_presenca', { p_aula: aulaId }); await recarregar() },
+              concluir: async () => { await rpc('registrar_progresso', { p_aula: aulaId, p_acao: 'concluir' }); await recarregar() },
+              entregar: async (atividade, resposta) => { await rpc('entregar_atividade', { p_atividade: atividade, p_resposta: resposta }); await recarregar() },
+              corrigir: async (respostas) => { const d = await rpc('corrigir_questionario', { p_aula: aulaId, p_respostas: respostas }); await recarregar(); return d as Correcao },
             }}
           />
         )}

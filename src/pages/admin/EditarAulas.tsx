@@ -56,6 +56,10 @@ type Importada = Partial<Aula> & { titulo: string; questoes: Questao[] }
 function lerImportacao(texto: string): { aulas: Importada[]; erro?: string } {
   let dado: unknown
   try { dado = JSON.parse(texto) } catch { return { aulas: [], erro: 'O arquivo não é um JSON válido.' } }
+  // Arquivo do formato v2 (etapas, questionários, gabarito separado): este leitor perderia quase tudo.
+  const formato = dado && typeof dado === 'object' ? (dado as { formato?: unknown }).formato : undefined
+  if (typeof formato === 'string' && formato.startsWith('tech-solidario/'))
+    return { aulas: [], erro: 'Este arquivo é do formato novo (v2). Use "Importar aula v2" no menu de aulas: lá ele entra completo, como rascunho.' }
   const lista = Array.isArray(dado) ? dado : dado && typeof dado === 'object' && Array.isArray((dado as { aulas?: unknown }).aulas) ? (dado as { aulas: unknown[] }).aulas : [dado]
   const aulas: Importada[] = []
   for (const [i, bruto] of lista.entries()) {

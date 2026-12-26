@@ -133,3 +133,6 @@ export const photoCredits = [
   { title: 'Film production scenario setting advertising', author: 'rawpixel', licence: 'CC0', url: 'https://www.rawpixel.com/image/11189358/film-production-scenario-setting-advertising' },
   { title: 'Untitled (mãos digitando)', author: 'rawpixel', licence: 'CC0', url: 'https://www.rawpixel.com/image/5944938/free-public-domain-cc0-photo' },
 ]
+
+/** Página oficial do Google para recuperar a senha ou a conta. */
+export const GOOGLE_RECOVERY_URL = 'https://accounts.google.com/signin/recovery'

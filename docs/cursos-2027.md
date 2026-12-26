@@ -9,8 +9,8 @@ Base para produzir as aulas no ChatGPT (o passo a passo está em `docs/producao-
 - **Turma:** 12 alunos. Gratuito. O computador é da sala.
 - **Quem pode:** a partir de 10 anos, sabendo ler e escrever. Menores de 18 com autorização do responsável.
 - **Primeira aula:** começa com a acolhida. A equipe apresenta o portal e ajuda quem não tem Gmail a criar.
-- **Certificado:** estar em pelo menos 75% das aulas; entregar pelo menos 70% das atividades; entregar e apresentar o projeto final; ter aproveitamento de pelo menos 70%.
-- **Avaliação:** exercícios práticos 30%, projeto final 30%, participação e presença 20%, atividades online 20%.
+- **Certificado:** estar em pelo menos 75% das aulas; entregar e apresentar o projeto final; ter nota final de pelo menos 7 (0 a 10).
+- **Avaliação (decisão confirmada pelo Pedro em 26/12/2026):** só o projeto final vale nota nas aulas; a nota final é projeto final 60% e presença 40%. Exercícios e treinos online são prática. Detalhes em `regras-pedagogicas.md`.
 - **Natureza:** cursos livres, de caráter não formal. O certificado comprova horas e não equivale a curso técnico ou graduação.
 - **Calendário:** a semana 12 cai de 29 de março a 1º de abril de 2027. **A confirmar:** o Carnaval de 2027 é na terça, 9 de fevereiro (semana 5), e a segunda, 8, costuma ser ponto facultativo. Se a Casa da Cultura fechar nesses dias, Programação do Zero (segunda) e Criação de Sites (terça) terminam uma semana depois, de 5 a 6 de abril. Confirmar com a Casa da Cultura antes de publicar o calendário das aulas.
 

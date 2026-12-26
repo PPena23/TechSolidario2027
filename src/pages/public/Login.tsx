@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
-import { MessageCircle } from 'lucide-react'
+import { ExternalLink, MessageCircle } from 'lucide-react'
 import { DemoNote } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { contact } from '@/data/site'
+import { contact, GOOGLE_RECOVERY_URL } from '@/data/site'
 import { authLive, entrarComGoogle, sair, useConta } from '@/lib/conta'
 
 /** Marca oficial do Google, nas cores dele. */
@@ -63,7 +63,7 @@ export function Login() {
             <div className="mt-8 rounded-xl bg-orange-tint p-6 text-lg md:p-8">
               <h2 className="t-heading">Não encontramos uma inscrição com esta conta</h2>
               <p className="mt-3">Você entrou como <strong className="break-all">{conta.email}</strong>. O portal abre com o mesmo Gmail informado na inscrição.</p>
-              <p className="mt-3">Se você criou o Gmail depois da inscrição, a equipe registra o endereço na acolhida da primeira aula. Até lá, fale com a gente pelo WhatsApp.</p>
+              <p className="mt-3">Se você criou o Gmail depois da inscrição, a equipe registra o endereço na acolhida da primeira aula. Até lá, fale com a gente pelo WhatsApp ou veja <Link to="/perdi-o-acesso" className="font-semibold underline underline-offset-4">o que fazer quando perde o acesso</Link>.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <GoogleButton trocar>Entrar com outra conta</GoogleButton>
                 <Button asChild size="lg" className="h-14"><Link to="/#inscricao">Fazer inscrição</Link></Button>
@@ -76,6 +76,14 @@ export function Login() {
               {erroGoogle && <p role="alert" className="mt-6 text-lg font-semibold text-destructive">O Google não concluiu a entrada. Tente de novo.</p>}
               <div className="mt-8"><GoogleButton>Entrar com Google</GoogleButton></div>
               {!authLive && <DemoNote className="mt-5">Demonstração: o botão abre o portal de exemplo sem pedir conta</DemoNote>}
+              <div className="mt-8 max-w-[36rem] rounded-xl border border-l-[6px] border-l-action bg-white p-5 md:p-6">
+                <h2 className="text-xl">Esqueceu a senha?</h2>
+                <p className="mt-2 text-lg text-muted-foreground">A senha é a do seu Gmail, e quem recupera é o Google. A equipe do projeto nunca pede sua senha.</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a href={GOOGLE_RECOVERY_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-strong underline underline-offset-4">Recuperar a senha no Google <ExternalLink className="size-4" aria-hidden="true" /></a>
+                  <Link to="/perdi-o-acesso" className="inline-flex min-h-11 items-center font-semibold text-brand-strong underline underline-offset-4">Perdi o acesso</Link>
+                </div>
+              </div>
             </>
           )}
         </div>

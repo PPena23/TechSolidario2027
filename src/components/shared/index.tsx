@@ -72,7 +72,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: { ch
 }
 
 /** Abertura das páginas internas do portal. */
-export function PageHero({ title, lead, children, photo, alt, credit }: { title: string; lead: string; children?: ReactNode; photo?: string; alt?: string; credit?: boolean }) {
+export function PageHero({ title, lead, children, photo, alt, credit, caption }: { title: string; lead: string; children?: ReactNode; photo?: string; alt?: string; credit?: boolean; caption?: string }) {
   return (
     <section className="on-dark bg-navy text-white">
       <div className={cn('wrap grid gap-10 py-12 md:py-16', photo && 'lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16')}>
@@ -83,17 +83,17 @@ export function PageHero({ title, lead, children, photo, alt, credit }: { title:
             {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
         </div>
-        {photo && <Photo src={photo} alt={alt!} reference={credit} eager className="aspect-[4/3] lg:aspect-[5/4]" />}
+        {photo && <Photo src={photo} alt={alt!} reference={credit} caption={caption} eager className="aspect-[4/3] lg:aspect-[5/4]" />}
       </div>
     </section>
   )
 }
 
-export function SectionTitle({ title, lead, className, dark, action }: { title: string; lead?: string; className?: string; dark?: boolean; action?: ReactNode }) {
+export function SectionTitle({ id, title, lead, className, dark, action }: { id?: string; title: string; lead?: string; className?: string; dark?: boolean; action?: ReactNode }) {
   return (
     <div className={cn('mb-10 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12', className)}>
       <div className="max-w-[46rem]">
-        <h2 className="t-title">{title}</h2>
+        <h2 id={id} className="t-title">{title}</h2>
         {lead && <p className={cn('t-lead mt-4', dark ? 'text-on-navy' : 'text-muted-foreground')}>{lead}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Toaster } from '@/components/ui/sonner'
 import { Guard } from '@/components/shared/Guard'
 import { authLive } from '@/lib/conta'
+import { ambiente } from '@/lib/ambiente'
 import PublicLayout from '@/layouts/PublicLayout'
 
 /** Cada área é um pacote separado: quem visita o portal não baixa o painel. */
@@ -17,11 +18,17 @@ const StudentReport = lazy(async () => ({ default: (await import('@/pages/studen
 const StudentEnrolment = lazy(async () => ({ default: (await import('@/pages/student/Inscricao')).StudentEnrolment }))
 const StudentLayout = lazy(() => import('@/layouts/StudentLayout'))
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
+const ImportarAulas = lazy(async () => ({ default: (await import('@/pages/admin/ImportarAulas')).ImportarAulas }))
+const cond = () => import('@/pages/admin/Conduzir')
+const Conduzir = from(cond, 'Conduzir')
+const Encontro = from(cond, 'Encontro')
+const ProgressoDaTurma = from(cond, 'ProgressoDaTurma')
+const Telao = from(() => import('@/pages/admin/Telao'), 'Telao')
 
 const P = {
   Home: from(pub, 'Home'), Project: from(pub, 'Project'), Courses: from(pub, 'Courses'), CourseDetail: from(pub, 'CourseDetail'), Impact: from(pub, 'Impact'),
   Sponsor: from(pub, 'Sponsor'), Partners: from(pub, 'Partners'), Transparency: from(pub, 'Transparency'), News: from(pub, 'News'), Article: from(pub, 'Article'),
-  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), Privacy: from(pub, 'Privacy'), Login: from(pub, 'Login'), Logout: from(pub, 'Logout'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
+  Contact: from(pub, 'Contact'), GmailGuide: from(pub, 'GmailGuide'), LostAccess: from(pub, 'LostAccess'), Privacy: from(pub, 'Privacy'), Login: from(pub, 'Login'), Logout: from(pub, 'Logout'), DesignSystem: from(() => import('@/pages/public/DesignSystem'), 'DesignSystem'), NotFound: from(pub, 'NotFound'),
 }
 const S = {
   Dashboard: from(stu, 'Dashboard'), MyCourses: from(stu, 'MyCourses'), Course: from(stu, 'Course'), Classroom: from(stu, 'Classroom'), Activities: from(stu, 'Activities'),
@@ -51,6 +58,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <RouteEffects />
+      {ambiente !== 'producao' && (
+        <p role="note" className="sticky top-0 z-50 bg-amber-300 px-4 py-1.5 text-center text-sm font-semibold text-black">
+          {ambiente === 'homologacao' ? 'Homologação' : 'Desenvolvimento'}: dados fictícios. Nada aqui é enviado a pessoas reais.
+        </p>
+      )}
       <Suspense fallback={<p className="p-10 text-muted-foreground" role="status">Carregando…</p>}>
         <Routes>
           <Route element={<PublicLayout />}>
@@ -66,6 +78,7 @@ export default function App() {
             <Route path="noticias/:slug" element={<P.Article />} />
             <Route path="contato" element={<P.Contact />} />
             <Route path="criar-gmail" element={<P.GmailGuide />} />
+            <Route path="perdi-o-acesso" element={<P.LostAccess />} />
             <Route path="privacidade" element={<P.Privacy />} />
             <Route path="entrar" element={<P.Login />} />
             <Route path="sair" element={<P.Logout />} />
@@ -89,9 +102,15 @@ export default function App() {
             <Route path="certificados" element={<S.Certificates />} />
             <Route path="perfil" element={<S.Profile />} />
           </Route>}
+          {/* Janela do telão: fora do painel, sem dados do banco (recebe da janela do professor). */}
+          <Route path="telao" element={<Guard need="equipe"><Telao /></Guard>} />
           <Route path="admin" element={<Guard need="equipe"><AdminLayout /></Guard>}>
             <Route index element={<A.Dashboard />} />
             <Route path="acompanhamento" element={<A.Tracking />} />
+            <Route path="aulas-v2" element={<ImportarAulas />} />
+            <Route path="conduzir" element={<Conduzir />} />
+            <Route path="conduzir/:turma/encontro/:encontro" element={<Encontro />} />
+            <Route path="conduzir/:turma/progresso" element={<ProgressoDaTurma />} />
             <Route path="indicadores" element={<A.Indicators />} />
             <Route path="cursos" element={<A.Courses />} />
             <Route path="turmas" element={<A.Classes />} />

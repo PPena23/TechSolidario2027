@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-homologacao
 *.local
 
 # Editor directories and files
@@ -27,6 +28,33 @@ dist-ssr
 .env
 .env.*
 !.env.example
+!.env.homologacao.example
 
 # Grafo do projeto: gerado em cada computador
 graphify-out/
+
+# Pacotes publicados guardados para voltar atrás (ficam só no computador)
+releases/
+
+# Cópias do banco: contêm dados pessoais
+backups/
+*.dump
+
+# Material local para revisao externa
+REVISAO-CHATGPT/
+REVISAO-CHATGPT.zip
+
+# Material local de autoria e planejamento: não vai para o GitHub (AGENTS.md, regra 1)
+/AGENTS.md
+/CLAUDE.md
+/HANDOFF-CHATGPT/
+/conteudo/
+/out/
+/docs/[0-1][0-9]-*
+/docs/PREVIA-*.html
+/docs/REVISAO-*.md
+/docs/ROTEIRO-*.md
+/docs/TAREFAS.md
+/docs/STATUS-ATUAL-PROJETO.md
+/docs/RELATORIO-DE-TESTES.md
+/docs/HANDOFF-*.md

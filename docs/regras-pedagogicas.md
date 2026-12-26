@@ -64,6 +64,8 @@ Situações de cada entrega: `pendente`, `entregue` (aguarda correção), `corri
 - Participação e frequência: a frequência validada. Se houver atividades de participação com nota, metade frequência e metade essas atividades.
 - **Média parcial**: considera só as categorias que já têm nota, com os pesos redistribuídos.
 - **Média final**: só existe depois do último encontro e com todas as avaliações corrigidas. Usa a frequência sobre o total de encontros.
+- **Categoria sem atividade que vale nota** fica fora da média final também, e o peso das outras é redistribuído (`interno.media_ponderada`).
+- **Ciclo 2027 (decisão confirmada pelo Pedro em 26/12/2026):** nas 52 aulas, só o projeto final vale nota; os exercícios presenciais e os treinos online são prática, sem nota. Então a média fica **projeto final 60% + frequência 40%**, e o site diz isso. Se uma aula passar a ter outra atividade que vale nota, os pesos mudam sozinhos no servidor, e é preciso atualizar o texto em `src/data/courses.ts` (`grading`).
 
 ## Certificação
 

@@ -50,12 +50,18 @@ export function StudentReport() {
     ['Média final de pelo menos 7', b.certificacao.aproveitamento.ok, nota(b.certificacao.aproveitamento.valor) || 'sem média ainda'],
     ['Projeto final entregue e apresentado', b.certificacao.projeto.ok, ''],
   ] as const
+  // Mostra só as partes da nota que existem no curso (a participação vem da frequência). O servidor faz a mesma conta:
+  // categoria sem atividade que vale nota fica fora da média e o peso das outras é redistribuído. Aqui só se mostra o peso.
+  // O projeto final entra sempre (regra de 2027: projeto 60% + presença 40%): ele fica na última aula, que só é
+  // publicada no fim, e sem isto o aluno veria "presença 100%" durante o curso.
+  const emVigor = b ? Object.entries(b.categorias).filter(([k]) => k === 'participacao' || k === 'projeto' || b.atividades.some((a) => a.avaliativa && a.categoria === k)) : []
+  const pesoEmVigor = emVigor.reduce((s, [, c]) => s + c.peso, 0) || 1
 
   return (
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white print:hidden">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-          <Link to="/" aria-label="Tech Solidário, ir para o site"><Logo /></Link>
+          <Logo label="Tech Solidário, ir para o site" />
           <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
         </div>
       </header>
@@ -90,9 +96,9 @@ export function StudentReport() {
 
             <Bloco titulo="Notas por categoria">
               <ul className="grid gap-3 sm:grid-cols-2">
-                {Object.entries(b.categorias).map(([k, c]) => <li key={k} className="flex items-baseline justify-between gap-3 rounded-lg bg-ground p-4"><span className="font-semibold">{categoriaTexto[k] ?? k} <span className="font-normal text-muted-foreground">({c.peso}%)</span></span><span className="text-xl font-bold">{c.media !== null ? nota(c.media) : 'sem nota'}</span></li>)}
+                {emVigor.map(([k, c]) => <li key={k} className="flex items-baseline justify-between gap-3 rounded-lg bg-ground p-4"><span className="font-semibold">{categoriaTexto[k] ?? k} <span className="font-normal text-muted-foreground">({Math.round((100 * c.peso) / pesoEmVigor)}%)</span></span><span className="text-xl font-bold">{c.media !== null ? nota(c.media) : 'sem nota'}</span></li>)}
               </ul>
-              <p className="mt-3 text-muted-foreground">Os pesos valem para a média final. Enquanto uma categoria não tem nota, ela fica fora da conta.</p>
+              <p className="mt-3 text-muted-foreground">Só aparecem as partes que valem nota neste curso; a porcentagem é o quanto cada uma pesa na média final. Os exercícios e os treinos que não valem nota servem para praticar.</p>
             </Bloco>
 
             <Bloco titulo="Atividades e avaliações">

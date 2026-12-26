@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
-import { LogOut, BookOpen, Building2, CalendarDays, ChartColumn, FileCheck2, HeartHandshake, Inbox, ListChecks, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
+import { LogOut, BookOpen, Presentation, Building2, CalendarDays, ChartColumn, FileCheck2, FileUp, HeartHandshake, Inbox, ListChecks, LayoutDashboard, Menu, Newspaper, Settings, Users } from 'lucide-react'
 import { Logo } from '@/components/brand'
 import { DemoNote, PrototypeBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
@@ -15,7 +15,8 @@ const groups = [
   { title: 'Visão geral', items: [{ to: '/admin', label: 'Painel', icon: LayoutDashboard, end: true }, { to: '/admin/acompanhamento', label: 'Acompanhamento', icon: ListChecks }, { to: '/admin/indicadores', label: 'Indicadores', icon: ChartColumn }] },
   { title: 'Ensino', items: [
     { to: '/admin/inscricoes', label: 'Inscrições', icon: Inbox, count: reviewing }, { to: '/admin/estudantes', label: 'Estudantes', icon: Users },
-    { to: '/admin/turmas', label: 'Turmas', icon: CalendarDays }, { to: '/admin/cursos', label: 'Cursos', icon: BookOpen },
+    { to: '/admin/turmas', label: 'Turmas', icon: CalendarDays }, { to: '/admin/cursos', label: 'Cursos', icon: BookOpen }, { to: '/admin/aulas-v2', label: 'Importar aulas', icon: FileUp },
+    { to: '/admin/conduzir', label: 'Conduzir aulas', icon: Presentation },
   ] },
   { title: 'Apoio', items: [{ to: '/admin/campanha', label: 'Campanha', icon: HeartHandshake }, { to: '/admin/parceiros', label: 'Empresas parceiras', icon: Building2 }] },
   { title: 'Portal', items: [{ to: '/admin/noticias', label: 'Notícias', icon: Newspaper }, { to: '/admin/transparencia', label: 'Transparência', icon: FileCheck2 }, { to: '/admin/configuracoes', label: 'Configurações', icon: Settings }] },
@@ -57,7 +58,7 @@ export default function AdminLayout() {
       <PrototypeBar />
       <div className="lg:grid lg:grid-cols-[15.5rem_1fr]">
         <aside className="on-dark sticky top-0 hidden h-dvh overflow-y-auto bg-navy p-4 text-white lg:block">
-          <div className="px-2 pt-2 pb-7"><Logo to="/admin" label="Painel administrativo, início" className="h-9" /></div>
+          <div className="px-2 pt-2 pb-7"><Logo claro to="/admin" label="Painel administrativo, início" className="h-8" /></div>
           <Nav />
         </aside>
         <div className="min-w-0">

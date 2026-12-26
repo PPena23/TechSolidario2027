@@ -46,8 +46,8 @@ before(async () => {
   await sql('update public.turmas set professor_id = $1 where id = $2', [OUTRO_PROF, outraTurma])
 })
 
-test('começa com 4 cursos, 4 turmas de 12 vagas, 48 aulas e inscrições fechadas', async () => {
-  assert.deepEqual(await one('select (select count(*)::int from public.cursos) c, (select count(*)::int from public.aulas) a, (select count(*)::int from public.turmas where vagas = 12 and minimo = 7 and not inscricoes_abertas) t'), { c: 4, a: 48, t: 4 })
+test('começa com 4 cursos, 4 turmas de 12 vagas, 52 aulas (aula 0 de acolhida + 12 por curso) e inscrições fechadas', async () => {
+  assert.deepEqual(await one('select (select count(*)::int from public.cursos) c, (select count(*)::int from public.aulas) a, (select count(*)::int from public.turmas where vagas = 12 and minimo = 7 and not inscricoes_abertas) t'), { c: 4, a: 52, t: 4 })
   await assert.rejects(inscrever(), /inscricoes_fechadas/)
   await sql('update public.turmas set inscricoes_abertas = true')
 })
@@ -162,33 +162,8 @@ test('coordenação não muda o próprio papel', async () => {
   })
 })
 
-test('aulas, atividades, entregas e presença', async () => {
-  const aula = (await one("select id from public.aulas where curso_id = 'informatica-do-zero' and numero = 1")).id
-  const deSites = (await one("select id from public.aulas where curso_id = 'criacao-de-sites' and numero = 1")).id
-  const insc = (nome) => one('select i.id from public.inscricoes i join public.estudantes e on e.id = i.estudante_id where e.nome = $1 and i.turma_id = $2', [nome, turma]).then((r) => r.id)
-  const bia = await insc('Bia Lima'), ana = await insc('Ana Souza')
-  let atividade
-  await logado(PROF, async () => {
-    atividade = (await one("insert into public.atividades (aula_id, titulo, publicada) values ($1, 'Desafio', true) returning id", [aula])).id
-    await sql('insert into public.presencas (inscricao_id, aula_id, presente) values ($1, $2, true)', [bia, aula])
-    await negado(() => sql('insert into public.presencas (inscricao_id, aula_id, presente) values ($1, $2, true)', [bia, deSites]))
-  })
-  await logado(OUTRO_PROF, () => negado(() => sql('insert into public.presencas (inscricao_id, aula_id, presente) values ($1, $2, true)', [ana, aula])))
-  await logado(BIA, async () => {
-    assert.equal((await sql('select * from public.aulas')).length, 0, 'aula não publicada fica escondida')
-    await negado(() => sql('insert into public.entregas (atividade_id, inscricao_id) values ($1, $2)', [atividade, bia]))
-  })
-  await logado(PROF, () => sql('update public.aulas set publicada = true where id = $1', [aula]))
-  await logado(BIA, async () => {
-    assert.equal((await sql('select * from public.aulas')).length, 1); assert.equal((await sql('select * from public.atividades')).length, 1)
-    await sql("insert into public.entregas (atividade_id, inscricao_id, resposta) values ($1, $2, 'Fiz')", [atividade, bia])
-    await negado(() => sql('insert into public.entregas (atividade_id, inscricao_id) values ($1, $2)', [atividade, ana]))
-    assert.equal((await sql('update public.entregas set nota = 10 returning nota')).length, 0, 'não dá nota para si')
-    assert.equal((await sql('select * from public.presencas')).length, 1)
-  })
-  await logado(ANA, async () => assert.equal((await sql('select * from public.aulas')).length, 0, 'vaga reservada ainda não abre as aulas'))
-  await logado(PROF, async () => assert.equal((await sql('update public.entregas set nota = 9 returning nota')).length, 1))
-})
+// Presença, atividades, entregas, notas e progressão estão em supabase/tests/pedagogico.test.mjs
+// (a estrutura antiga, por inscrição, foi substituída pela migration 20261220020000_gestao_pedagogica).
 
 test('fotos: só quem vê o cadastro vê a foto', async () => {
   await servidor(() => sql("insert into storage.objects (bucket_id, name) values ('fotos', 'ana.jpg'), ('fotos', 'foto-sem-dono.jpg')"))

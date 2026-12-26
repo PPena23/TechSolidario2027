@@ -214,7 +214,7 @@ export function Campaign() {
         <Panel title="Arrecadação acumulada">{!c.weekly.length ? <p className="text-muted-foreground">A arrecadação ainda não começou. Cada apoio confirmado entra aqui.</p> : <Trend step data={c.weekly} format={money} domain={[0, GOAL]} ticks={[0, 16000, 32000, 48000]} target={GOAL} targetLabel={`Meta: ${money(GOAL)}`} summary={`Arrecadação acumulada de exemplo em 8 semanas, de ${money(c.weekly[0].value)} a ${money(c.raised)}.`} />}</Panel>
       </div>
       <Tabs defaultValue="apoios" className="mt-8">
-        <TabsList className="h-12! bg-secondary"><TabsTrigger value="apoios">Apoios</TabsTrigger><TabsTrigger value="itens">Itens da meta</TabsTrigger></TabsList>
+        <TabsList className="bg-secondary"><TabsTrigger value="apoios">Apoios</TabsTrigger><TabsTrigger value="itens">Itens da meta</TabsTrigger></TabsList>
         <TabsContent value="apoios" className="mt-4 text-base">
           <DataTable rows={c.pledges} caption="Apoios" filter={{ label: 'Situação', get: (p) => p.status }} search={(p) => `${p.supporter} ${p.gives}`} searchLabel="Buscar apoio" columns={[
             { head: 'Apoiador', main: true, cell: (p) => p.supporter }, { head: 'Tipo', cell: (p) => p.kind }, { head: 'Apoia com', cell: (p) => p.gives }, { head: 'Valor', right: true, cell: (p) => money(p.value) }, { head: 'Data', cell: (p) => <span className="tabular-nums">{p.date}</span> }, { head: 'Situação', cell: (p) => <Status>{p.status}</Status> },
@@ -263,7 +263,7 @@ export function News() {
 const tabs = ['Projeto', 'Gamificação', 'Equipe'] as const
 export function Settings() {
   const [tab, setTab] = useState<(typeof tabs)[number]>('Projeto')
-  const rules: [string, string, boolean][] = [['Pontos de aprendizagem', 'Somar pontos por aula e atividade.', true], ['Teclas de conquista', 'Mostrar conquistas no portal do aluno.', true], ['Ranking opcional', 'O estudante escolhe se participa. Começa desligado para todos.', true], ['Certificado automático', 'Liberar com 75% de presença, 70% das atividades e o projeto final.', false]]
+  const rules: [string, string, boolean][] = [['Pontos de aprendizagem', 'Somar pontos por aula e atividade.', true], ['Teclas de conquista', 'Mostrar conquistas no portal do aluno.', true], ['Ranking opcional', 'O estudante escolhe se participa. Começa desligado para todos.', true], ['Certificado automático', 'Liberar com 75% de presença, o projeto final entregue e apresentado e nota final de pelo menos 7.', false]]
   return (
     <>
       <AppHeading title="Configurações" />

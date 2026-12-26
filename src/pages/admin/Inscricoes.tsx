@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { courses } from '@/data/courses'
 import { cn } from '@/lib/utils'
+import { mensagensReais } from '@/lib/ambiente'
 import { curso, faltaAvisar, gmailValido, linkWhatsApp, mudarSituacao, quando, rotulo, salvarGmail, telefone, ultimaVista, usePainel, type Inscricao, type Situacao, type Turma } from '@/lib/painel'
 
 const filtros = ['Todas', 'Falta avisar', 'Desistências'] as const
@@ -89,7 +90,7 @@ function Ficha({ i, nova, livres, acao, pedirGmail, pedirDesistencia }: {
         <div className="mt-4 flex flex-wrap gap-2">
           {e.telefone && i.situacao !== 'cancelada' && (
             <Button asChild size="sm" variant={falta ? 'default' : 'outline'}>
-              <a href={linkWhatsApp(i)} target="_blank" rel="noopener noreferrer" onClick={() => painel.marcarAvisado(i)}>
+              <a href={linkWhatsApp(i)} target="_blank" rel="noopener noreferrer" onClick={(ev) => { if (!mensagensReais) { ev.preventDefault(); toast.info('Homologação: WhatsApp desligado. Nada foi enviado.') } painel.marcarAvisado(i) }}>
                 <MessageCircle aria-hidden="true" />WhatsApp<span className="sr-only"> para {e.nome}</span>
               </a>
             </Button>

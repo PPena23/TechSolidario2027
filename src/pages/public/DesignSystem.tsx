@@ -48,7 +48,7 @@ export function DesignSystem() {
         </ul>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">{derived.map((k) => <li key={k.hex} className="flex items-center gap-4"><span className="size-14 shrink-0 rounded-lg" style={{ background: k.hex }} /><span><strong>{k.name}</strong> {k.hex}<br /><span className="text-muted-foreground">{k.use}</span></span></li>)}</ul>
       </Block>
-      <Block title="Tipografia" text="Open Sans variável. Títulos levemente condensados e pesados; textos na largura normal, com l, I e 1 bem diferentes.">
+      <Block title="Tipografia" text="Manrope variável. Títulos em peso 800 com letras um pouco mais juntas; texto em peso 500, com l, I e 1 bem diferentes.">
         <div className="space-y-8">
           <p className="t-display font-bold [font-stretch:88%]">Título de abertura</p>
           <p className="t-title font-bold [font-stretch:88%]">Título de seção</p>

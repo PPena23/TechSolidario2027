@@ -64,7 +64,7 @@ export default function StudentLayout() {
       <PrototypeBar />
       <div className="lg:grid lg:grid-cols-[17.5rem_1fr]">
         <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r bg-white p-5 lg:flex">
-          <div className="px-2 pt-2 pb-7"><Logo to="/aluno" label="Início do portal do aluno" /></div>
+          <div className="px-2 pt-2 pb-7"><Logo to="/aluno" label="Início do portal do aluno" className="h-8" /></div>
           <nav aria-label="Portal do aluno"><NavList items={nav} /></nav>
           <Link to="/sair" className="mt-auto flex min-h-12 items-center gap-3.5 rounded-lg px-4 font-semibold text-muted-foreground hover:bg-muted"><LogOut className="size-6" aria-hidden="true" /> Sair</Link>
         </aside>
@@ -72,7 +72,7 @@ export default function StudentLayout() {
         <div className="min-w-0">
           <header className="sticky top-0 z-30 border-b bg-white">
             <div className="flex h-[4.5rem] items-center justify-between gap-4 px-4 md:px-8">
-              <div className="lg:hidden"><Logo to="/aluno" label="Início do portal do aluno" className="h-9" /></div>
+              <div className="lg:hidden"><Logo to="/aluno" label="Início do portal do aluno" className="h-8" /></div>
               <TextSize className="max-lg:hidden" />
               <div className="flex items-center gap-3">
                 <p className="hidden items-center gap-2 font-semibold md:flex"><span className="num text-2xl text-brand-strong">{points}</span> pontos</p>

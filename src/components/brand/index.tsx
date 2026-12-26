@@ -5,15 +5,20 @@ import type { Tone } from '@/data/courses'
 import type { DeskState } from '@/data/admin'
 import { producao } from '@/lib/modo'
 
-export function Logo({ to = '/', className, label = 'Tech Solidário, página inicial' }: { to?: string; className?: string; label?: string }) {
+export function Logo({ to = '/', className, label = 'Tech Solidário, página inicial', claro = false }: { to?: string; className?: string; label?: string; claro?: boolean }) {
+  // Logotipo oficial #TECHSOLIDÁRIO em pincel, enviado pelo Pedro em 26/12/2026
+  // (docs/logo/oficial/logo-oficial-2026-12-26.png). O desenho nunca muda; só a cor pode mudar.
+  // `claro` usa o mesmo desenho num azul mais claro, para fundos escuros (rodapé, painel).
+  const src = claro ? '/img/marca/logo-techsolidario-claro.webp' : '/img/marca/logo-techsolidario.webp'
   return (
-    <Link to={to} aria-label={label} className="inline-flex shrink-0">
-      <img src="/img/marca/logo.png" alt="" width={614} height={143} className={cn('h-10 w-auto', className)} />
+    <Link to={to} aria-label={label} className="inline-flex min-h-11 shrink-0 items-center">
+      <img src={src} alt="" width={758} height={144} className={cn('h-10 w-auto', className)} />
     </Link>
   )
 }
 
-export const toneKey: Record<Tone | 'off', string> = {
+export const toneKey: Record<Tone | 'off' | 'ink', string> = {
+  ink: 'bg-navy text-white [--key-edge:var(--ink-deep)]',
   brand: 'bg-brand-strong text-white [--key-edge:var(--brand-deep)]',
   teal: 'bg-teal-strong text-white [--key-edge:#064640]',
   orange: 'bg-orange-strong text-white [--key-edge:#5f3205]',
@@ -28,7 +33,7 @@ export const toneTint: Record<Tone, string> = {
 }
 
 /** Tecla: peça gráfica da marca. Usada em conquistas, dias da semana e atalhos. */
-export function Keycap({ children, tone = 'brand', size = 'md', className }: { children: ReactNode; tone?: Tone | 'off'; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+export function Keycap({ children, tone = 'brand', size = 'md', className }: { children: ReactNode; tone?: Tone | 'off' | 'ink'; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
     <span
       className={cn(
