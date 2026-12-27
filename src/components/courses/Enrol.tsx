@@ -23,7 +23,7 @@ function SeatKeys({ taken, mine }: { taken: number; mine: boolean }) {
         const on = i < taken
         const you = mine && i === taken - 1
         return (
-          <span key={i} className={cn('key flex h-9 items-center justify-center rounded-md text-sm font-bold', on ? 'translate-y-[2px] [--key-depth:0px]' : 'bg-secondary [--key-edge:#c5d0da]', on && (you ? 'bg-green text-white' : 'bg-navy text-white'))}>
+          <span key={i} className={cn('key flex h-9 items-center justify-center rounded-md text-sm font-bold', on ? 'translate-y-0.5 [--key-depth:0px]' : 'bg-secondary [--key-edge:#c5d0da]', on && (you ? 'bg-green text-white' : 'bg-navy text-white'))}>
             {you ? <Check className="size-4" strokeWidth={3} /> : null}
           </span>
         )
@@ -119,7 +119,7 @@ export function EnrolForm({ fixed }: { fixed?: Course }) {
                   <input type="radio" name="curso" value={c.slug} checked={on} onChange={() => pick(c.slug)} className="sr-only" />
                   <Keycap tone={c.tone}>{c.dayShort}</Keycap>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xl leading-tight font-bold [font-stretch:88%]">{c.title}</span>
+                    <span className="block text-xl leading-tight font-bold font-stretch-88%">{c.title}</span>
                     <span className={cn('mt-1 block', on ? 'text-on-navy' : 'text-muted-foreground')}>{c.day}, {c.time}</span>
                     <span className={cn('mt-1.5 font-semibold', isLast(free) ? 'inline-block rounded-md bg-orange-tint px-2 py-0.5 text-orange-strong' : 'block')}>{live && !seats ? 'Consultando vagas' : live && !seats?.[c.slug]?.inscricoes_abertas ? 'Inscrições fechadas' : free > 0 ? left(free) : 'Turma formada, com lista de espera'}</span>
                   </span>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
-import { authLive, useConta } from '@/lib/conta'
+import { authLive, ContaAtual, useConta } from '@/lib/conta'
 
 /** Com a entrada ligada, só passa quem tem cadastro de aluno ou está na equipe. */
 export function Guard({ need, children }: { need: 'aluno' | 'equipe'; children: ReactNode }) {
@@ -13,5 +13,5 @@ export function Guard({ need, children }: { need: 'aluno' | 'equipe'; children: 
     sessionStorage.setItem('volta', pathname)
     return <Navigate to="/entrar" replace />
   }
-  return children
+  return <ContaAtual.Provider value={conta}>{children}</ContaAtual.Provider>
 }

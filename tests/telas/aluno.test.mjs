@@ -19,6 +19,10 @@ test('aluno no celular: aula 0 em etapas, presença, conclusão, aula 1 liberada
     await entrar(ctx, page, aluno)
     assert.equal(new URL(page.url()).pathname, '/aluno')
     await page.getByRole('heading', { name: /Olá, Pessoa/ }).waitFor()
+    // Menu da conta: mostra quem entrou e leva para Sair.
+    await page.getByRole('button', { name: /^Sua conta: Pessoa Fictícia \d+, Aluno/ }).click()
+    await page.getByRole('menuitem', { name: 'Sair' }).waitFor()
+    await page.keyboard.press('Escape')
     await semRolagemLateral(page, '/aluno')
     assert.match(await itemDaAula(page, 0).innerText(), /Disponível/)
     assert.match(await itemDaAula(page, 1).innerText(), /Bloqueada/)
@@ -31,7 +35,12 @@ test('aluno no celular: aula 0 em etapas, presença, conclusão, aula 1 liberada
 
     await page.getByRole('button', { name: 'Confirmar presença' }).click()
     await page.getByRole('button', { name: 'Confirmar presença' }).waitFor({ state: 'detached' })
-    const [p] = await ctx.api.sql("select situacao from public.presencas where user_id = $1", [aluno.id])
+    // O botão some antes de a gravação terminar: espera o banco por até 5 segundos.
+    let p
+    for (let i = 0; i < 25 && !p; i++) {
+      ;[p] = await ctx.api.sql("select situacao from public.presencas where user_id = $1", [aluno.id])
+      if (!p) await page.waitForTimeout(200)
+    }
     assert.equal(p?.situacao, 'solicitada', 'o pedido de presença chegou ao banco')
 
     // Percorre todas as etapas pelo botão de baixo, como o aluno faz.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { createClient, type Session } from '@supabase/supabase-js'
 
 /**
@@ -15,17 +15,26 @@ export type Conta =
   | { estado: 'carregando' }
   | { estado: 'fora' }
   | { estado: 'erro' }
-  | { estado: 'dentro'; email: string; papel: Papel | null; aluno: boolean }
+  | { estado: 'dentro'; email: string; papel: Papel | null; aluno: boolean; nome: string; foto: string | null }
+
+/** Conta de quem passou pelo Guard, para o menu de perfil e outras telas protegidas. */
+export const ContaAtual = createContext<Conta | null>(null)
+export const useContaAtual = () => useContext(ContaAtual)
 
 /** O banco só devolve a linha da própria pessoa: é assim que sabemos quem ela é. */
 async function quem(session: Session): Promise<Conta> {
   const uid = session.user.id
   const [equipe, aluno] = await Promise.all([
-    supabase!.from('equipe').select('papel').eq('user_id', uid).eq('ativo', true).maybeSingle(),
-    supabase!.from('estudantes').select('id').eq('user_id', uid).maybeSingle(),
+    supabase!.from('equipe').select('papel, nome').eq('user_id', uid).eq('ativo', true).maybeSingle(),
+    supabase!.from('estudantes').select('id, nome').eq('user_id', uid).maybeSingle(),
   ])
   if (equipe.error || aluno.error) return { estado: 'erro' }
-  return { estado: 'dentro', email: session.user.email ?? '', papel: (equipe.data?.papel as Papel) ?? null, aluno: Boolean(aluno.data) }
+  // Nome do cadastro do projeto; sem ele, o nome da conta Google.
+  const google = session.user.user_metadata as { full_name?: string; name?: string; avatar_url?: string; picture?: string } | undefined
+  const email = session.user.email ?? ''
+  const nome = equipe.data?.nome ?? aluno.data?.nome ?? google?.full_name ?? google?.name ?? email
+  const foto = google?.avatar_url ?? google?.picture ?? null
+  return { estado: 'dentro', email, papel: (equipe.data?.papel as Papel) ?? null, aluno: Boolean(aluno.data), nome, foto }
 }
 
 export function useConta(): Conta {

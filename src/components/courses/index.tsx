@@ -14,7 +14,7 @@ export function CourseCard({ course }: { course: Course }) {
   const imagem = course.cardImage ?? { src: course.photo, alt: course.alt, ilustrativa: false }
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.375rem] border bg-white">
-      <figure className={cn('relative aspect-[16/9] overflow-hidden border-b-[6px]', bordaDoCurso(course.slug))}>
+      <figure className={cn('relative aspect-video overflow-hidden border-b-[6px]', bordaDoCurso(course.slug))}>
         <img src={imagem.src} alt={imagem.alt} width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
         {imagem.ilustrativa && <figcaption className="absolute top-3 right-3 rounded-md bg-white/90 px-2 py-0.5 text-xs font-semibold text-navy">Imagem ilustrativa</figcaption>}
       </figure>

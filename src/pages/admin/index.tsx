@@ -60,10 +60,17 @@ const Export = () => <Button variant="outline" onClick={() => acao('A planilha s
 function Seats({ n }: { n: number }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="flex gap-[2px]" aria-hidden="true">{Array.from({ length: CLASS_LIMIT }, (_, i) => <span key={i} className={cn('h-4 w-[6px] rounded-[2px]', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
+      <span className="flex gap-0.5" aria-hidden="true">{Array.from({ length: CLASS_LIMIT }, (_, i) => <span key={i} className={cn('h-4 w-1.5 rounded-xs', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
       <span className="w-16 text-right tabular-nums">{n} de {CLASS_LIMIT}</span>
     </span>
   )
+}
+
+/** Enquanto os números do banco não chegam, não mostra zeros que parecem verdade. */
+function EsperandoDados({ estado }: { estado: 'carregando' | 'erro' }) {
+  return estado === 'carregando'
+    ? <p role="status" className="py-10 text-lg text-muted-foreground">Carregando os dados do painel…</p>
+    : <p role="alert" className="py-10 text-lg">Não conseguimos carregar os dados. Confira a internet e recarregue a página.</p>
 }
 
 const KpiRow = ({ children }: { children: ReactNode }) => <dl className="grid grid-cols-2 gap-x-6 gap-y-7 rounded-xl border bg-white p-5 md:p-6 lg:grid-cols-4">{children}</dl>
@@ -72,6 +79,7 @@ const KpiRow = ({ children }: { children: ReactNode }) => <dl className="grid gr
 
 export function Dashboard() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   const fresh = d.real ? d.applications.slice(0, 3) : d.applications.filter((a) => a.status === 'Nova')
   return (
     <>
@@ -99,6 +107,7 @@ export function Dashboard() {
 
 export function Indicators() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   const funnel = d.real
     ? [{ label: 'Inscrições recebidas', value: d.totalApplications }, { label: 'Com vaga', value: d.active }, { label: 'Esperam mensagem', value: d.reviewing }, { label: 'Lista de espera', value: d.waitingTotal }]
     : [{ label: 'Inscrições recebidas', value: d.totalApplications }, { label: 'Matriculados', value: d.active }, { label: 'Em análise', value: d.reviewing }, { label: 'Lista de espera', value: d.waitingTotal }]
@@ -121,6 +130,7 @@ export function Indicators() {
 export function Courses() {
   const d = useDados()
   const [editando, setEditando] = useState<string | null>(null)
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   const editar = (slug: string) => (authLive ? setEditando(slug) : acao('O editor do curso abriria aqui'))
   const cursoEditado = courses.find((c) => c.slug === editando)
   return (
@@ -142,6 +152,7 @@ export function Courses() {
 
 export function Classes() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   return (
     <>
       <AppHeading title="Turmas" lead={`A turma começa com ${CLASS_MIN} inscritos e fecha com ${CLASS_LIMIT}. A sala tem ${SEATS} computadores: o último fica de apoio e pode ser usado por quem precisar.`} action={<NewDialog label="Nova turma" title="Nova turma"><SelectField label="Curso" name="curso" options={courses.map((c) => c.short)} className="sm:col-span-2" /><Field label="Início das aulas" name="inicio" type="date" /><Field label="Vagas" name="lugares" type="number" inputMode="numeric" max={CLASS_LIMIT} defaultValue={CLASS_LIMIT} /></NewDialog>} />
@@ -161,6 +172,7 @@ export function Classes() {
 
 export function Students() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   const care = d.students.filter((s) => s.status === 'Atenção').length
   return (
     <>
@@ -177,6 +189,7 @@ export function Students() {
 
 export function Applications() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   return (
     <>
       <AppHeading title="Inscrições" lead="As mais novas primeiro. Quando a turma fecha com 12 pessoas, quem chega vai para a lista de espera." action={<Export />} />
@@ -205,6 +218,7 @@ export function Partners() {
 
 export function Campaign() {
   const d = useDados()
+  if (d.real && d.estado !== 'pronto') return <EsperandoDados estado={d.estado} />
   const c = d.campanha
   return (
     <>
@@ -250,7 +264,7 @@ export function News() {
       <ul className="space-y-3">
         {news.map((n) => (
           <li key={n.slug} className="flex flex-col gap-5 rounded-xl border bg-white p-4 sm:flex-row sm:items-center">
-            <img src={n.photo} alt="" className="aspect-[16/9] w-full rounded-lg object-cover sm:w-48" />
+            <img src={n.photo} alt="" className="aspect-video w-full rounded-lg object-cover sm:w-48" />
             <div className="flex-1"><h2 className="text-xl">{n.title}</h2><p className="mt-1 text-muted-foreground">{n.summary}</p><p className="mt-2 text-[0.9375rem]">{n.topic}, {n.date}</p></div>
             <div className="flex items-center gap-2"><Button variant="outline" size="sm" onClick={() => acao('O editor abriria aqui')}><Pencil aria-hidden="true" />Editar</Button><Button asChild variant="ghost" size="sm"><Link to={`/noticias/${n.slug}`}>Ver</Link></Button></div>
           </li>

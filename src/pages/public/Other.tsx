@@ -37,7 +37,7 @@ export function Partners() {
               </li>
             ))}
             <li className="flex flex-col justify-between gap-5 rounded-xl bg-brand-strong p-6 text-white sm:col-span-2">
-              <p className="t-title leading-tight font-bold [font-stretch:88%]">O próximo lugar pode ser o da sua empresa.</p>
+              <p className="t-title leading-tight font-bold font-stretch-88%">O próximo lugar pode ser o da sua empresa.</p>
               <Button asChild variant="light" className="self-start"><a href="#quero">Quero conversar</a></Button>
             </li>
           </ul>
@@ -46,7 +46,7 @@ export function Partners() {
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div><h2 className="t-title">Dinheiro não é a única forma</h2><p className="t-lead mt-4 text-muted-foreground">A sala foi montada com o que cada um tinha para oferecer.</p></div>
-          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">{offers.map((o) => <div key={o.title}><dt className="text-2xl font-bold [font-stretch:88%]">{o.title}</dt><dd className="mt-2 text-lg text-muted-foreground">{o.text}</dd></div>)}</dl>
+          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">{offers.map((o) => <div key={o.title}><dt className="text-2xl font-bold font-stretch-88%">{o.title}</dt><dd className="mt-2 text-lg text-muted-foreground">{o.text}</dd></div>)}</dl>
         </div>
       </section>
       <section id="quero" className="bg-ground py-20 md:py-28">
@@ -84,7 +84,7 @@ export function Transparency() {
         </div>
         <div className="wrap mt-14">
           <div className="overflow-x-auto rounded-xl bg-ground px-5 py-2 md:px-8" tabIndex={0} role="region" aria-label="Orçamento por item">
-            <table className="w-full min-w-[34rem] text-left">
+            <table className="w-full min-w-136 text-left">
               <caption className="sr-only">Orçamento de referência por item</caption>
               <thead><tr className="border-b border-input text-muted-foreground">{['Item', 'Quantidade', 'Valor previsto', 'Apoiado'].map((h, i) => <th key={h} scope="col" className={`py-4 font-semibold ${i ? 'text-right' : ''}`}>{h}</th>)}</tr></thead>
               <tbody className="tabular-nums">
@@ -125,7 +125,7 @@ export function News() {
       <section className="py-16 md:py-24">
         <div className="wrap">
           <Link to={`/noticias/${first.slug}`} className="group grid gap-7 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-14">
-            <Photo src={first.photo} alt={first.alt} eager className="aspect-[16/10]" imgClass="transition-transform duration-500 group-hover:scale-[1.02]" />
+            <Photo src={first.photo} alt={first.alt} eager className="aspect-16/10" imgClass="transition-transform duration-500 group-hover:scale-[1.02]" />
             <div>
               <p className="font-semibold text-brand-strong">{first.topic}, {first.date}</p>
               <h2 className="t-title mt-3 group-hover:underline">{first.title}</h2>
@@ -136,7 +136,7 @@ export function News() {
             {rest.map((n) => (
               <Reveal as="li" key={n.slug}>
                 <Link to={`/noticias/${n.slug}`} className="group block">
-                  <Photo src={n.photo} alt={n.alt} className="aspect-[16/9]" imgClass="transition-transform duration-500 group-hover:scale-[1.02]" />
+                  <Photo src={n.photo} alt={n.alt} className="aspect-video" imgClass="transition-transform duration-500 group-hover:scale-[1.02]" />
                   <p className="mt-5 font-semibold text-brand-strong">{n.topic}, {n.date}</p>
                   <h2 className="mt-2 text-2xl group-hover:underline">{n.title}</h2>
                   <p className="mt-2 text-muted-foreground">{n.summary}</p>
@@ -164,10 +164,10 @@ export function Article() {
           <h1 className="t-display">{n.title}</h1>
           <p className="t-lead text-muted-foreground">{n.summary}<span className="mt-3 block text-base font-semibold text-brand-strong">{n.topic}, {n.date}</span></p>
         </div>
-        <Photo src={n.photo} alt={n.alt} eager className="mt-10 aspect-[4/3] md:aspect-[2/1]" />
+        <Photo src={n.photo} alt={n.alt} eager className="mt-10 aspect-4/3 md:aspect-2/1" />
         <div className="grid gap-12 py-14 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-          <div className="max-w-[42rem] space-y-6 text-[1.1875rem] leading-relaxed">{n.body.map((p) => <p key={p}>{p}</p>)}</div>
-          <Link to={`/noticias/${next.slug}`} className="group self-start rounded-xl bg-ground p-6"><span className="text-muted-foreground">Leia também</span><span className="mt-2 block text-xl font-bold [font-stretch:88%] group-hover:underline">{next.title}</span><ArrowRight className="mt-4 size-6 text-brand-strong" aria-hidden="true" /></Link>
+          <div className="max-w-2xl space-y-6 text-[1.1875rem] leading-relaxed">{n.body.map((p) => <p key={p}>{p}</p>)}</div>
+          <Link to={`/noticias/${next.slug}`} className="group self-start rounded-xl bg-ground p-6"><span className="text-muted-foreground">Leia também</span><span className="mt-2 block text-xl font-bold font-stretch-88% group-hover:underline">{next.title}</span><ArrowRight className="mt-4 size-6 text-brand-strong" aria-hidden="true" /></Link>
         </div>
       </div>
     </article>
@@ -192,11 +192,11 @@ export function Contact() {
             <h2 className="t-title">Contato direto</h2>
             <ul className="mt-7 space-y-3">
               {ways.map((w) => (
-                <li key={w.title}><a href={w.href} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-xl bg-ground p-5 hover:bg-brand-tint"><w.icon className="size-8 shrink-0 text-brand-strong" /><span className="min-w-0"><span className="block text-muted-foreground">{w.title}. {w.hint}</span><span className="block text-lg font-bold [overflow-wrap:anywhere]">{w.text.split('@').map((s, i) => i ? <span key={s}>@<wbr />{s}</span> : s)}</span></span></a></li>
+                <li key={w.title}><a href={w.href} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-xl bg-ground p-5 hover:bg-brand-tint"><w.icon className="size-8 shrink-0 text-brand-strong" /><span className="min-w-0"><span className="block text-muted-foreground">{w.title}. {w.hint}</span><span className="block text-lg font-bold wrap-anywhere">{w.text.split('@').map((s, i) => i ? <span key={s}>@<wbr />{s}</span> : s)}</span></span></a></li>
               ))}
             </ul>
             <div className="mt-10 overflow-hidden rounded-xl bg-ground">
-              <Photo src="/img/sala/biblioteca.webp" alt="Estantes de livros e janela na biblioteca da Casa da Cultura" className="aspect-[16/9] rounded-none" />
+              <Photo src="/img/sala/biblioteca.webp" alt="Estantes de livros e janela na biblioteca da Casa da Cultura" className="aspect-video rounded-none" />
               <div className="p-6"><h3 className="text-xl">{contact.place}</h3><p className="mt-1 text-muted-foreground">{contact.city}. As aulas acontecem na sala ao lado da biblioteca.</p><Button asChild variant="outline" className="mt-5"><a href={contact.mapUrl} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />Abrir no mapa</a></Button></div>
             </div>
           </div>

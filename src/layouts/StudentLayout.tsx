@@ -71,7 +71,7 @@ export default function StudentLayout() {
 
         <div className="min-w-0">
           <header className="sticky top-0 z-30 border-b bg-white">
-            <div className="flex h-[4.5rem] items-center justify-between gap-4 px-4 md:px-8">
+            <div className="flex h-18 items-center justify-between gap-4 px-4 md:px-8">
               <div className="lg:hidden"><Logo to="/aluno" label="Início do portal do aluno" className="h-8" /></div>
               <TextSize className="max-lg:hidden" />
               <div className="flex items-center gap-3">
@@ -84,7 +84,7 @@ export default function StudentLayout() {
               </div>
             </div>
           </header>
-          <main id="conteudo" tabIndex={-1} className="mx-auto max-w-[76rem] px-4 py-7 pb-32 md:px-8 md:py-9 lg:pb-16"><Outlet /></main>
+          <main id="conteudo" tabIndex={-1} className="mx-auto max-w-304 px-4 py-7 pb-32 md:px-8 md:py-9 lg:pb-16"><Outlet /></main>
         </div>
       </div>
 
@@ -92,14 +92,14 @@ export default function StudentLayout() {
         <ul className="grid grid-cols-5">
           {nav.slice(0, 4).map(({ to, label, icon: Icon, end }) => (
             <li key={to}>
-              <NavLink to={to} end={end} className={({ isActive }) => cn('flex h-[4.25rem] flex-col items-center justify-center gap-1 border-t-[3px] border-transparent text-[0.8125rem] font-semibold', isActive && 'border-brand text-brand-strong')}>
+              <NavLink to={to} end={end} className={({ isActive }) => cn('flex h-17 flex-col items-center justify-center gap-1 border-t-[3px] border-transparent text-[0.8125rem] font-semibold', isActive && 'border-brand text-brand-strong')}>
                 <Icon className="size-6" aria-hidden="true" /> {label.replace('Meus cursos', 'Cursos')}
               </NavLink>
             </li>
           ))}
           <li>
             <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger className="flex h-[4.25rem] w-full flex-col items-center justify-center gap-1 border-t-[3px] border-transparent text-[0.8125rem] font-semibold"><Menu className="size-6" aria-hidden="true" /> Mais</SheetTrigger>
+              <SheetTrigger className="flex h-17 w-full flex-col items-center justify-center gap-1 border-t-[3px] border-transparent text-[0.8125rem] font-semibold"><Menu className="size-6" aria-hidden="true" /> Mais</SheetTrigger>
               <SheetContent side="bottom" className="pad-safe max-h-[85dvh] gap-0 overflow-y-auto overscroll-contain rounded-t-2xl p-5">
                 <SheetTitle className="px-4 text-xl">Mais opções</SheetTitle>
                 <SheetDescription className="sr-only">Outras páginas do portal do aluno</SheetDescription>

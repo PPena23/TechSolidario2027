@@ -17,7 +17,7 @@ const ocupa = (i: Inscricao) => i.situacao === 'reservada' || i.situacao === 'ma
 export function Lugares({ n, de }: { n: number; de: number }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="flex gap-[2px]" aria-hidden="true">{Array.from({ length: de }, (_, i) => <span key={i} className={cn('h-4 w-[6px] rounded-[2px]', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
+      <span className="flex gap-0.5" aria-hidden="true">{Array.from({ length: de }, (_, i) => <span key={i} className={cn('h-4 w-1.5 rounded-xs', i < n ? 'bg-brand' : 'bg-[#d3dce4]')} />)}</span>
       <span className="tabular-nums">{n} de {de}</span>
     </span>
   )

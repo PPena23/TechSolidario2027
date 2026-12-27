@@ -26,13 +26,13 @@ function Header() {
   useEffect(() => setOpen(false), [pathname])
   return (
     <header className="sticky top-0 z-40 border-b bg-white">
-      <div className="wrap flex h-[4.5rem] items-center gap-6">
+      <div className="wrap flex h-18 items-center gap-6">
         <Logo />
         <nav aria-label="Principal" className="ml-2 hidden flex-1 xl:block">
           <ul className="flex">
             {nav.map((n) => (
               <li key={n.to}>
-                <NavLink to={n.to} className={({ isActive }) => cn('flex h-[4.5rem] items-center border-b-[3px] border-transparent px-3 text-[0.9375rem] font-semibold whitespace-nowrap hover:text-brand-strong', isActive && 'border-brand text-brand-strong')}>
+                <NavLink to={n.to} className={({ isActive }) => cn('flex h-18 items-center border-b-[3px] border-transparent px-3 text-[0.9375rem] font-semibold whitespace-nowrap hover:text-brand-strong', isActive && 'border-brand text-brand-strong')}>
                   {n.label}
                 </NavLink>
               </li>
@@ -112,9 +112,9 @@ function Footer() {
         <div className="wrap flex flex-col gap-x-16 gap-y-7 py-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-5">
             <img src="/img/marca/brasao-serra-azul.webp" alt="Brasão de Serra Azul" loading="lazy" className="h-24 w-auto" />
-            <div><p className="text-muted-foreground">Realização</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Prefeitura Municipal<br />de Serra Azul</p></div>
+            <div><p className="text-muted-foreground">Realização</p><p className="text-xl leading-tight font-bold font-stretch-88%">Prefeitura Municipal<br />de Serra Azul</p></div>
           </div>
-          <div><p className="text-muted-foreground">Apoio</p><p className="text-xl leading-tight font-bold [font-stretch:88%]">Casa da Cultura<br />de Serra Azul</p></div>
+          <div><p className="text-muted-foreground">Apoio</p><p className="text-xl leading-tight font-bold font-stretch-88%">Casa da Cultura<br />de Serra Azul</p></div>
           <div className="flex items-center gap-4 sm:ml-auto">
             <img src="/img/marca/mp-digital.webp" alt="" width={374} height={227} loading="lazy" className="h-14 w-auto" />
             <div><p className="text-muted-foreground">Desenvolvimento do sistema</p><p className="text-xl leading-tight font-bold">MP Digital</p></div>

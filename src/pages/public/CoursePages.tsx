@@ -35,7 +35,7 @@ export function Courses() {
         <div className="wrap">
           <SectionTitle title="Aprender, praticar, produzir e partilhar" lead={`São ${WORKLOAD.weeks} semanas com aula na sala e reforço online, pelo celular ou pelo computador.`} />
           <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-            {[['Aprender', 'Um vídeo curto e a explicação de quem ensina apresentam o assunto.'], ['Praticar', 'Cada pessoa repete o passo a passo no próprio computador.'], ['Produzir', 'Um desafio por semana, individual ou em dupla, até o projeto final.'], ['Partilhar', 'A turma mostra o que fez, tira dúvidas e aprende junto.']].map(([t, d]) => <div key={t}><dt className="text-2xl font-bold [font-stretch:88%]">{t}</dt><dd className="mt-2 text-lg text-muted-foreground">{d}</dd></div>)}
+            {[['Aprender', 'Um vídeo curto e a explicação de quem ensina apresentam o assunto.'], ['Praticar', 'Cada pessoa repete o passo a passo no próprio computador.'], ['Produzir', 'Um desafio por semana, individual ou em dupla, até o projeto final.'], ['Partilhar', 'A turma mostra o que fez, tira dúvidas e aprende junto.']].map(([t, d]) => <div key={t}><dt className="text-2xl font-bold font-stretch-88%">{t}</dt><dd className="mt-2 text-lg text-muted-foreground">{d}</dd></div>)}
           </dl>
         </div>
       </section>
@@ -88,7 +88,7 @@ export function CourseDetail() {
       </PageHero>
       <section aria-label="Resumo do curso" className="bg-brand-tint">
         <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
-          {highlights.map(([k, v]) => <div key={k} className="flex flex-col"><dt className="text-xl leading-tight font-bold [font-stretch:88%] md:text-2xl">{k}</dt><dd className="mt-1">{v}</dd></div>)}
+          {highlights.map(([k, v]) => <div key={k} className="flex flex-col"><dt className="text-xl leading-tight font-bold font-stretch-88% md:text-2xl">{k}</dt><dd className="mt-1">{v}</dd></div>)}
         </dl>
       </section>
 
@@ -101,7 +101,7 @@ export function CourseDetail() {
           <dl className="space-y-8">
             {page.why.reasons.map(([t, d], i) => (
               <Reveal key={t} delay={i * 70}>
-                <dt className="text-2xl leading-tight font-bold [font-stretch:88%]">{t}</dt>
+                <dt className="text-2xl leading-tight font-bold font-stretch-88%">{t}</dt>
                 <dd className="mt-2 text-lg text-muted-foreground">{d}</dd>
               </Reveal>
             ))}
@@ -212,7 +212,7 @@ export function CourseDetail() {
           <SectionTitle title="Depois deste curso" lead={page.next.text} action={<Button asChild variant="outline"><Link to={`/cursos/${next.slug}`}>Conhecer {next.short}</Link></Button>} />
           <ul className="grid gap-5 sm:grid-cols-3">
             {courses.filter((o) => o !== c).map((o) => (
-              <li key={o.slug}><Link to={`/cursos/${o.slug}`} className="group block"><Photo src={o.cardImage?.src ?? o.photo} alt="" className="aspect-[3/2]" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" /><span className="mt-4 block text-xl font-bold [font-stretch:88%] group-hover:underline">{o.short}</span><span className="text-muted-foreground">{o.day}</span></Link></li>
+              <li key={o.slug}><Link to={`/cursos/${o.slug}`} className="group block"><Photo src={o.cardImage?.src ?? o.photo} alt="" className="aspect-3/2" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" /><span className="mt-4 block text-xl font-bold font-stretch-88% group-hover:underline">{o.short}</span><span className="text-muted-foreground">{o.day}</span></Link></li>
             ))}
           </ul>
         </div>

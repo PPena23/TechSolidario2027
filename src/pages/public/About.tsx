@@ -21,7 +21,7 @@ export function Project() {
           <dl className="space-y-9">
             {principles.map((p, i) => (
               <Reveal key={p.title} delay={i * 70}>
-                <dt className="text-2xl font-bold [font-stretch:88%]">{p.title}</dt>
+                <dt className="text-2xl font-bold font-stretch-88%">{p.title}</dt>
                 <dd className="mt-2 max-w-xl text-lg text-muted-foreground">{p.text}</dd>
               </Reveal>
             ))}
@@ -48,7 +48,7 @@ export function Project() {
           <ol className="space-y-14">
             {history.map((h, i) => (
               <Reveal as="li" key={h.when} className="grid gap-6 md:grid-cols-[1fr_1.3fr] md:items-center md:gap-14">
-                <Photo src={h.photo} alt={h.alt} className={i % 2 ? 'aspect-[3/2] md:order-last' : 'aspect-[3/2]'} />
+                <Photo src={h.photo} alt={h.alt} className={i % 2 ? 'aspect-3/2 md:order-last' : 'aspect-3/2'} />
                 <div>
                   <p className="text-lg font-semibold text-brand-strong">{h.when}</p>
                   <h3 className="mt-1 text-[1.75rem]">{h.title}</h3>
@@ -111,7 +111,7 @@ export function Impact() {
           <div className="space-y-6">
             {fronts.map((f) => (
               <Reveal key={f.title} className="grid overflow-hidden rounded-xl bg-white md:grid-cols-[1fr_1.4fr]">
-                <Photo src={f.photo} alt={f.alt} className="aspect-[16/9] rounded-none md:aspect-auto md:h-72" />
+                <Photo src={f.photo} alt={f.alt} className="aspect-video rounded-none md:aspect-auto md:h-72" />
                 <div className="flex flex-col justify-center p-7 md:p-12">
                   <h3 className="text-[1.75rem]">{f.title}</h3>
                   <p className="mt-2 font-semibold text-brand-strong">{f.state}</p>

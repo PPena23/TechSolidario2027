@@ -17,7 +17,7 @@ export function BeforeAfter() {
   const [x, setX] = useState(50)
   return (
     <figure>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-secondary has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+      <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-secondary has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
         <img src="/img/sala/sala-2025.webp" alt="Depois, em 2025: sala com fileiras de computadores montados" className="absolute inset-0 size-full object-cover" loading="lazy" />
         <img src="/img/sala/sala-antes.webp" alt="Antes, em maio de 2024: mesas improvisadas e fios soltos" className="absolute inset-0 size-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} loading="lazy" />
         <div className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white" style={{ left: `${x}%` }}>
@@ -71,7 +71,7 @@ export function Home() {
           <Reveal className="flex flex-col justify-center">
             <p className="flex items-end gap-5">
               <span className="num text-[7rem] text-brand md:text-[10rem]">{indicators.reached.value}</span>
-              <span className="pb-3 text-2xl leading-tight font-bold [font-stretch:88%] md:pb-5 md:text-3xl">estudantes<br />alcançados</span>
+              <span className="pb-3 text-2xl leading-tight font-bold font-stretch-88% md:pb-5 md:text-3xl">estudantes<br />alcançados</span>
             </p>
             <p className="mt-3 max-w-md text-lg text-muted-foreground">Pessoas que já passaram pelas atividades do projeto.</p>
           </Reveal>
@@ -130,7 +130,7 @@ export function Home() {
           <div className="grid gap-x-8 gap-y-12 md:grid-cols-12">
             {history.map((h, i) => (
               <Reveal key={h.when} delay={i * 80} className={i === 2 ? 'md:order-first md:col-span-12 lg:grid lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-12' : 'md:col-span-6'}>
-                <Photo src={h.photo} alt={h.alt} className="aspect-[16/10]" />
+                <Photo src={h.photo} alt={h.alt} className="aspect-16/10" />
                 <div className="mt-5">
                   <p className="font-semibold text-brand-strong">{h.when}</p>
                   <h3 className="mt-1 text-2xl">{h.title}</h3>
@@ -149,7 +149,7 @@ export function Home() {
           { to: '/apadrinhe-um-computador', title: 'Quero apoiar', text: 'Um computador, um equipamento ou a divulgação do projeto: tudo ajuda.', cls: 'bg-brand-tint md:pr-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]' },
         ].map((c) => (
           <Link key={c.to} to={c.to} className={`group flex flex-col justify-between gap-10 px-5 py-14 md:px-10 md:py-20 ${c.cls}`}>
-            <span className="t-title font-bold [font-stretch:88%]">{c.title}</span>
+            <span className="t-title font-bold font-stretch-88%">{c.title}</span>
             <span className="flex items-end justify-between gap-8 text-lg"><span className="max-w-sm">{c.text}</span><ArrowRight className="size-10 shrink-0 transition-transform group-hover:translate-x-2" aria-hidden="true" /></span>
           </Link>
         ))}

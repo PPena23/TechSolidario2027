@@ -50,9 +50,9 @@ export function DesignSystem() {
       </Block>
       <Block title="Tipografia" text="Manrope variável. Títulos em peso 800 com letras um pouco mais juntas; texto em peso 500, com l, I e 1 bem diferentes.">
         <div className="space-y-8">
-          <p className="t-display font-bold [font-stretch:88%]">Título de abertura</p>
-          <p className="t-title font-bold [font-stretch:88%]">Título de seção</p>
-          <p className="t-heading font-bold [font-stretch:88%]">Título de bloco</p>
+          <p className="t-display font-bold font-stretch-88%">Título de abertura</p>
+          <p className="t-title font-bold font-stretch-88%">Título de seção</p>
+          <p className="t-heading font-bold font-stretch-88%">Título de bloco</p>
           <p className="t-lead">Texto de apoio: explica em uma frase o que a pessoa encontra aqui.</p>
           <p>Texto corrido, 16 px no portal e 17 px no portal do aluno. A pessoa pode aumentar a letra em dois níveis.</p>
           <p className="num text-7xl">0123456789</p>

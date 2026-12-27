@@ -33,10 +33,10 @@ function ProgramDemo() {
     </>}>
       <div className="overflow-hidden rounded-xl bg-navy text-white">
         <p className="bg-navy-soft px-5 py-3 font-semibold">festa.py, em Python</p>
-        <pre className="p-5 text-[0.9375rem] leading-8 whitespace-pre-wrap [overflow-wrap:anywhere] md:text-lg md:leading-9"><code>nome = <Value>"{safe}"</Value>{'\n'}valor = <Value>{t}</Value>{'\n'}pessoas = <Value>{p}</Value>{'\n'}parte = valor / pessoas{'\n'}print(f"Oi, {'{nome}'}! Cada um paga R$ {'{parte:.2f}'}")</code></pre>
+        <pre className="p-5 text-[0.9375rem] leading-8 whitespace-pre-wrap wrap-anywhere md:text-lg md:leading-9"><code>nome = <Value>"{safe}"</Value>{'\n'}valor = <Value>{t}</Value>{'\n'}pessoas = <Value>{p}</Value>{'\n'}parte = valor / pessoas{'\n'}print(f"Oi, {'{nome}'}! Cada um paga R$ {'{parte:.2f}'}")</code></pre>
         <div className="bg-white p-5 text-navy">
           <p className="text-muted-foreground">O que aparece na tela</p>
-          <p className="mt-1 text-xl font-bold [overflow-wrap:anywhere]" aria-live="polite">Oi, {safe}! Cada um paga R$ {(t / p).toFixed(2)}</p>
+          <p className="mt-1 text-xl font-bold wrap-anywhere" aria-live="polite">Oi, {safe}! Cada um paga R$ {(t / p).toFixed(2)}</p>
         </div>
       </div>
     </Stage>
@@ -72,13 +72,13 @@ function SiteDemo() {
       <div className="overflow-hidden rounded-xl border bg-white">
         <p className="bg-secondary px-5 py-3 text-[0.9375rem]">Prévia do seu site</p>
         <div className="px-6 py-10 text-white transition-colors md:px-9 md:py-12" style={{ background: color.hex }}>
-          <p className="text-3xl leading-tight font-extrabold [font-stretch:85%] [overflow-wrap:anywhere] md:text-5xl">{name || 'Nome do site'}</p>
-          <p className="mt-3 text-lg [overflow-wrap:anywhere]">{line}</p>
+          <p className="text-3xl leading-tight font-extrabold font-stretch-85% wrap-anywhere md:text-5xl">{name || 'Nome do site'}</p>
+          <p className="mt-3 text-lg wrap-anywhere">{line}</p>
           <span className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 font-bold" style={{ color: color.hex }}><MessageCircle className="size-5" aria-hidden="true" />Fazer um pedido</span>
         </div>
         <div className="bg-navy p-5 text-white">
           <p className="text-on-navy">O código que faz isso</p>
-          <pre className="mt-2 leading-7 whitespace-pre-wrap [overflow-wrap:anywhere]"><code>{'<h1>'}<Value>{name}</Value>{'</h1>'}{'\n'}{'<p>'}<Value>{line}</Value>{'</p>'}{'\n\n'}header {'{'} background: <Value>{color.hex}</Value>; {'}'}</code></pre>
+          <pre className="mt-2 leading-7 whitespace-pre-wrap wrap-anywhere"><code>{'<h1>'}<Value>{name}</Value>{'</h1>'}{'\n'}{'<p>'}<Value>{line}</Value>{'</p>'}{'\n\n'}header {'{'} background: <Value>{color.hex}</Value>; {'}'}</code></pre>
         </div>
       </div>
     </Stage>
@@ -109,7 +109,7 @@ function SheetDemo() {
         <p className="text-muted-foreground">O que está escrito na célula B5</p>
         <p className="mt-1 text-2xl font-bold">=SOMA(B2:B4)</p>
         <p className="mt-6 text-muted-foreground">As despesas do mês somam</p>
-        <p className="num mt-1 text-5xl text-green [overflow-wrap:anywhere]" aria-live="polite">{brl(total)}</p>
+        <p className="num mt-1 text-5xl text-green wrap-anywhere" aria-live="polite">{brl(total)}</p>
       </div>
     </div>
   )
@@ -130,13 +130,13 @@ function AutomationDemo() {
       <div className={step}>
         <p className="text-xl font-bold">2. A planilha recebe a linha</p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[['Nome', name], ['Encomenda', order], ['Entrega', day]].map(([k, v]) => <div key={k} className="min-w-0 rounded-lg bg-orange-tint p-3"><dt className="text-[0.9375rem]">{k}</dt><dd className="min-h-7 font-semibold [overflow-wrap:anywhere]">{v}</dd></div>)}
+          {[['Nome', name], ['Encomenda', order], ['Entrega', day]].map(([k, v]) => <div key={k} className="min-w-0 rounded-lg bg-orange-tint p-3"><dt className="text-[0.9375rem]">{k}</dt><dd className="min-h-7 font-semibold wrap-anywhere">{v}</dd></div>)}
         </dl>
       </div>
       <ArrowDown className="mx-auto my-2 size-7 text-orange-strong" aria-hidden="true" />
       <div className={step}>
         <p className="text-xl font-bold">3. A resposta fica pronta</p>
-        <p className="mt-4 max-w-md rounded-xl bg-green-tint p-4 text-lg [overflow-wrap:anywhere]" aria-live="polite">Oi, {name || 'tudo bem'}! Recebemos sua encomenda: {order || 'a combinar'}. A entrega está marcada para {day || 'um dia a combinar'}.</p>
+        <p className="mt-4 max-w-md rounded-xl bg-green-tint p-4 text-lg wrap-anywhere" aria-live="polite">Oi, {name || 'tudo bem'}! Recebemos sua encomenda: {order || 'a combinar'}. A entrega está marcada para {day || 'um dia a combinar'}.</p>
       </div>
     </Stage>
   )
@@ -170,7 +170,7 @@ const previews: Record<string, ReactNode> = {
   'criacao-de-sites': (
     <div className="overflow-hidden rounded-xl bg-white text-navy">
       <div className="flex items-center justify-between gap-4 px-5 py-4"><b className="text-xl">Ateliê da Lia</b><span className="text-[0.9375rem]">Serviços, Contato</span></div>
-      <div className="bg-teal-strong px-5 py-9 text-white"><p className="text-3xl leading-tight font-extrabold [font-stretch:85%]">Sua roupa do jeito que você gosta</p><p className="mt-2 text-lg">Costura e consertos em Serra Azul</p></div>
+      <div className="bg-teal-strong px-5 py-9 text-white"><p className="text-3xl leading-tight font-extrabold font-stretch-85%">Sua roupa do jeito que você gosta</p><p className="mt-2 text-lg">Costura e consertos em Serra Azul</p></div>
       <div className="grid grid-cols-3 gap-3 p-5">{['Barra', 'Zíper', 'Ajuste'].map((s) => <div key={s} className="rounded-lg bg-teal-tint p-3 pt-10 font-bold">{s}</div>)}</div>
     </div>
   ),

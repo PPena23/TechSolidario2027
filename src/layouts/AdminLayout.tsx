@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { reviewing } from '@/data/admin'
 import { authLive } from '@/lib/conta'
 import { PainelProvider } from '@/components/shared/PainelProvider'
+import { MenuDaConta } from '@/components/shared/MenuDaConta'
 import { usePainel } from '@/lib/painel'
 import { cn } from '@/lib/utils'
 
@@ -75,10 +76,10 @@ export default function AdminLayout() {
               <p className="font-semibold max-sm:hidden">Novo ciclo <span className="font-normal text-muted-foreground">Casa da Cultura, Serra Azul</span></p>
               {/* Na versão real todas as páginas leem o banco ou o conteúdo publicado: o selo de exemplo só aparece na demonstração. */}
               {authLive || pathname === '/admin/acompanhamento' ? <span className="ml-auto" /> : <DemoNote className="ml-auto">Registros fictícios</DemoNote>}
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" title="Equipe do projeto" aria-hidden="true">EP</span>
+              {authLive ? <MenuDaConta /> : <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" title="Equipe do projeto" aria-hidden="true">EP</span>}
             </div>
           </header>
-          <main id="conteudo" tabIndex={-1} className="mx-auto max-w-[90rem] px-4 py-7 md:px-8 md:py-8"><Outlet /></main>
+          <main id="conteudo" tabIndex={-1} className="mx-auto max-w-360 px-4 py-7 md:px-8 md:py-8"><Outlet /></main>
         </div>
       </div>
     </div>

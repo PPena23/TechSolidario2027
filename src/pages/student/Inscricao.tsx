@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { BookOpenCheck, CalendarCheck, Lock, LogOut, MessageCircle } from 'lucide-react'
+import { BookOpenCheck, CalendarCheck, Lock, MessageCircle } from 'lucide-react'
+import { MenuDaConta } from '@/components/shared/MenuDaConta'
 import { Logo } from '@/components/brand'
 import { Button } from '@/components/ui/button'
 import { courses, firstClass } from '@/data/courses'
@@ -47,9 +48,9 @@ export function StudentEnrolment() {
   return (
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white">
-        <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <div className="wrap flex h-18 items-center justify-between gap-4">
           <Logo label="Tech Solidário, ir para o site" />
-          <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
+          <MenuDaConta />
         </div>
       </header>
       <main id="conteudo" className="wrap py-12 md:py-20">

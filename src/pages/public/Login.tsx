@@ -71,12 +71,12 @@ export function Login() {
             </div>
           ) : (
             <>
-              <p className="t-lead mt-6 max-w-[36rem] text-muted-foreground">Use o Gmail informado na inscrição. Você não cria senha no site: quem confere a conta é o Google.</p>
+              <p className="t-lead mt-6 max-w-xl text-muted-foreground">Use o Gmail informado na inscrição. Você não cria senha no site: quem confere a conta é o Google.</p>
               {conta.estado === 'erro' && <p role="alert" className="mt-6 text-lg font-semibold text-destructive">Não conseguimos conferir seu acesso agora. Tente de novo em alguns minutos.</p>}
               {erroGoogle && <p role="alert" className="mt-6 text-lg font-semibold text-destructive">O Google não concluiu a entrada. Tente de novo.</p>}
               <div className="mt-8"><GoogleButton>Entrar com Google</GoogleButton></div>
               {!authLive && <DemoNote className="mt-5">Demonstração: o botão abre o portal de exemplo sem pedir conta</DemoNote>}
-              <div className="mt-8 max-w-[36rem] rounded-xl border border-l-[6px] border-l-action bg-white p-5 md:p-6">
+              <div className="mt-8 max-w-xl rounded-xl border border-l-[6px] border-l-action bg-white p-5 md:p-6">
                 <h2 className="text-xl">Esqueceu a senha?</h2>
                 <p className="mt-2 text-lg text-muted-foreground">A senha é a do seu Gmail, e quem recupera é o Google. A equipe do projeto nunca pede sua senha.</p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">

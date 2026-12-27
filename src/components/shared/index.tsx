@@ -79,11 +79,11 @@ export function PageHero({ title, lead, children, photo, alt, credit, caption }:
         <div className={cn(!photo && 'lg:grid lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16')}>
           <h1 className="t-display">{title}</h1>
           <div>
-            <p className={cn('t-lead max-w-[38rem] text-on-navy', photo ? 'mt-6' : 'mt-6 lg:mt-0')}>{lead}</p>
+            <p className={cn('t-lead max-w-152 text-on-navy', photo ? 'mt-6' : 'mt-6 lg:mt-0')}>{lead}</p>
             {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
         </div>
-        {photo && <Photo src={photo} alt={alt!} reference={credit} caption={caption} eager className="aspect-[4/3] lg:aspect-[5/4]" />}
+        {photo && <Photo src={photo} alt={alt!} reference={credit} caption={caption} eager className="aspect-4/3 lg:aspect-5/4" />}
       </div>
     </section>
   )
@@ -92,7 +92,7 @@ export function PageHero({ title, lead, children, photo, alt, credit, caption }:
 export function SectionTitle({ id, title, lead, className, dark, action }: { id?: string; title: string; lead?: string; className?: string; dark?: boolean; action?: ReactNode }) {
   return (
     <div className={cn('mb-10 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12', className)}>
-      <div className="max-w-[46rem]">
+      <div className="max-w-184">
         <h2 id={id} className="t-title">{title}</h2>
         {lead && <p className={cn('t-lead mt-4', dark ? 'text-on-navy' : 'text-muted-foreground')}>{lead}</p>}
       </div>
@@ -145,7 +145,7 @@ export function AppHeading({ title, lead, action, back }: { title: string; lead?
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-[1.75rem] md:text-[2.125rem]">{title}</h1>
-          {lead && <p className="mt-2 max-w-[44rem] text-[1.0625rem] text-muted-foreground">{lead}</p>}
+          {lead && <p className="mt-2 max-w-176 text-[1.0625rem] text-muted-foreground">{lead}</p>}
         </div>
         {action && <div className="flex shrink-0 flex-wrap gap-3">{action}</div>}
       </div>
@@ -181,8 +181,8 @@ export function Status({ children }: { children: string }) {
 
 export function ProgressBar({ value, label, className, tone = 'bg-brand', track = 'bg-secondary' }: { value: number; label: string; className?: string; tone?: string; track?: string }) {
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className={cn('h-3 w-full overflow-hidden rounded-[4px]', track, className)}>
-      <div className={cn('grow-x h-full rounded-[4px]', tone)} style={{ width: `${value}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className={cn('h-3 w-full overflow-hidden rounded', track, className)}>
+      <div className={cn('grow-x h-full rounded', tone)} style={{ width: `${value}%` }} />
     </div>
   )
 }
@@ -199,7 +199,7 @@ export function LessonKeys({ total, done, label }: { total: number; done: number
               key={i}
               className={cn(
                 'key flex size-9 items-center justify-center rounded-md text-sm font-bold tabular-nums',
-                state === 'done' && 'translate-y-[2px] bg-green text-white [--key-depth:0px]',
+                state === 'done' && 'translate-y-0.5 bg-green text-white [--key-depth:0px]',
                 state === 'next' && 'bg-brand-strong text-white [--key-edge:var(--brand-deep)]',
                 state === 'todo' && 'bg-secondary text-muted-foreground [--key-edge:#c5d0da]',
               )}
@@ -277,7 +277,7 @@ export function PhotoField({ className }: { className?: string }) {
         <p className="font-semibold" id={id + 'l'}>Foto de quem vai estudar (opcional)</p>
         <p id={id + 'h'} className="text-[0.9375rem] text-muted-foreground">Ajuda o professor a reconhecer a turma. Se enviar, use uma foto de rosto: depois não dá para trocar pelo portal.</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-input bg-white px-4 font-semibold hover:bg-muted has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+        <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-input bg-white px-4 font-semibold hover:bg-muted has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
           <span aria-hidden="true">{url ? 'Escolher outra' : 'Escolher foto'}</span>
           <input ref={input} type="file" name="foto" accept="image/*" aria-labelledby={id + 'l'} aria-describedby={`${id}h ${id}e`} onChange={(e) => pick(e.target)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
         </label>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, CheckCircle2, CircleDashed, LogOut, Printer } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, CircleDashed, Printer } from 'lucide-react'
+import { MenuDaConta } from '@/components/shared/MenuDaConta'
 import { Logo } from '@/components/brand'
 import { Button } from '@/components/ui/button'
 import { courses } from '@/data/courses'
@@ -60,9 +61,9 @@ export function StudentReport() {
   return (
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white print:hidden">
-        <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <div className="wrap flex h-18 items-center justify-between gap-4">
           <Logo label="Tech Solidário, ir para o site" />
-          <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
+          <MenuDaConta />
         </div>
       </header>
       <main id="conteudo" className="wrap py-10 md:py-16">
@@ -103,7 +104,7 @@ export function StudentReport() {
 
             <Bloco titulo="Atividades e avaliações">
               {b.atividades.length === 0 ? <p className="text-lg text-muted-foreground">As atividades aparecem aqui conforme as aulas são liberadas.</p> : (
-                <div className="overflow-x-auto"><table className="w-full min-w-[40rem] text-left">
+                <div className="overflow-x-auto"><table className="w-full min-w-160 text-left">
                   <thead><tr className="text-muted-foreground"><th className="py-2 pr-3 font-semibold">Aula</th><th className="py-2 pr-3 font-semibold">Atividade</th><th className="py-2 pr-3 font-semibold">Vale nota</th><th className="py-2 pr-3 font-semibold">Situação</th><th className="py-2 font-semibold">Nota</th></tr></thead>
                   <tbody>{b.atividades.map((a) => (
                     <tr key={a.id} className="border-t align-top">
@@ -118,7 +119,7 @@ export function StudentReport() {
             </Bloco>
 
             <Bloco titulo="Presenças">
-              <div className="overflow-x-auto"><table className="w-full min-w-[34rem] text-left">
+              <div className="overflow-x-auto"><table className="w-full min-w-136 text-left">
                 <thead><tr className="text-muted-foreground"><th className="py-2 pr-3 font-semibold">Encontro</th><th className="py-2 pr-3 font-semibold">Data</th><th className="py-2 pr-3 font-semibold">Situação</th><th className="py-2 font-semibold">Registro</th></tr></thead>
                 <tbody>{b.presencas.map((p) => (
                   <tr key={p.encontro} className="border-t align-top">

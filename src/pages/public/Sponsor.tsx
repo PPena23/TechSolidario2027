@@ -49,8 +49,8 @@ export function Sponsor() {
       <section className="pb-20 md:pb-28">
         <div className="wrap grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20">
           <Reveal className="grid grid-cols-[1.5fr_1fr] gap-4">
-            <Photo src="/img/sala/manutencao.webp" alt="Gabinete aberto sobre a bancada durante o conserto dos computadores" caption="Julho de 2024" className="aspect-[4/5]" />
-            <Photo src="/img/sala/gabinete.webp" alt="Gabinete antigo com manchas na tampa" caption="Antes do conserto" className="aspect-[4/5] self-end" />
+            <Photo src="/img/sala/manutencao.webp" alt="Gabinete aberto sobre a bancada durante o conserto dos computadores" caption="Julho de 2024" className="aspect-4/5" />
+            <Photo src="/img/sala/gabinete.webp" alt="Gabinete antigo com manchas na tampa" caption="Antes do conserto" className="aspect-4/5 self-end" />
           </Reveal>
           <Reveal delay={80}>
             <h2 className="t-title">Por que trocar as máquinas</h2>
@@ -78,7 +78,7 @@ export function Sponsor() {
               {ways.map((w) => (
                 <button key={w.id} type="button" aria-pressed={who === w} onClick={() => setWho(w)} className={cn('key flex w-full items-start gap-5 rounded-xl p-6 text-left [--key-depth:4px]', who === w ? 'bg-navy text-white [--key-edge:var(--brand)]' : 'bg-ground [--key-edge:#d8e0e7] hover:bg-brand-tint')}>
                   <w.icon className="mt-0.5 size-8 shrink-0" aria-hidden="true" />
-                  <span><span className="block text-xl font-bold [font-stretch:88%]">{w.title}</span><span className={cn('mt-1.5 block', who === w ? 'text-on-navy' : 'text-muted-foreground')}>{w.text}</span></span>
+                  <span><span className="block text-xl font-bold font-stretch-88%">{w.title}</span><span className={cn('mt-1.5 block', who === w ? 'text-on-navy' : 'text-muted-foreground')}>{w.text}</span></span>
                 </button>
               ))}
             </div>

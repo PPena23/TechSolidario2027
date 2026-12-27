@@ -28,7 +28,7 @@ export function CinemaHero() {
     days > 1 ? [`Faltam ${days} dias`, `Primeira aula em ${START.replace(' de 2027', '')}`] : days === 1 ? ['É amanhã', 'Primeira aula em 11 de janeiro'] : ['Aulas em andamento', `Desde ${START}`],
   ]
   return (
-    <section aria-label={title} data-paused={paused || undefined} className="film on-dark relative isolate flex min-h-[40rem] flex-col overflow-hidden bg-[#06121f] text-white lg:min-h-[min(calc(100svh-7rem),56rem)]">
+    <section aria-label={title} data-paused={paused || undefined} className="film on-dark relative isolate flex min-h-160 flex-col overflow-hidden bg-[#06121f] text-white lg:min-h-[min(calc(100svh-7rem),56rem)]">
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {shots.map((s, i) => (
           <div key={s.src} className="film-shot absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
@@ -43,12 +43,12 @@ export function CinemaHero() {
       <div className="film-bar absolute inset-x-0 bottom-0 -z-10 h-1/2 origin-bottom bg-[#06121f]" aria-hidden="true" />
 
       <div className="wrap flex flex-1 flex-col justify-end pt-40 pb-8 lg:justify-center lg:py-14">
-        <h1 className="text-[clamp(2.75rem,1.1rem+7vw,6.75rem)] leading-[0.98] font-extrabold tracking-[-0.035em] [font-stretch:82%]">
+        <h1 className="text-[clamp(2.75rem,1.1rem+7vw,6.75rem)] leading-[0.98] font-extrabold tracking-[-0.035em] font-stretch-82%">
           <span className="block overflow-hidden pb-[0.12em]"><span className="film-line block">{title}</span></span>{' '}
-          <span className="-mt-[0.06em] block overflow-hidden pb-[0.14em]"><span className="film-line block text-[0.56em] leading-[1.05] font-bold tracking-[-0.025em] [animation-delay:420ms]">para os novos cursos</span></span>
+          <span className="mt-[-0.06em] block overflow-hidden pb-[0.14em]"><span className="film-line block text-[0.56em] leading-[1.05] font-bold tracking-tight animation-delay-420">para os novos cursos</span></span>
         </h1>
         <div className="film-rise">
-          <p className="mt-4 max-w-[34rem] text-xl leading-relaxed md:text-[1.375rem]">Programação, criação de sites, informática e inteligência artificial. De graça, em Serra Azul. <strong>São só {CLASS_LIMIT} vagas por curso.</strong></p>
+          <p className="mt-4 max-w-136 text-xl leading-relaxed md:text-[1.375rem]">Programação, criação de sites, informática e inteligência artificial. De graça, em Serra Azul. <strong>São só {CLASS_LIMIT} vagas por curso.</strong></p>
           <div className="mt-7 flex flex-wrap gap-3">
             {open && <Button asChild size="lg"><a href="#inscricao">Garantir minha vaga</a></Button>}
             <Button asChild size="lg" variant="light"><Link to="/cursos">Ver os quatro cursos</Link></Button>
@@ -67,7 +67,7 @@ export function CinemaHero() {
 
       <div className="bg-brand-strong">
         <dl className="wrap grid gap-x-8 gap-y-4 py-5 sm:grid-cols-3 md:py-6">
-          {facts.map(([k, v]) => <div key={k}><dt className="text-2xl leading-tight font-extrabold [font-stretch:85%] md:text-3xl">{k}</dt><dd>{v}</dd></div>)}
+          {facts.map(([k, v]) => <div key={k}><dt className="text-2xl leading-tight font-extrabold font-stretch-85% md:text-3xl">{k}</dt><dd>{v}</dd></div>)}
         </dl>
       </div>
     </section>

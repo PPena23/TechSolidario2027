@@ -68,8 +68,8 @@ export function Dashboard() {
 
       <section className="on-dark mt-6 grid overflow-hidden rounded-xl bg-navy text-white md:grid-cols-[1.5fr_1fr]">
         <div className="p-6 md:p-9">
-          <h2 className="text-lg font-semibold tracking-normal text-on-navy [font-stretch:100%]">Continue de onde parou</h2>
-          <p className="mt-2 text-[1.75rem] leading-tight font-bold [font-stretch:88%] md:text-[2.125rem]">Aula {next}: {main.course.lessons[next - 1]}</p>
+          <h2 className="text-lg font-semibold tracking-normal text-on-navy font-stretch-100%">Continue de onde parou</h2>
+          <p className="mt-2 text-[1.75rem] leading-tight font-bold font-stretch-88% md:text-[2.125rem]">Aula {next}: {main.course.lessons[next - 1]}</p>
           <p className="mt-2 text-on-navy">{main.course.short}</p>
           <Button asChild size="lg" variant="light" className="mt-7 max-sm:w-full"><Link to={lessonUrl(main.course.slug, next)}><Play aria-hidden="true" /> Começar a aula</Link></Button>
         </div>
@@ -232,7 +232,7 @@ export function Activities() {
   return (
     <>
       <AppHeading title="Atividades" lead="Faça com calma. Se errar, é só tentar de novo." />
-      <div className="max-w-[56rem] space-y-10">
+      <div className="max-w-4xl space-y-10">
         {groups.map(([k, t]) => <section key={k}><h2 className="mb-4 text-2xl">{t}</h2><ul className="space-y-3">{activities.filter((a) => a.when === k).map((a) => <ActivityRow key={a.id} a={a} />)}</ul></section>)}
       </div>
     </>
@@ -249,7 +249,7 @@ export function Materials() {
     <>
       <AppHeading title="Materiais" lead="Apostilas, vídeos e planilhas das suas aulas. Pode baixar e imprimir." />
       <Choice label="Escolher curso" options={opts} value={c} onChange={setC} className="mb-5" />
-      <div className="max-w-[56rem] rounded-xl border bg-white px-5 md:px-7">{shown.length ? <ul className="divide-y">{shown.map((m) => <MaterialRow key={m.title} m={m} />)}</ul> : <Empty title="Nenhum material ainda" text="Os arquivos aparecem aqui depois de cada aula." />}</div>
+      <div className="max-w-4xl rounded-xl border bg-white px-5 md:px-7">{shown.length ? <ul className="divide-y">{shown.map((m) => <MaterialRow key={m.title} m={m} />)}</ul> : <Empty title="Nenhum material ainda" text="Os arquivos aparecem aqui depois de cada aula." />}</div>
     </>
   )
 }
@@ -302,7 +302,7 @@ export function Certificates() {
             <div className="absolute inset-y-0 left-0 w-3 bg-brand" aria-hidden="true" />
             <div className="flex items-start justify-between gap-4"><Logo to="/aluno" label="Tech Solidário" className="h-10 md:h-12" /><span className="rounded-md bg-orange-tint px-3 py-1.5 text-sm font-bold text-orange-strong">Modelo sem validade</span></div>
             <p className="mt-10 text-lg text-muted-foreground">Certificamos que</p>
-            <p className="mt-1 text-[2rem] leading-tight font-bold [font-stretch:88%] md:text-[2.75rem]">{student.name}</p>
+            <p className="mt-1 text-[2rem] leading-tight font-bold font-stretch-88% md:text-[2.75rem]">{student.name}</p>
             <p className="mt-4 max-w-xl text-lg">concluiu o curso livre <strong>{ready.title}</strong>, com carga de {ready.hours}, em {ready.date}.</p>
             <div className="mt-12 flex flex-wrap items-end justify-between gap-6"><p className="w-56 border-t-2 border-navy pt-2 text-[0.9375rem]">Coordenação do projeto</p><p className="text-[0.9375rem] text-muted-foreground">Código {ready.code}</p></div>
           </div>

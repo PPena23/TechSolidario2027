@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { LogOut } from 'lucide-react'
+import { MenuDaConta } from '@/components/shared/MenuDaConta'
 import { Logo } from '@/components/brand'
 import { AulaAluno, type AulaTela, type Correcao, type PerguntaTela } from '@/components/courses/AulaAluno'
 import { LeitorEtapas, type AcoesLeitor, type DadosEstudo, type RespostaQuestionario } from '@/components/aulas/LeitorEtapas'
@@ -110,7 +110,7 @@ export function StudentLesson() {
       <header className="border-b bg-white">
         <div className="wrap flex h-18 items-center justify-between gap-4">
           <Logo label="Tech Solidário, ir para o site" />
-          <Button asChild variant="outline" size="sm"><Link to="/sair"><LogOut aria-hidden="true" /> Sair</Link></Button>
+          <MenuDaConta />
         </div>
       </header>
       <main id="conteudo" className="wrap py-6 md:py-10">
