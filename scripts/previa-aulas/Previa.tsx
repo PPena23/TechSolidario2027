@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react'
 
 import { MemoryRouter } from 'react-router'
 import './previa.css'
+import { Logo } from '@/components/brand'
 import { LeitorEtapas, type AcoesLeitor, type DadosEstudo, type RespostaQuestionario, type SituacaoAula } from '@/components/aulas/LeitorEtapas'
 import type { AulaPublica } from '@/lib/aulas/leitor'
 import { hojeSP, type Atividade, type Entrega } from '@/lib/pedagogico'
@@ -106,7 +107,7 @@ function Previa({ aula, cursoNome }: { aula: AulaJson; cursoNome: string }) {
         </p>
       )}
       <LeitorEtapas dados={dados} cursoTitulo={cursoNome} situacao={situacao} atividades={lista} entregas={entregas}
-        linkBoletim="/" listaAulas="/" acoes={acoes} />
+        linkBoletim="/" listaAulas="/" acoes={acoes} marca={<Logo to="/" label="Tech Solidário" />} />
     </>
   )
 }

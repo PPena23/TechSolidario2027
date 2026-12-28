@@ -11,6 +11,8 @@ import { join, resolve } from 'node:path'
 
 const projeto = resolve(new URL('../..', import.meta.url).pathname.replace(/^\/([a-z]:)/i, '$1'))
 const piloto = join(projeto, 'conteudo', 'aulas', 'informatica-do-zero', '00-acolhida.json')
+// A aula piloto cita a foto de capa; ela vai junto para a pasta temporária.
+const capa = join(projeto, 'conteudo', 'aulas', 'informatica-do-zero', '00-capa.webp')
 const t = existsSync(piloto) ? test : test.skip
 
 /** Monta um projeto mínimo numa pasta temporária: o validador, as regras, o contrato e as aulas pedidas. */
@@ -26,7 +28,7 @@ function rodar(aulas) {
 }
 
 t('organização: a aula na pasta do curso com o nome da chave passa', () => {
-  const r = rodar([['conteudo/aulas/informatica-do-zero/00-acolhida.json', piloto]])
+  const r = rodar([['conteudo/aulas/informatica-do-zero/00-acolhida.json', piloto], ['conteudo/aulas/informatica-do-zero/00-capa.webp', capa]])
   assert.equal(r.codigo, 0, r.saida); assert.match(r.saida, /1 de 1 aula\(s\) aprovada/)
 })
 

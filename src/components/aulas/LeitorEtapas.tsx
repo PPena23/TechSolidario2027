@@ -427,33 +427,37 @@ function AtividadeCartao({ x, conteudo, entrega, exp, data, entregar }: { x: Ati
 }
 
 /** Onde a pessoa estuda: muda as etapas (no celular, as versões para quem não tem computador). */
-function OndeEstudo({ exp, trocar }: { exp: Exp; trocar: (n: Exp) => void }) {
-  const opcoes = [['celular', 'Em casa, no celular', 'Celular', Smartphone], ['presencial', 'Na sala, no computador', 'Sala', Laptop]] as const
+function OndeEstudo({ exp, trocar, rotulos = false }: { exp: Exp; trocar: (n: Exp) => void; rotulos?: boolean }) {
+  const opcoes = [['celular', 'Em casa, no celular', 'Celular', 'No celular', Smartphone], ['presencial', 'Na sala, no computador', 'Sala', 'Na sala', Laptop]] as const
   return (
-    <div role="group" aria-label="Onde você está estudando?" className="flex rounded-xl bg-ground p-0.5">
-      {opcoes.map(([v, nome, curto, I]) => (
+    <div role="group" aria-label="Onde você está estudando?" className={cn('flex rounded-xl bg-ground p-0.5', rotulos && 'w-full [&>button]:flex-1')}>
+      {opcoes.map(([v, nome, curto, medio, I]) => (
         <button key={v} type="button" aria-pressed={exp === v} aria-label={nome} title={nome} onClick={() => trocar(v)}
           className={cn('flex h-11 min-w-11 items-center justify-center gap-2 rounded-[0.625rem] px-2.5 font-semibold transition-colors xl:px-3',
             exp === v ? 'bg-navy text-white shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
-          <I className="size-5" aria-hidden="true" /><span className="hidden xl:inline">{curto}</span>
+          <I className="size-5" aria-hidden="true" /><span className={rotulos ? undefined : 'hidden xl:inline'}>{rotulos ? medio : curto}</span>
         </button>
       ))}
     </div>
   )
 }
 
-/** Tamanho do texto e contraste, numa janelinha presa ao cabeçalho. */
-function FerramentasTexto() {
+/** Ajustes de leitura numa janelinha presa ao cabeçalho: texto, contraste e, no celular, onde a pessoa estuda. */
+function FerramentasTexto({ onde }: { onde: ReactNode }) {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button type="button" variant="outline" className="h-11 min-w-11 px-2.5 xl:px-3" aria-label="Tamanho do texto e contraste">
+        <Button type="button" variant="outline" className="h-11 min-w-11 px-2.5 xl:px-3" aria-label="Ajustes de leitura: tamanho do texto e contraste">
           <ALargeSmall className="size-5" aria-hidden="true" /><span className="hidden xl:inline">Texto</span>
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align="end" sideOffset={8} collisionPadding={12}
           className="z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl bg-white p-4 shadow-[0_12px_32px_-8px_rgb(15_41_66/0.28)] outline-none">
+          <div className="mb-4 sm:hidden">
+            <p className="mb-1.5 text-sm font-semibold text-navy">Onde você está estudando?</p>
+            {onde}
+          </div>
           <TextSize />
           <Contraste className="mt-3" />
           <Popover.Arrow className="fill-white" />
@@ -635,18 +639,21 @@ export function LeitorEtapas({ dados, cursoTitulo, situacao, atividades, entrega
 
   return (
     <div className="min-h-dvh bg-ground text-[1.0625rem]">
-      <header className="sticky top-0 z-30 border-b bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-5">
-          <Button type="button" variant="outline" className="h-11 px-3 lg:hidden" onClick={() => setMenu(true)} aria-label={`Etapas da aula: etapa ${idx + 1} de ${etapas.length}`}>
-            <ListOrdered className="size-5" aria-hidden="true" /><span className="max-[22rem]:sr-only">Etapas</span><span className="tabular-nums">{idx + 1}/{etapas.length}</span>
-          </Button>
-          {marca && <div className="hidden shrink-0 sm:block [&_img]:h-8">{marca}</div>}
-          <p className="hidden min-w-0 flex-1 truncate text-[0.9375rem] md:block">
-            <span className="font-semibold text-navy">{numeroAula}</span><span className="text-muted-foreground"> · {aula.titulo}</span>
-          </p>
+      <header className="sticky top-0 z-30 bg-white shadow-[0_1px_0_rgb(15_41_66/0.08),0_6px_16px_-10px_rgb(15_41_66/0.25)]">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-1.5 px-3 sm:gap-3 sm:px-5 lg:h-[4.5rem]">
+          {/* O logotipo aparece sempre, também no celular: quem fotografa a tela leva a marca junto. */}
+          {marca && <div className="shrink-0 [&_img]:h-6 min-[24rem]:[&_img]:h-7 lg:[&_img]:h-9">{marca}</div>}
+          <div className="mx-1 hidden h-9 w-px shrink-0 bg-border md:block" aria-hidden="true" />
+          <div className="hidden min-w-0 flex-1 leading-tight md:block">
+            <p className="truncate text-[0.8125rem] font-semibold tracking-wide text-brand-strong uppercase">{cursoTitulo} · {numeroAula}</p>
+            <p className="truncate font-bold text-navy">{aula.titulo}</p>
+          </div>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <OndeEstudo exp={exp} trocar={trocarExp} />
-            <FerramentasTexto />
+            <Button type="button" variant="outline" className="h-11 gap-1.5 px-2.5 lg:hidden" onClick={() => setMenu(true)} aria-label={`Etapas da aula: etapa ${idx + 1} de ${etapas.length}`}>
+              <ListOrdered className="size-5" aria-hidden="true" /><span className="hidden sm:inline">Etapas</span><span className="font-bold tabular-nums">{idx + 1}/{etapas.length}</span>
+            </Button>
+            <div className="hidden sm:block"><OndeEstudo exp={exp} trocar={trocarExp} /></div>
+            <FerramentasTexto onde={<OndeEstudo exp={exp} trocar={trocarExp} rotulos />} />
             {conta}
           </div>
         </div>
@@ -664,7 +671,7 @@ export function LeitorEtapas({ dados, cursoTitulo, situacao, atividades, entrega
 
       <div className="mx-auto grid max-w-7xl lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10 lg:px-5">
         <aside className="hidden lg:block" aria-label="Etapas da aula">
-          <div className="sticky top-[4.25rem] max-h-[calc(100dvh-4.25rem)] overflow-y-auto py-8 pr-1">
+          <div className="sticky top-[4.75rem] max-h-[calc(100dvh-4.75rem)] overflow-y-auto py-8 pr-1">
             {resumo}
             <div className="mt-6">{trilha}</div>
           </div>

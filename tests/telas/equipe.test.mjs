@@ -79,8 +79,12 @@ test('coordenação: o importador lista as versões, reconhece aula já importad
     await page.getByRole('heading', { name: 'Versões das aulas v2' }).waitFor()
     await page.getByText(/Versão 1/).first().waitFor()
 
-    const arquivo = new URL('../../conteudo/aulas/informatica-do-zero/00-acolhida.json', import.meta.url)
-    await page.locator('input[type=file]').setInputFiles({ name: '00-acolhida.json', mimeType: 'application/json', buffer: readFileSync(arquivo) })
+    // A aula cita a foto de capa: ela vai junto, como a coordenação faz.
+    const pasta = new URL('../../conteudo/aulas/informatica-do-zero/', import.meta.url)
+    await page.locator('input[type=file]').setInputFiles([
+      { name: '00-acolhida.json', mimeType: 'application/json', buffer: readFileSync(new URL('00-acolhida.json', pasta)) },
+      { name: '00-capa.webp', mimeType: 'image/webp', buffer: readFileSync(new URL('00-capa.webp', pasta)) },
+    ])
     await page.getByText(/Igual a uma versão já guardada/).waitFor()
 
     const aula3 = await umValor("select id from public.aulas where curso_id = 'informatica-do-zero' and numero = 3")

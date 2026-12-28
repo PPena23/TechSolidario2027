@@ -18,8 +18,12 @@ const nome = `${quando}_${commit}${limpo ? '' : '-alterado'}`
 
 mkdirSync('releases', { recursive: true })
 const zip = join('releases', nome + '.zip')
-// tar do Windows 10+ cria ZIP com -a. Compacta o conteúdo de dist/, não a pasta.
-execFileSync('tar', ['-a', '-c', '-f', join('..', zip), ...readdirSync('dist')], { cwd: 'dist' })
+// O tar do Windows 10+ (bsdtar) cria ZIP com -a. Compacta o conteúdo de dist/, não a pasta.
+// Usa o caminho do System32: no Git Bash, "tar" é o GNU tar, que grava um tar com nome .zip
+// e a Hostinger recusa extrair ("danificado ou incompleto").
+const tar = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'bsdtar'
+execFileSync(tar, ['-a', '-c', '-f', join('..', zip), ...readdirSync('dist')], { cwd: 'dist' })
+if (readFileSync(zip).subarray(0, 2).toString('latin1') !== 'PK') { rmSync(zip); console.error('O pacote gerado não é ZIP. Nada foi guardado.'); process.exit(1) }
 const sha256 = createHash('sha256').update(readFileSync(zip)).digest('hex')
 writeFileSync(join('releases', nome + '.json'), JSON.stringify({ nome, commit, codigo_alterado: !limpo, pacote_js: pacote, sha256, criado_em: new Date().toISOString() }, null, 2))
 
