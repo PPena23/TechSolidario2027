@@ -105,6 +105,13 @@ export function StudentLesson() {
     urlRecurso,
   }
 
+  // Aula v2: o leitor tem o próprio cabeçalho (logo, ferramentas e conta) e a trilha de etapas.
+  if (carga.tipo === 'v2') return (
+    <LeitorEtapas key={carga.dados.aula_id} dados={carga.dados} cursoTitulo={curso?.title ?? 'Curso'} situacao={situacao}
+      atividades={carga.atividades} entregas={entregas} linkBoletim={`/aluno/boletim/${cursoId}`} listaAulas="/aluno" acoes={acoesV2}
+      marca={<Logo to="/aluno" label="Tech Solidário, voltar para o início do portal" />} conta={<MenuDaConta />} />
+  )
+
   return (
     <div className="min-h-dvh bg-ground">
       <header className="border-b bg-white">
@@ -125,9 +132,6 @@ export function StudentLesson() {
           </div>
         ) : carga.tipo === 'carregando' ? (
           <p role="status" className="text-lg text-muted-foreground">Abrindo a aula…</p>
-        ) : carga.tipo === 'v2' ? (
-          <LeitorEtapas key={carga.dados.aula_id} dados={carga.dados} cursoTitulo={curso?.title ?? 'Curso'} situacao={situacao}
-            atividades={carga.atividades} entregas={entregas} linkBoletim={`/aluno/boletim/${cursoId}`} listaAulas="/aluno" acoes={acoesV2} />
         ) : (
           <AulaAluno
             key={carga.dados.aula.id}

@@ -139,7 +139,7 @@ export function conferirRegras(aula: Obj): string[] {
 }
 
 /** Uma aula ou um lote { formato: 'tech-solidario/aulas@2', aulas: [...] }. */
-/** R11: escolha, verdadeiro_falso, ordenar, associar e tocar_na_imagem (treino corrigido no aparelho, sem nota). */
+/** R11: escolha, verdadeiro_falso, ordenar, associar, tocar_na_imagem, escrever, completar e digitar (treino corrigido no aparelho, sem nota). */
 function conferirInteracaoDaEtapa(etapa: string, it: Obj, recurso: Obj | undefined): string[] {
   const erros: string[] = []
   const onde = `a interação da etapa "${etapa}"`
@@ -176,6 +176,28 @@ function conferirInteracaoDaEtapa(etapa: string, it: Obj, recurso: Obj | undefin
       if (!ok) erros.push(`R11: ${onde} (tocar_na_imagem) precisa de resposta {x, y, raio} em %: x e y de 0 a 100, raio maior que 0 e até 100`)
       break
     }
+    case 'escrever': {
+      const m = it.minimo
+      if (m !== undefined && (typeof m !== 'number' || !Number.isInteger(m) || m < 1 || m > 2000)) erros.push(`R11: ${onde} (escrever) tem mínimo fora de 1 a 2000 letras`)
+      if (r !== undefined) erros.push(`R11: ${onde} (escrever) não usa "resposta": escrita livre não tem gabarito (use "modelo" e "palavras")`)
+      const palavras = it.palavras
+      if (palavras !== undefined && (!Array.isArray(palavras) || palavras.some((p) => typeof p !== 'string' || !p.trim()))) erros.push(`R11: ${onde} (escrever) tem palavra vazia`)
+      break
+    }
+    case 'completar': {
+      const texto = typeof it.texto === 'string' ? it.texto : ''
+      const lacunas = texto.split(/_{3,}/).length - 1
+      if (lacunas < 1) erros.push(`R11: ${onde} (completar) precisa de "texto" com pelo menos uma lacuna ___`)
+      const lista = Array.isArray(r) ? (r as unknown[]) : null
+      const vazia = (x: unknown) => typeof x !== 'string' || !x.trim()
+      if (!lista || lista.length !== lacunas) erros.push(`R11: ${onde} (completar) precisa de uma resposta para cada lacuna (${lacunas})`)
+      else if (lista.some((x) => (Array.isArray(x) ? !x.length || x.some(vazia) : vazia(x)))) erros.push(`R11: ${onde} (completar) tem resposta vazia`)
+      break
+    }
+    case 'digitar':
+      if (typeof it.modelo !== 'string' || !it.modelo.trim()) erros.push(`R11: ${onde} (digitar) precisa de "modelo", o texto a digitar`)
+      if (r !== undefined) erros.push(`R11: ${onde} (digitar) não usa "resposta": o modelo já é a resposta`)
+      break
   }
   return erros
 }

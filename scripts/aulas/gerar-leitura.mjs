@@ -25,7 +25,10 @@ function interacao(i) {
   } else if (i.modo === 'associar') i.pares.forEach(([a, b]) => o.push(`- ${a} ↔ ${b}`))
   else if (i.modo === 'verdadeiro_falso') o.push(`Resposta certa: **${i.resposta ? 'verdadeiro' : 'falso'}**`)
   else if (i.modo === 'tocar_na_imagem') o.push(`Área certa: x ${i.resposta.x}%, y ${i.resposta.y}%, raio ${i.resposta.raio}%`)
-  o.push('', `- Se acertar: ${i.feedback_certo}`, `- Se errar: ${i.feedback_errado}`)
+  else if (i.modo === 'escrever') o.push(`Mínimo: ${i.minimo ?? 20} letras${i.palavras?.length ? ` · palavras sugeridas: ${i.palavras.join(', ')}` : ''}`, '', `Exemplo: ${i.modelo ?? '(sem exemplo)'}`)
+  else if (i.modo === 'completar') o.push(`Frase: ${i.texto}`, '', 'Respostas: ' + i.resposta.map(r => (Array.isArray(r) ? r.join(' / ') : r)).join(' · '))
+  else if (i.modo === 'digitar') o.push(`Texto a digitar: ${i.modelo}`)
+  o.push('', `- Se acertar: ${i.feedback_certo ?? '(padrão)'}`, `- Se errar: ${i.feedback_errado ?? '(padrão)'}`)
   return o.join('\n')
 }
 

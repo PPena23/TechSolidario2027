@@ -99,7 +99,7 @@ function Previa({ aula, cursoNome }: { aula: AulaJson; cursoNome: string }) {
   return (
     <>
       {situacao.presenca === 'solicitada' && (
-        <p className="mb-4 rounded-lg border border-info bg-info-tint p-3">
+        <p className="wrap my-3 rounded-lg border border-info bg-info-tint p-3">
           Pedido de presença feito.{' '}
           <button type="button" className="min-h-11 font-semibold underline underline-offset-4"
             onClick={() => setSituacao((s) => ({ ...s, presenca: 'validada' }))}>Simular a validação do professor</button>
@@ -127,7 +127,7 @@ export function App() {
       <header className="border-b bg-white">
         <div className="wrap flex flex-col gap-3 py-3">
           <p role="note" className="rounded-md border border-atencao bg-atencao-tint px-3 py-2 font-semibold">
-            Prévia local: lê os arquivos aprovados, sem banco e sem login. Nada do que você fizer aqui é gravado.
+            Prévia da coordenação: aqui todas as aulas ficam abertas para revisar. No portal, o aluno só vê a aula seguinte depois de concluir a anterior. Nada do que você fizer aqui é gravado.
           </p>
           <div className="flex flex-wrap items-end gap-3">
             <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm font-semibold">Curso
@@ -137,7 +137,7 @@ export function App() {
             </label>
             <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm font-semibold">Aula
               <select className={campo} value={chave} onChange={(e) => ir(e.target.value)}>
-                {daqui.map((a) => <option key={a.chave} value={a.chave}>{String(a.numero).padStart(2, '0')}. {a.titulo} (v{a.versao_conteudo})</option>)}
+                {daqui.map((a) => <option key={a.chave} value={a.chave}>{String(a.numero).padStart(2, '0')}. {a.titulo}</option>)}
               </select>
             </label>
             <button type="button" className={campo} disabled={pos <= 0} onClick={() => ir(daqui[pos - 1].chave)}>← Anterior</button>
@@ -146,13 +146,13 @@ export function App() {
           </div>
         </div>
       </header>
-      <main id="conteudo" className="wrap py-6 md:py-10">
+      <div>
         {aula ? (
           <MemoryRouter>
             <Previa key={`${aula.chave}-${rodada}`} aula={aula} cursoNome={CURSOS.find(([id]) => id === curso)?.[1] ?? curso} />
           </MemoryRouter>
-        ) : <p>Nenhuma aula encontrada em conteudo/aulas.</p>}
-      </main>
+        ) : <p className="wrap py-6">Nenhuma aula encontrada em conteudo/aulas.</p>}
+      </div>
     </div>
   )
 }

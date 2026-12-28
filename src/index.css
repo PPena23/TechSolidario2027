@@ -253,6 +253,11 @@
   @keyframes film-line { from { transform: translateY(105%); } }
   @keyframes film-rise { from { opacity: 0; transform: translateY(18px); } }
   .pad-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  /* Aula em etapas: a etapa nova chega de lado; a tecla da etapa concluída afunda e volta acesa. */
+  .etapa-entra { animation: etapa-entra 340ms var(--ease-out) both; }
+  @keyframes etapa-entra { from { opacity: 0.35; transform: translateX(16px); } }
+  .tecla-acende { animation: tecla-acende 460ms var(--ease-out) both; }
+  @keyframes tecla-acende { 0% { transform: translateY(3px) scale(0.86); } 55% { transform: translateY(-1px) scale(1.1); } }
 }
 
 /* Alto contraste (A8): botão "Contraste" ou preferência do sistema. Tinta pura sobre branco, bordas pretas e foco de 4 px. */

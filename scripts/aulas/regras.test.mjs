@@ -94,3 +94,16 @@ test('R11: os cinco modos de interação com dados e resposta coerentes', () => 
   reprova(comImagem({ x: 120, y: 88, raio: 8 }), /R11: .*\{x, y, raio\}/)
   reprova(comImagem({ x: 10, y: 10, raio: 0 }), /R11: .*\{x, y, raio\}/)
 })
+
+test('R11: escrever, completar e digitar', () => {
+  const comInteracao = (interacao) => com((a) => { a.etapas.push({ id: 'treino', tipo: 'exercicio', titulo: 'Treino', experiencias: ['celular'], interacao }) })
+  assert.deepEqual(conferirRegras(comInteracao({ modo: 'escrever', enunciado: 'Conte', minimo: 30, palavras: ['mouse'], modelo: 'Uso o mouse.' })), [])
+  reprova(comInteracao({ modo: 'escrever', enunciado: 'Conte', resposta: 'x' }), /R11: .*escrita livre não tem gabarito/)
+  reprova(comInteracao({ modo: 'escrever', enunciado: 'Conte', minimo: 0 }), /R11: .*mínimo fora/)
+  assert.deepEqual(conferirRegras(comInteracao({ modo: 'completar', enunciado: 'C', texto: 'O ___ mostra e o ___ aponta.', resposta: ['monitor', ['mouse', 'rato']] })), [])
+  reprova(comInteracao({ modo: 'completar', enunciado: 'C', texto: 'Sem lacuna', resposta: [] }), /R11: .*pelo menos uma lacuna/)
+  reprova(comInteracao({ modo: 'completar', enunciado: 'C', texto: 'O ___ mostra.', resposta: ['a', 'b'] }), /R11: .*uma resposta para cada lacuna \(1\)/)
+  reprova(comInteracao({ modo: 'completar', enunciado: 'C', texto: 'O ___ mostra.', resposta: [' '] }), /R11: .*resposta vazia/)
+  assert.deepEqual(conferirRegras(comInteracao({ modo: 'digitar', enunciado: 'D', modelo: 'Olá, mundo!' })), [])
+  reprova(comInteracao({ modo: 'digitar', enunciado: 'D' }), /R11: .*precisa de "modelo"/)
+})

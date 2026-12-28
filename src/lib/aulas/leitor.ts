@@ -8,11 +8,19 @@ export type Experiencia = 'telao' | 'presencial' | 'celular'
 export type ConteudoEtapa = { titulo?: string; texto?: string; texto_falado?: string; dica?: string; recurso?: string }
 
 export type Interacao = {
-  modo: 'escolha' | 'verdadeiro_falso' | 'ordenar' | 'associar' | 'tocar_na_imagem'
+  modo: 'escolha' | 'verdadeiro_falso' | 'ordenar' | 'associar' | 'tocar_na_imagem' | 'escrever' | 'completar' | 'digitar'
   enunciado: string
   itens?: string[]
   pares?: [string, string][]
   resposta?: unknown
+  /** completar: a frase, com ___ (três ou mais sublinhados) no lugar de cada lacuna. */
+  texto?: string
+  /** escrever: uma resposta de exemplo, mostrada depois que a pessoa escreve. digitar: o texto exato a digitar. */
+  modelo?: string
+  /** escrever: palavras que uma boa resposta costuma usar (só para o retorno, nunca para reprovar). */
+  palavras?: string[]
+  /** escrever: mínimo de letras para contar como feito (padrão 20). */
+  minimo?: number
   feedback_certo?: string
   feedback_errado?: string
 }
@@ -113,6 +121,19 @@ export function contagem(etapas: EtapaV2[], progresso: ProgressoEtapa[]) {
   }
 }
 
+/**
+ * Até qual etapa a pessoa já pode ir: todas até a primeira obrigatória ainda não concluída (as opcionais não seguram).
+ * O que ela já tinha aberto antes continua aberto.
+ */
+export function ultimaLiberada(etapas: EtapaV2[], progresso: ProgressoEtapa[]): number {
+  if (!etapas.length) return 0
+  const feitas = new Set(progresso.filter((p) => p.concluida_em).map((p) => p.etapa))
+  const vistas = new Set(progresso.map((p) => p.etapa))
+  const primeira = etapas.findIndex((e) => !e.opcional && !feitas.has(e.id))
+  const ultimaVista = etapas.reduce((m, e, k) => (vistas.has(e.id) ? k : m), 0)
+  return Math.max(primeira < 0 ? etapas.length - 1 : primeira, ultimaVista)
+}
+
 /** Confere uma interação de treino (sem nota) no próprio aparelho. Modos sem regra clara devolvem null: só mostra o feedback. */
 export function conferirInteracao(i: Interacao, resposta: unknown): boolean | null {
   switch (i.modo) {
@@ -124,8 +145,53 @@ export function conferirInteracao(i: Interacao, resposta: unknown): boolean | nu
     case 'associar':
       // Cada item da esquerda escolhe um da direita; certo quando cada um aponta para o seu par original.
       return Array.isArray(resposta) && i.pares ? i.pares.every((_, k) => resposta[k] === k) : null
+    case 'completar': {
+      const aceitas = respostasDasLacunas(i)
+      return aceitas && Array.isArray(resposta)
+        ? resposta.length === aceitas.length && aceitas.every((ok, k) => ok.includes(normalizar(String(resposta[k] ?? '')))) : null
+    }
+    case 'digitar':
+      return typeof i.modelo === 'string' && typeof resposta === 'string' ? espacos(aspasRetas(resposta)) === espacos(aspasRetas(i.modelo)) : null
+    case 'escrever':
+      // Escrita livre: não tem certo ou errado. Conta como feita quando passa do mínimo.
+      return typeof resposta === 'string' ? resposta.trim().length >= minimoEscrita(i) : null
     default: return null
   }
+}
+
+/** O teclado do celular troca a aspa reta pela curva: no treino de digitação as duas valem. */
+export const aspasRetas = (s: string) => s.replace(/[\u201c\u201d\u201e\u00ab\u00bb]/g, '"').replace(/[\u2018\u2019\u201a\u00b4`]/g, "'")
+/** Junta espaços repetidos e tira os das pontas. */
+const espacos = (s: string) => s.replace(/\s+/g, ' ').trim()
+/** Para comparar respostas curtas: sem acento, sem maiúscula, sem pontuação nas pontas. */
+export const normalizar = (s: string) => espacos(s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()).replace(/^[\s.,;:!?"']+|[\s.,;:!?"']+$/g, '')
+export const minimoEscrita = (i: Pick<Interacao, 'minimo'>) => (Number.isInteger(i.minimo) && (i.minimo as number) > 0 ? (i.minimo as number) : 20)
+
+/** completar: os pedaços da frase entre as lacunas (sempre uma lacuna a menos que pedaços). */
+export const pedacosDaFrase = (texto: string) => texto.split(/_{3,}/)
+
+/** completar: para cada lacuna, as respostas aceitas já normalizadas. Cada item da resposta é um texto ou uma lista de textos. */
+export function respostasDasLacunas(i: Interacao): string[][] | null {
+  if (!i.texto || !Array.isArray(i.resposta)) return null
+  const lacunas = pedacosDaFrase(i.texto).length - 1
+  if (lacunas < 1 || i.resposta.length !== lacunas) return null
+  return i.resposta.map((r) => (Array.isArray(r) ? r : [r]).map((x) => normalizar(String(x))).filter(Boolean))
+}
+
+/** escrever: quais palavras sugeridas apareceram no texto (sem acento e sem maiúscula). */
+export function palavrasUsadas(i: Pick<Interacao, 'palavras'>, texto: string) {
+  const t = ` ${normalizar(texto).replace(/[^\p{L}\p{N}]+/gu, ' ')} `
+  const usadas: string[] = [], faltam: string[] = []
+  for (const p of i.palavras ?? []) (t.includes(` ${normalizar(p).replace(/[^\p{L}\p{N}]+/gu, ' ')}`) ? usadas : faltam).push(p)
+  return { usadas, faltam }
+}
+
+/** digitar: quantas letras do começo já batem com o modelo (para a barra de acerto). */
+export function letrasCertas(modelo: string, digitado: string) {
+  modelo = aspasRetas(modelo); digitado = aspasRetas(digitado)
+  let k = 0
+  while (k < modelo.length && k < digitado.length && modelo[k] === digitado[k]) k++
+  return k
 }
 
 export type AreaAlvo = { x: number; y: number; raio: number }

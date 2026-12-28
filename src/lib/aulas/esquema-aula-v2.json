@@ -237,11 +237,15 @@
       "required": ["modo", "enunciado"],
       "additionalProperties": false,
       "properties": {
-        "modo": { "enum": ["escolha", "verdadeiro_falso", "ordenar", "associar", "tocar_na_imagem"] },
+        "modo": { "enum": ["escolha", "verdadeiro_falso", "ordenar", "associar", "tocar_na_imagem", "escrever", "completar", "digitar"] },
         "enunciado": { "type": "string", "maxLength": 300 },
         "itens": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 120 } },
         "pares": { "type": "array", "maxItems": 6, "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }], "minItems": 2, "maxItems": 2 } },
-        "resposta": { "description": "Índice (escolha), booleano (verdadeiro_falso), ordem de índices (ordenar) ou área {x,y,raio} em % (tocar_na_imagem)." },
+        "resposta": { "description": "Índice (escolha), booleano (verdadeiro_falso), ordem de índices (ordenar), área {x,y,raio} em % (tocar_na_imagem) ou, em completar, uma resposta por lacuna (texto ou lista de textos aceitos; acento e maiúscula não contam). escrever e digitar não usam." },
+        "texto": { "type": "string", "maxLength": 600, "description": "completar: a frase, com ___ no lugar de cada lacuna." },
+        "modelo": { "type": "string", "maxLength": 1500, "description": "escrever: resposta de exemplo, mostrada depois que a pessoa escreve. digitar: o texto exato a digitar." },
+        "palavras": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 40 }, "description": "escrever: palavras que uma boa resposta costuma usar. Só para o retorno; nunca reprova." },
+        "minimo": { "type": "integer", "minimum": 1, "maximum": 2000, "description": "escrever: mínimo de letras para contar como feito (padrão 20)." },
         "feedback_certo": { "type": "string", "maxLength": 300 },
         "feedback_errado": { "type": "string", "maxLength": 300 }
       }

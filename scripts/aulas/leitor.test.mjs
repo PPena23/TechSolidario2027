@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { acertouArea, canalTelao, contagem, conferirInteracao, ehArea, etapasDa, etapasDoAluno, indiceInicial, slidesTelao, vista } from '../../src/lib/aulas/leitor.ts'
+import { acertouArea, canalTelao, contagem, conferirInteracao, ehArea, etapasDa, etapasDoAluno, indiceInicial, letrasCertas, palavrasUsadas, slidesTelao, ultimaLiberada, vista } from '../../src/lib/aulas/leitor.ts'
 import { separar } from '../../src/lib/aulas/comparar.ts'
 
 const raiz = new URL('../../conteudo/aulas/informatica-do-zero/', import.meta.url)
@@ -118,4 +118,37 @@ test('telão: cada encontro tem o próprio canal; endereço inválido não ouve 
   assert.notEqual(canalTelao(a), canalTelao(b))
   assert.equal(canalTelao(a.toUpperCase()), canalTelao(a))
   for (const ruim of [null, undefined, '', 'x', `${a}x`, '../telao']) assert.equal(canalTelao(ruim), 'ts-telao:sem-sala')
+})
+
+test('completar: aceita sem acento, sem maiúscula e qualquer das respostas da lista', () => {
+  const i = { modo: 'completar', enunciado: 'C', texto: 'O ___ mostra a imagem e o ___ aponta.', resposta: ['Monitor', ['mouse', 'rato']] }
+  assert.equal(conferirInteracao(i, ['  MONITOR ', 'Rato.']), true)
+  assert.equal(conferirInteracao(i, ['monitor', 'teclado']), false)
+  assert.equal(conferirInteracao(i, ['monitor']), false)
+  assert.equal(conferirInteracao({ ...i, resposta: ['so uma'] }, ['monitor', 'mouse']), null, 'gabarito incoerente não corrige')
+})
+
+test('digitar confere o texto exato, menos os espaços sobrando', () => {
+  const i = { modo: 'digitar', enunciado: 'D', modelo: 'Olá, Tech Solidário!' }
+  assert.equal(conferirInteracao(i, ' Olá,  Tech Solidário! '), true)
+  assert.equal(conferirInteracao(i, 'Ola, Tech Solidario!'), false, 'no treino de digitação o acento conta')
+  assert.equal(letrasCertas('Olá', 'Olx'), 2)
+  assert.equal(conferirInteracao({ modo: 'digitar', enunciado: 'D', modelo: 'print("Olá")' }, 'print(“Olá”)'), true, 'aspa curva do celular vale')
+})
+
+test('escrever conta como feito a partir do mínimo e mostra as palavras usadas', () => {
+  const i = { modo: 'escrever', enunciado: 'E', minimo: 10, palavras: ['teclado', 'Mouse', 'tela'] }
+  assert.equal(conferirInteracao(i, 'curto'), false)
+  assert.equal(conferirInteracao(i, 'Usei o teclado e os mouses.'), true)
+  assert.deepEqual(palavrasUsadas(i, 'Usei o TECLADO e os mouses.'), { usadas: ['teclado', 'Mouse'], faltam: ['tela'] })
+  assert.equal(conferirInteracao({ modo: 'escrever', enunciado: 'E' }, 'a'.repeat(19)), false, 'mínimo padrão de 20')
+})
+
+test('as etapas abrem em ordem: só até a primeira obrigatória não concluída', () => {
+  const etapas = [{ id: 'a' }, { id: 'b', opcional: true }, { id: 'c' }, { id: 'd' }]
+  const feita = (etapa) => ({ etapa, vista_em: 'x', concluida_em: 'x' })
+  assert.equal(ultimaLiberada(etapas, []), 0)
+  assert.equal(ultimaLiberada(etapas, [feita('a')]), 2, 'a opcional não segura')
+  assert.equal(ultimaLiberada(etapas, [feita('a'), feita('c'), feita('d')]), 3)
+  assert.equal(ultimaLiberada(etapas, [{ etapa: 'd', vista_em: 'x', concluida_em: null }]), 3, 'o que já foi aberto continua aberto')
 })
